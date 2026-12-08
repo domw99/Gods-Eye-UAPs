@@ -13,6 +13,7 @@ import { launchesNear, cachedLaunchesNear, RateLimitError } from '../services/la
 import { loadKp, kpThirds, kpLabel, stormScale, STORM_NAMES, auroraChance } from '../services/geomagnetic.js';
 import { loadAirfields, nearestAirfields, airfieldProximity, SIZES } from '../services/airfields.js';
 import { loadFireballs, fireballRows, fireballsNear, describeEnergy, fireballsCover, SIGHT_KM } from '../services/fireballs.js';
+import { loadSites, siteRows, nearestSite, siteAt, siteYears, countryName, wikidataUrl, SITE_KINDS, SITE_STATUS } from '../services/sites.js';
 import { skySection } from './skychart.js';
 import { radarScope } from './radar.js';
 import { JOURNALS_COLOR } from '../services/journals.js';
@@ -271,6 +272,48 @@ async function fillAirfields(token, lat, lon) {
   );
 }
 
+/** How far the nearest site is looked for (km). */
+const SITE_KM = 300;
+
+/** A site's kind, country, status and years in one line, for the hover label and the lists. */
+export function siteLine(layer, s) {
+  const status = SITE_STATUS[layer][s.status];
+  return [t(SITE_KINDS[layer][s.kind]), countryName(s.country, locale()), status && t(status), siteYears(s)].filter(Boolean).join(' · ');
+}
+
+const sitesBlock = () => section('NEAREST NUCLEAR SITE AND MILITARY BASE', html`<div id="d-sites"><div class="loading-line">Loading nuclear sites and military bases…</div></div>`);
+
+/** One nearest site, with a word when its dates say it was not there at the time of the case. */
+function siteItem(layer, site, year) {
+  const badge = layer === 'nuclear' ? html`<span class="badge">NUCLEAR</span>` : html`<span class="badge official">MILITARY</span>`;
+  if (!site) return html`<li>${badge}<span class="dim">${layer === 'nuclear' ? t('No nuclear site listed within {km} km', { km: SITE_KM }) : t('No military base listed within {km} km', { km: SITE_KM })}</span></li>`;
+  const when = siteAt(site, year);
+  const away = site.km < 1 ? t('less than 1 km away') : t('{km} km {dir}', { km: site.km < 10 ? site.km.toFixed(1) : Math.round(site.km), dir: compass(site.bearing) });
+  return html`<li>${badge}<span><b>${site.name}</b><br /><span class="dim">${away} · ${siteLine(layer, site)}</span>${
+    when === 'later' ? html`<br /><span class="site-note">${t('Opened in {year}, after this case.', { year: site.from })}</span>` : when === 'gone' ? html`<br /><span class="site-note">${t('Closed in {year}, before this case.', { year: site.to })}</span>` : ''
+  }</span></li>`;
+}
+
+async function fillSites(token, lat, lon, year) {
+  const el = document.getElementById('d-sites');
+  if (!el) return;
+  const [nuclear, bases] = await Promise.all(['nuclear', 'bases'].map((layer) => loadSites(layer, DATA).then(siteRows).catch((error) => console.warn(`[${layer}]`, error))));
+  if (token !== renderToken || !document.getElementById('d-sites')) return;
+  if (!nuclear && !bases) return mount(el, html`<p class="caveat">The nuclear sites and military bases could not be loaded.</p>`);
+  // The nearest site, and when its dates say it was not there at the time, also the nearest one that was.
+  const items = (layer, rows) => {
+    if (!rows) return '';
+    const nearest = nearestSite(rows, lat, lon, { maxKm: SITE_KM });
+    const then = nearest && siteAt(nearest, year) ? nearestSite(rows, lat, lon, { maxKm: SITE_KM, year }) : null;
+    return html`${siteItem(layer, nearest, year)}${then ? siteItem(layer, then, year) : ''}`;
+  };
+  mount(
+    el,
+    html`<ul class="source-list airfield-list">${items('nuclear', nuclear)}${items('bases', bases)}</ul>
+      <p class="caveat">${t('Sites as Wikidata lists them today (CC0). A site may have opened or closed after the case, one may be missing, and the years are shown only where Wikidata has them.')}</p>`,
+  );
+}
+
 function launchBlock(lat, lon, when) {
   if (new Date(when).getUTCFullYear() < 1957) return '';
   return section(
@@ -453,6 +496,39 @@ export function renderFireball(f) {
         <div class="btn-row"><a class="chip" target="_blank" rel="noopener" href="https://cneos.jpl.nasa.gov/fireballs/">${t('NASA FIREBALL PAGE')} ↗</a></div>`,
     )}
     ${section('THE LOCATION', siteLinks(f.lat, f.lon))}`,
+  );
+}
+
+/** A nuclear site or a military base, from the context layers. */
+export function renderSite(layer, s) {
+  remember(renderSite, arguments);
+  open(layer === 'nuclear' ? 'NUCLEAR SITE' : 'MILITARY BASE');
+  const status = SITE_STATUS[layer][s.status];
+  const country = countryName(s.country, locale());
+  mount(
+    body(),
+    html`<div class="d-title">${s.name}</div>
+    <div class="d-sub">${t(SITE_KINDS[layer][s.kind])}${country ? ` · ${country}` : ''}<br />${formatDMS(s.lat, s.lon)}</div>
+    ${section(
+      'DETAILS',
+      html`<dl class="d-kv">
+        <dt>TYPE</dt><dd>${t(SITE_KINDS[layer][s.kind])}</dd>
+        <dt>STATUS</dt><dd>${status ? t(status) : html`<span class="dim">${t('not recorded')}</span>`}</dd>
+        <dt>YEARS</dt><dd>${siteYears(s) || html`<span class="dim">${t('not recorded')}</span>`}</dd>
+        <dt>COUNTRY</dt><dd>${country || '—'}</dd>
+      </dl>`,
+    )}
+    ${section(
+      'WHY IT MATTERS',
+      html`<div class="d-text"><p>${
+        layer === 'nuclear'
+          ? t('Several well-known cases happened at or near nuclear sites, such as the weapons storage at Kirtland (1980) and the Genkai power plant (2025). Sites like these are guarded around the clock, so what is seen near them is often reported and written down.')
+          : t('Many well-known cases were reported at or near military bases: Malmstrom and Minot, Rendlesham Forest beside RAF Bentwaters and Woodbridge, Loring and Wurtsmith in 1975, and the drones over Langley and the U.S. bases in England in 2023–2024. Bases also fly aircraft, flares, balloons and drones of their own, which explain many reports near them.')
+      }</p></div>
+        <p class="caveat">${t('Sites as Wikidata lists them today (CC0). A site may have opened or closed after the case, one may be missing, and the years are shown only where Wikidata has them.')}</p>
+        <div class="btn-row"><a class="chip" target="_blank" rel="noopener" href="${wikidataUrl(s.qid)}">${t('WIKIDATA ITEM')} ↗</a></div>`,
+    )}
+    ${section('THE LOCATION', siteLinks(s.lat, s.lon))}`,
   );
 }
 
@@ -679,6 +755,7 @@ export function renderCase(item, ctx) {
     ${geomagBlock(c.date)}
     ${c.precision === 'region' ? '' : fireballBlock(c.date)}
     ${c.precision === 'region' ? '' : airfieldBlock()}
+    ${c.precision === 'region' ? '' : sitesBlock()}
     ${nearUS(c.lat, c.lon) ? section('MILITARY AIRSPACE', html`<div id="d-airspace"><div class="loading-line">Checking FAA special-use airspace…</div></div>`) : ''}
 
     ${section('EVIDENCE & MEDIA', html`<div id="d-media"><div class="loading-line">Loading archived images and video…</div></div>`)}
@@ -713,6 +790,7 @@ export function renderCase(item, ctx) {
   fillGeomag(token, c.lat, c.lon, c.date, c.timeApprox);
   if (c.precision !== 'region') fillFireballs(token, c.lat, c.lon, c.date, c.timeApprox);
   if (c.precision !== 'region') fillAirfields(token, c.lat, c.lon);
+  if (c.precision !== 'region') fillSites(token, c.lat, c.lon, date.getUTCFullYear());
   if (nearUS(c.lat, c.lon) && ctx.airspaceFor) fillAirspace(token, ctx.airspaceFor(c));
   fillMedia(token, document.getElementById('d-media'), c.media || [], ctx.officialById);
   if (c.wiki) fillWiki(token, document.getElementById('d-wiki'), c.wiki);

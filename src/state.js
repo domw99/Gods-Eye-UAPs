@@ -21,6 +21,8 @@ export const DEFAULT_LAYERS = {
   quakes: false,
   fireballs: false,
   airspace: false,
+  nuclear: false,
+  bases: false,
   user: true,
 };
 

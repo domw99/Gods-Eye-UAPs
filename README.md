@@ -115,7 +115,9 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 
 - **Fireballs** (new in 2.0): the 888 bright meteors that U.S. government sensors have recorded since 1988 (NASA CNEOS), drawn as comets sized by energy, with the year bar filtering them. A fireball outshines the Moon for a few seconds, so it is a familiar cause of "a light that crossed the sky and went out".
 
-- **A symbol for every layer**: rings for cases, diamonds for official releases, triangles for your own sightings, and a file, shield, hexagon, open book, spark and seismograph for Blue Book, GEIPAN, MUFON, the research archives, civilian reports and earthquakes, so you can tell the dots apart at a glance.
+- **Nuclear sites and military bases** (context layers): about 530 nuclear power plants, research reactors, weapons and test sites, and about 5,700 air, naval and missile bases and radar stations, from Wikidata (CC0), drawn as cooling towers and stars. Malmstrom, Minot, Rendlesham, Loring, Kirtland and Genkai are all about such places. Hover or click for the type, country, status and years of operation where Wikidata has them; the year bar hides the sites that had closed, or had not opened, in the years shown. The layers show sites as they are listed today, and say so.
+
+- **A symbol for every layer**: rings for cases, diamonds for official releases, triangles for your own sightings, and a file, shield, hexagon, open book, spark, seismograph, comet, cooling tower and star for Blue Book, GEIPAN, MUFON, the research archives, civilian reports, earthquakes, fireballs, nuclear sites and military bases, so you can tell the dots apart at a glance.
 
 ### 🔭 Check it yourself
 
@@ -153,6 +155,7 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 - **Geomagnetic activity**, for every case since 1932: the Kp index for the three hours of the case (GFZ Potsdam), NOAA's storm scale, and whether an aurora could have been seen from there (it needs a dark sky and a latitude the auroral oval reaches at that Kp). It is a classic cause of strange lights at low latitudes.
 - **Bright fireballs nearby**, for every case since 1988: any fireball in NASA's record within 600 km and 3 hours, with how long before or after, how far and in which direction. The record holds only the bigger events, so an empty answer does not rule one out.
 - **Nearest airfields**: the closest airports and military fields, with the distance and direction, and a note that aircraft on approach (landing lights, apparently hanging still) are a common cause of reports near them. The list is of airfields as they are today, and says so.
+- **Nearest nuclear site and military base**: the closest of each within 300 km, with distance, direction, type and years, and a warning when the site opened after the case or had closed before it (Wikidata, as listed today).
 - **Visible passes, next 24 hours**, in *Near me* and place search: when the ISS, the brightest satellites and Starlink trains will cross the dark sky there, where each appears, how high it climbs and where it disappears, computed on the device from CelesTrak's orbits (the idea of FindStarlink and Heavens-Above). Low Starlinks crossing a few minutes apart along the same way are shown as one train. Times are in your own time zone, and the file says that brightness varies and a new train can run minutes early or late.
 
 <table>
@@ -400,12 +403,13 @@ flowchart LR
     KP["GFZ Potsdam<br/>Kp index"] --> S8["build-kp.mjs"]
     FB["NASA CNEOS<br/>fireballs"] --> S10["build-fireballs.mjs"]
     OA["OurAirports<br/>airfields"] --> S9["build-airfields.mjs"]
+    WD["Wikidata<br/>nuclear sites · bases"] --> S12["build-sites.mjs"]
     MUF["MUFON Journal<br/>OCR (Internet Archive)"] --> S5["build-mufon.mjs"]
     GEI["GEIPAN<br/>published CSV"] --> S6["build-geipan.mjs"]
     ARC["APRO · NICAP · CUFOS<br/>OCR (Internet Archive)"] --> S7["build-journals.mjs"]
     S5 & S7 --> S11["build-textindex.mjs"]
   end
-  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 --> DATA[("public/data/*.json")]
+  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 --> DATA[("public/data/*.json")]
   CASES["src/data/cases/*.js<br/>298 curated cases"] --> APP
   DATA --> APP["<b>Browser app</b><br/>Vite · CesiumJS<br/>astronomy-engine<br/>satellite.js"]
   LIVE["<b>Live, keyless APIs</b><br/>Esri imagery · terrain<br/>OpenFreeMap buildings<br/>CelesTrak TLEs<br/>Launch Library 2<br/>USGS earthquakes<br/>Open-Meteo weather<br/>Wikipedia · Photon"] --> APP
@@ -444,13 +448,14 @@ src/
   services/   wiki.js (Wikipedia summaries, Commons media) · sky.js (planets, Moon, stars) · places.js (place search)
               launches.js (Launch Library 2) · weather.js (Open-Meteo) · airspace.js (FAA SUA)
               geomagnetic.js (Kp, aurora) · airfields.js (nearest airfields) · fireballs.js (NASA fireballs)
+              sites.js (nuclear sites and military bases, nearest site)
               explain.js (sighting checker scoring) · mufon.js (MUFON Journal issues & page text)
               geipan.js (GEIPAN classes, dates, links) · journals.js (APRO, NICAP, CUFOS)
               textsearch.js (journal full-text search)
   ui/         list.js · dossier.js · timeline.js · modals.js · skychart.js · story.js
               stats.js (statistics charts) · sharecard.js (share images)
 scripts/      sync-dvids.mjs · build-bluebook.mjs · build-nuforc.mjs · build-airspace.mjs
-              build-kp.mjs · build-fireballs.mjs · build-airfields.mjs · mcp-server.mjs (MCP server for AI assistants)
+              build-kp.mjs · build-fireballs.mjs · build-airfields.mjs · build-sites.mjs · mcp-server.mjs (MCP server for AI assistants)
               build-mufon.mjs · build-geipan.mjs · build-journals.mjs · build-textindex.mjs
               build-cards.mjs (case preview images) · indexnow.mjs (search engines) · archive-pages.mjs (Wayback Machine)
               build-skybox.py (NASA star map → sky box)
@@ -491,6 +496,7 @@ All datasets ship in `public/data/` and are rebuilt by scripts:
 | `npm run build:kp` | The Kp geomagnetic index every three hours since 1932 from [GFZ Potsdam](https://kp.gfz.de/en/data) (CC BY 4.0), packed one character per interval | `kp.json` |
 | `npm run build:fireballs` | NASA/JPL [CNEOS](https://cneos.jpl.nasa.gov/fireballs/) fireball data API (U.S. government data, public domain): bright meteors since 1988 with a position, packed as compact events | `fireballs.json` |
 | `npm run build:airfields` | [OurAirports](https://ourairports.com/data/) (public domain): large and medium airports, small ones with an ICAO code or flights, and military fields by name | `airfields.json` |
+| `npm run build:sites` | [Wikidata](https://query.wikidata.org/) (CC0): nuclear power plants, research reactors, weapons and test sites, and air, naval and missile bases with a position, country, status and years where recorded; proposed and cancelled sites, barracks and castles left out | `nuclear-sites.json`, `military-bases.json` |
 | `npm run build:nuforc` | [planetsig/ufo-reports](https://github.com/planetsig/ufo-reports) (geocoded NUFORC), facts only with the narratives removed | `nuforc.json` |
 | `npm run build:mufon` | The MUFON Archive on the Internet Archive ([`MUFON_UFO_Journal_-_Skylook`](https://archive.org/details/MUFON_UFO_Journal_-_Skylook)). It reads each issue's OCR text page by page, finds "Town, State" places in sighting reports (skipping addresses, meetings and hometowns), geocodes them with GeoNames and matches pages to curated cases. Only places, page numbers and short quotes are stored. | `mufon.json` |
 | `npm run build:geipan` | GEIPAN's published case and testimony files ([cnes-geipan.fr](https://www.cnes-geipan.fr/fr/recherche/cas), CSV; the current export dates from February 2019). It joins them, restores the accents lost in the case file from the testimony file's vocabulary, geocodes each commune with the GeoNames France dump and converts observation times to UTC. | `geipan.json` |

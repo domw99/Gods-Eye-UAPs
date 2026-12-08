@@ -20,6 +20,8 @@ export const LAYER_DEFS = [
   { id: 'quakes', name: 'Earthquakes', sub: 'USGS, the last 24 hours · live', color: '#e6c37a' },
   { id: 'fireballs', name: 'Fireballs', sub: 'NASA, bright meteors since 1988 · bundled', color: '#fff3b0' },
   { id: 'airspace', name: 'Military airspace', sub: 'U.S. restricted, warning & training areas (FAA)', color: '#ff9f1c' },
+  { id: 'nuclear', name: 'Nuclear sites', sub: 'Power plants, reactors, weapons & test sites · Wikidata', color: '#5cffa1' },
+  { id: 'bases', name: 'Military bases', sub: 'Air, naval & missile bases as listed today · Wikidata', color: '#ff6b81' },
   { id: 'buildings', name: '3D buildings', sub: 'OpenStreetMap, no key needed · zoom into a city', color: '#b7c2ce' },
   { id: 'user', name: 'My sightings', sub: 'Stored only in this browser', color: '#c6ff5c' },
 ];
