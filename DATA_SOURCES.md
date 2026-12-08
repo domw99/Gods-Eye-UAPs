@@ -12,7 +12,7 @@ The 300 curated case files (`src/data/cases/`) are written for this project. Eac
 
 | Data | Source | Terms | Script | Refreshed |
 |---|---|---|---|---|
-| Official U.S. releases (titles, dates, descriptions, thumbnails, video ids) | [DVIDS](https://www.dvidshub.net/unit/AARO) (AARO and the Department of War) | U.S. government works, public domain | `npm run sync:official` | Weekly (`sync-official.yml`) |
+| Official U.S. releases (titles, dates, descriptions, thumbnails, video ids) | [DVIDS](https://www.dvidshub.net/unit/AARO) (AARO and the Department of War) | U.S. government works, public domain | `npm run sync:official` (the DVIDS search, plus the assets listed in `scripts/dvids-extra-ids.json`, as DVIDS has refused scripted searches since November 2026) | Weekly (`sync-official.yml`) |
 | Project Blue Book case files (about 10,000, with places found from file names) | [Internet Archive `project-blue-book`](https://archive.org/details/project-blue-book), scans of National Archives microfilm T1206 | U.S. government records, public domain | `npm run build:bluebook` | On demand |
 | Places for Blue Book, MUFON and journal pages | [GeoNames](https://www.geonames.org/) cities1000 and the France dump | CC BY 4.0 | `scripts/lib/` | With the builds above |
 | GEIPAN case and testimony files (about 2,700 placed cases, 1937–2018) | [GEIPAN / CNES](https://www.cnes-geipan.fr/fr/recherche/cas) published CSV (the export dates from February 2019) | GEIPAN's published open data | `npm run build:geipan` | On demand |

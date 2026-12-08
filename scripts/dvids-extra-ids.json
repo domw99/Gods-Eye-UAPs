@@ -1,0 +1,8 @@
+{
+ "about": "DVIDS assets that `npm run sync:official` always reads, whether or not the DVIDS search answers (since November 2026 it refuses scripted searches). Add an official UAP release as \"video:<id>\" or \"image:<id>\" (the number in its dvidshub.net link), with a note naming the release and where the id was found. Then run `node scripts/sync-dvids.mjs --ids video:<id>` or the full sync.",
+ "assets": [
+  { "asset": "video:1030270", "note": "DOW-UAP-PR166, PURSUE release 08 (2026-11-20). Id from the release 08 listing on uapbrowser.com; title checked on the DVIDS page" },
+  { "asset": "video:1030274", "note": "DOW-UAP-PR168, PURSUE release 08 (2026-11-20). Id from the release 08 listing on uapbrowser.com; title checked on the DVIDS page" },
+  { "asset": "video:1030277", "note": "DOW-UAP-PR169, PURSUE release 08 (2026-11-20). Id from the release 08 listing on uapbrowser.com; title checked on the DVIDS page" }
+ ]
+}
