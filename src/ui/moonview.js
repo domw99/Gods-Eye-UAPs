@@ -456,6 +456,7 @@ export async function openMoon({ base, officialById = new Map(), focus, profile 
   // ── Keys ──
   // The keys the two worlds share (sensor looks, lighting, the dialogs, U for the Earth) are in main.js.
   function onKey(e) {
+    if (e.isComposing) return; // keys inside an input method's composition belong to it
     if (document.getElementById('modal-root')?.children.length) return; // a dialog over the Moon has the keys
     if (e.key === 'Escape') {
       if (e.target === searchEl && searchEl.value) {
@@ -476,7 +477,9 @@ export async function openMoon({ base, officialById = new Map(), focus, profile 
     } else if (e.key === '+' || e.key === '=') globe?.zoom(1.6);
     else if (e.key === '-' || e.key === '_') globe?.zoom(1 / 1.6);
     else if (e.key === '0' || k === 'r') globe?.home();
-    else if (k === 'n') toggleNames();
+    else if (k === 'n') {
+      if (!e.repeat) toggleNames(); // a held N would flicker the names on and off (as main.js's repeatedToggle)
+    }
     else if (e.key === '[') neighbour(-1);
     else if (e.key === ']') neighbour(1);
     else if (e.key === '/') {

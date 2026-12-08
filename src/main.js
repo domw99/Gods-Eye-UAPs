@@ -2445,6 +2445,7 @@ function moonKey(e, typing) {
 }
 
 window.addEventListener('keydown', (e) => {
+  if (e.isComposing) return; // Esc or Enter inside an input method's composition belongs to it, not to the app
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (isMoonOpen()) return moonKey(e, typing);
   if (e.key === 'Escape') {

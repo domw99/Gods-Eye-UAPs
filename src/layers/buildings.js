@@ -1,6 +1,7 @@
 import * as Cesium from 'cesium';
 import { VectorTile } from '@mapbox/vector-tile';
 import { PbfReader } from 'pbf';
+import { fetchWithTimeout } from '../util/net.js';
 
 /**
  * Keyless 3D buildings: OpenStreetMap footprints and heights from the
@@ -91,7 +92,9 @@ export function createBuildingLayer(viewer, { onStatus = () => {} } = {}) {
     if (template) return template;
     templatePending ||= (async () => {
       try {
-        const res = await fetch(TILEJSON);
+        // A stalled answer would hold every building tile back for good; on a timeout the fallback is used.
+        const res = await fetchWithTimeout(TILEJSON, {}, 10_000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         template = json.tiles?.[0] || FALLBACK_TILES;
       } catch {
@@ -182,7 +185,7 @@ export function createBuildingLayer(viewer, { onStatus = () => {} } = {}) {
     tiles.set(key, entry);
     try {
       const url = (await tileTemplate()).replace('{z}', Z).replace('{x}', x).replace('{y}', y);
-      const res = await fetch(url);
+      const res = await fetchWithTimeout(url); // a stalled tile fails, and is asked for again later, instead of never drawing
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const tile = new VectorTile(new PbfReader(new Uint8Array(await res.arrayBuffer())));
       const layer = tile.layers.building;
