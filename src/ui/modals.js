@@ -119,6 +119,9 @@ function modal(title, content, { wide = true } = {}) {
   return backdrop;
 }
 
+/** Under an archive's total, how many of its files the map layer shows: the layer counts only those with a place. */
+export const placedNote = (n) => (n == null ? '' : html`<div class="n">${t('{n} on the map', { n: n.toLocaleString() })}</div>`);
+
 export function openGovFiles(stats, officialUnplaced = [], mufonPromise = null, onJournalSearch = null) {
   const groups = [...new Set(GOV_FILES.map((f) => f.group))];
   const content = html`
@@ -127,8 +130,8 @@ export function openGovFiles(stats, officialUnplaced = [], mufonPromise = null, 
     <div class="stat-row">
       <div class="stat"><div class="v">${stats.cases}</div><div class="k">CURATED CASE FILES</div></div>
       <div class="stat"><div class="v">${stats.official}</div><div class="k">OFFICIAL U.S. RELEASES</div></div>
-      <div class="stat"><div class="v">${stats.bluebook}</div><div class="k">BLUE BOOK FILES</div></div>
-      <div class="stat"><div class="v">${stats.geipan}</div><div class="k">GEIPAN FILES (FRANCE)</div></div>
+      <div class="stat"><div class="v">${stats.bluebook}</div><div class="k">BLUE BOOK FILES</div>${placedNote(stats.bluebookPlaced)}</div>
+      <div class="stat"><div class="v">${stats.geipan}</div><div class="k">GEIPAN FILES (FRANCE)</div>${placedNote(stats.geipanPlaced)}</div>
       <div class="stat"><div class="v">${stats.mufon}</div><div class="k">MUFON JOURNAL ISSUES</div></div>
       <div class="stat"><div class="v">${stats.nuforc}</div><div class="k">CIVILIAN REPORTS</div></div>
     </div>
@@ -372,7 +375,9 @@ export function openStats({ load }) {
   const root = modal(
     'STATISTICS',
     html`<h2>What the archives hold</h2>
-    <p class="lead">Every layer in the app, counted: the curated cases, the official files and the civilian archives. Hover the charts for exact numbers.</p>
+    ${globalThis.matchMedia?.('(hover: none)').matches // a phone or tablet has nothing to hover with
+      ? html`<p class="lead">Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.</p>`
+      : html`<p class="lead">Every layer in the app, counted: the curated cases, the official files and the civilian archives. Hover the charts for exact numbers.</p>`}
     <div id="st-body" class="stats-body"><div class="loading-line">Loading the archives…</div></div>`,
   );
   const body = root.querySelector('#st-body');

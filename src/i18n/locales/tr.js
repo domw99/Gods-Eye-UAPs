@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "{a}, {b}, {c} ve {d} ile güncellenir.",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "Görsel dil, Bilawal Sidhu'nun {link} projesinden (MIT).",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Küre: CesiumJS. Uydu görüntüleri: Esri World Imagery (Powered by Esri). Gece tarafındaki şehir ışıkları: NASA Black Marble (VIIRS, 2016 — vakanın yılındaki değil, bugünkü ışıklar). Yıldızlar: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Harita stilleri ve yer adları: Esri. Arazi: Re:Earth / Mapterhorn (CC BY 4.0). Coğrafi kodlama: GeoNames (CC BY 4.0). Medya: Wikimedia Commons (lisanslar her dosyada belirtilir), DVIDS (kamu malı), Internet Archive. Özetler: Wikipedia (CC BY-SA). Uydular: CelesTrak.",
+  "· {n} ON": "· {n} AÇIK",
+  "{n} record shown|{n} records shown": {"one": "{n} kayıt gösteriliyor", "other": "{n} kayıt gösteriliyor"},
+  "{n} on the map": "haritada {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Uygulamadaki her katman sayılmıştır: seçilmiş vakalar, resmî dosyalar ve sivil arşivler. Tam sayılar için grafiklere dokunun.",
+  "drag on the histogram to filter by year · double-tap to reset": "yıla göre süzmek için histogram üzerinde sürükleyin · sıfırlamak için iki kez dokunun",
 };

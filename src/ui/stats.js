@@ -11,7 +11,7 @@ const W = 640; // SVG user units; the SVG scales to its box
 /** Row of stat tiles. */
 export const tiles = (items) =>
   html`<div class="stat-row stats-tiles">${items.map(
-    (tile) => html`<div class="stat"><div class="v">${tile.value}</div><div class="k">${tile.label}</div></div>`,
+    (tile) => html`<div class="stat"><div class="v">${tile.value}</div><div class="k">${tile.label}</div>${tile.note ? html`<div class="n">${tile.note}</div>` : ''}</div>`,
   )}</div>`;
 
 const compact = (n) => (n >= 10000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1)}K` : n.toLocaleString());
@@ -82,7 +82,7 @@ export function yearMultiples(rows, from, to) {
         }
       const rule = svg.querySelector('.sv-rule');
       const hit = svg.querySelector('.sv-hit');
-      hit.addEventListener('pointermove', (e) => {
+      const showAt = (e) => {
         const box = svg.getBoundingClientRect();
         const ux = ((e.clientX - box.left) / box.width) * W;
         const year = Math.round(from + ((ux - left) / plotW) * (to - from));
@@ -94,11 +94,17 @@ export function yearMultiples(rows, from, to) {
           e,
           `<b>${year}</b>${rows.map((r) => `<br><i style="background:${r.color}"></i>${esc(t(r.label))}: ${(r.counts[year - r.from] || 0).toLocaleString()}`).join('')}`,
         );
-      });
-      hit.addEventListener('pointerleave', () => {
+      };
+      const hide = () => {
         rule.setAttribute('visibility', 'hidden');
         tooltip.hide();
-      });
+      };
+      hit.addEventListener('pointermove', showAt);
+      // A tap has no hover: it shows the year where the finger lands, and the numbers stay up after the finger lifts
+      // (a touch "leaves" as it ends). Sliding the chart sideways cancels the touch and takes them down.
+      hit.addEventListener('pointerdown', (e) => e.pointerType === 'touch' && showAt(e));
+      hit.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && hide());
+      hit.addEventListener('pointercancel', hide);
     },
   };
 }

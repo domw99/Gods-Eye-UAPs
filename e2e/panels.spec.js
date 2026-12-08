@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { openApp } from './helpers.js';
+import { openApp, openLayers } from './helpers.js';
 
 // Keyboard and layout details of the panels (dossier, lists, timeline, Moon list).
 
@@ -65,6 +65,7 @@ test.describe('panels', () => {
   test('filter chips and layer switches keep the keyboard focus when they redraw', async ({ page }) => {
     await openApp(page);
     await page.evaluate(() => document.querySelector('details.filters')?.setAttribute('open', ''));
+    await openLayers(page);
     for (const sel of ['[data-evidence="video"]', '[data-status="unresolved"]', '[data-layer="official"]']) {
       await page.locator(sel).focus();
       await page.keyboard.press('Enter');
@@ -172,5 +173,45 @@ test.describe('panels', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#moon-dossier')).toHaveClass(/hidden/);
     await expect(page.locator(`#moon-list [data-key="${key}"]`)).toBeFocused();
+  });
+
+  // Fourteen layer rows filled the panel: on a 900px-high window no case was in sight until they were scrolled past.
+  test('the layers fold away and name the ones that are on, a layer turned on from a link joins them, and the choice is remembered', async ({ page }) => {
+    await openApp(page, '/?layers=geipan');
+    const toggle = page.locator('#layers-toggle');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#layers')).toBeHidden();
+    await expect(page.locator('#layers-on')).toHaveText('· 4 ON');
+    await expect(page.locator('#layers-summary .layer-chip')).toHaveText(['Case files', 'Official U.S. footage', 'GEIPAN (France)', 'My sightings']);
+    const first = await page.locator('#case-list .case-item').first().boundingBox();
+    const panel = await page.locator('#left').boundingBox();
+    expect(first.y + first.height).toBeLessThan(panel.y + panel.height); // a case in sight without scrolling
+    await expect(page.locator('#case-count')).toHaveText(/^\d+ records shown$/); // the list counts official releases too
+    // From the keyboard: open, turn a layer on, and the count follows.
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#layers-summary')).toBeHidden();
+    await page.locator('[data-layer="fireballs"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#layers-on')).toHaveText('· 5 ON');
+    // GEIPAN's row counts the files with a place, and says so.
+    await expect(page.locator('[data-layer="geipan"] .state')).toHaveText(/^\d{1,3}(,\d{3})* on the map$/, { timeout: 30_000 });
+    await page.reload();
+    await expect(page.locator('#case-list .case-item').first()).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('#layers-toggle')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#layers')).toBeVisible();
+  });
+
+  test('the Files and Stats dialogs say how many Blue Book and GEIPAN files are on the map, beside the totals', async ({ page }) => {
+    await openApp(page, '/?layers=bluebook');
+    await expect(page.locator('[data-layer="bluebook"] .state')).toHaveText(/ on the map$/, { timeout: 30_000 });
+    const onMap = (await page.locator('[data-layer="bluebook"] .state').textContent()).replace(' on the map', '');
+    await page.locator('#btn-files').click();
+    await expect(page.locator('.modal .stat', { hasText: 'BLUE BOOK FILES' }).locator('.n')).toHaveText(`${onMap} on the map`);
+    await page.keyboard.press('Escape');
+    await page.locator('#btn-stats').click();
+    await expect(page.locator('.modal .stat', { hasText: 'BLUE BOOK FILES' }).locator('.n')).toHaveText(`${onMap} on the map`, { timeout: 30_000 });
+    await expect(page.locator('.modal .lead')).toContainText('Hover the charts');
   });
 });

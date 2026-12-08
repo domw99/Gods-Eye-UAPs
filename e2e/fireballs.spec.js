@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { openApp } from './helpers.js';
+import { openApp, openLayers } from './helpers.js';
 
 test.describe('Fireballs', () => {
   test.use({ timezoneId: 'UTC' });
 
   test('the layer lists NASA’s fireballs and a click on one opens its file', async ({ page }) => {
     const errors = await openApp(page);
+    await openLayers(page);
     const row = page.locator('#layers [data-layer="fireballs"]');
     await expect(row).toContainText('Fireballs');
     await expect(row).toHaveAttribute('aria-pressed', 'false');

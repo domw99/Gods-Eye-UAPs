@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "用 {a}、{b}、{c} 和 {d} 更新。",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "视觉风格参照 Bilawal Sidhu 的 {link}（MIT）。",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "地球仪：CesiumJS。影像：Esri World Imagery（Powered by Esri）。夜半球城市灯光：NASA Black Marble（VIIRS，2016 年——是今天的灯光，而非案件当年的）。星空：NASA Deep Star Maps 2020（NASA/Goddard SVS；Hipparcos-2、Tycho-2、Gaia DR2）。地图样式与地名：Esri。地形：Re:Earth / Mapterhorn（CC BY 4.0）。地理编码：GeoNames（CC BY 4.0）。媒体：Wikimedia Commons（每个文件注明许可）、DVIDS（公有领域）、Internet Archive。摘要：维基百科（CC BY-SA）。卫星：CelesTrak。",
+  "· {n} ON": "· 已开启 {n} 个",
+  "{n} record shown|{n} records shown": {"other": "显示 {n} 条记录"},
+  "{n} on the map": "地图上 {n} 条",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "应用中每个图层的统计：精选案件、官方档案和民间档案库。轻触图表可查看确切数字。",
+  "drag on the histogram to filter by year · double-tap to reset": "在直方图上拖动以按年份筛选 · 轻点两下重置",
 };

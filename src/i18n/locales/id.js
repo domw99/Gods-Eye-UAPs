@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "Perbarui dengan {a}, {b}, {c} dan {d}.",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "Bahasa visual mengikuti {link} karya Bilawal Sidhu (MIT).",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Globe: CesiumJS. Citra: Esri World Imagery (Powered by Esri). Lampu kota di sisi malam: NASA Black Marble (VIIRS, 2016 — lampu masa kini, bukan lampu pada tahun kasus). Bintang: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Gaya peta dan nama tempat: Esri. Medan: Re:Earth / Mapterhorn (CC BY 4.0). Geokode: GeoNames (CC BY 4.0). Media: Wikimedia Commons (lisensi tertera per berkas), DVIDS (domain publik), Internet Archive. Ringkasan: Wikipedia (CC BY-SA). Satelit: CelesTrak.",
+  "· {n} ON": "· {n} AKTIF",
+  "{n} record shown|{n} records shown": {"other": "{n} catatan ditampilkan"},
+  "{n} on the map": "{n} di peta",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Setiap lapisan di aplikasi, dihitung: kasus pilihan, berkas resmi, dan arsip warga. Ketuk bagan untuk melihat angka pastinya.",
+  "drag on the histogram to filter by year · double-tap to reset": "seret pada histogram untuk memfilter tahun · ketuk dua kali untuk mengatur ulang",
 };

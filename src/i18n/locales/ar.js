@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "للتحديث: {a} و{b} و{c} و{d}.",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "اللغة البصرية مستوحاة من {link} لبيلاوال سيدهو (MIT).",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "الكرة الأرضية: CesiumJS. الصور: Esri World Imagery (Powered by Esri). أضواء المدن على الجانب الليلي: NASA Black Marble (VIIRS، 2016 — أضواء اليوم، لا أضواء سنة الحالة). النجوم: NASA Deep Star Maps 2020 (NASA/Goddard SVS؛ Hipparcos-2 وTycho-2 وGaia DR2). أنماط الخرائط وأسماء الأماكن: Esri. التضاريس: Re:Earth / Mapterhorn (CC BY 4.0). الترميز الجغرافي: GeoNames (CC BY 4.0). الوسائط: ويكيميديا كومنز (الترخيص مذكور لكل ملف)، وDVIDS (ملكية عامة)، وInternet Archive. الملخصات: ويكيبيديا (CC BY-SA). الأقمار الصناعية: CelesTrak.",
+  "· {n} ON": "· {n} مفعّلة",
+  "{n} record shown|{n} records shown": {"zero": "السجلات المعروضة: {n}", "one": "السجلات المعروضة: {n}", "two": "السجلات المعروضة: {n}", "few": "السجلات المعروضة: {n}", "many": "السجلات المعروضة: {n}", "other": "السجلات المعروضة: {n}"},
+  "{n} on the map": "على الخريطة: {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "كل طبقة في التطبيق مع عدّها: الحالات المختارة والملفات الرسمية والأرشيفات المدنية. المس المخططات لمعرفة الأرقام الدقيقة.",
+  "drag on the histogram to filter by year · double-tap to reset": "اسحب على المخطط لتصفية السنوات · المس مرتين لإعادة الضبط",
 };

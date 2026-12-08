@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "Atualize com {a}, {b}, {c} e {d}.",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "Linguagem visual inspirada em {link}, de Bilawal Sidhu (MIT).",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Globo: CesiumJS. Imagens: Esri World Imagery (Powered by Esri). Luzes das cidades no lado noturno: NASA Black Marble (VIIRS, 2016 — as luzes de hoje, não as do ano do caso). Estrelas: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Estilos de mapa e nomes de lugares: Esri. Relevo: Re:Earth / Mapterhorn (CC BY 4.0). Geocodificação: GeoNames (CC BY 4.0). Mídia: Wikimedia Commons (licenças indicadas em cada arquivo), DVIDS (domínio público), Internet Archive. Resumos: Wikipédia (CC BY-SA). Satélites: CelesTrak.",
+  "· {n} ON": "· {n} ATIVAS",
+  "{n} record shown|{n} records shown": {"one": "{n} registro exibido", "other": "{n} registros exibidos"},
+  "{n} on the map": "{n} no mapa",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Cada camada do app, contada: os casos selecionados, os arquivos oficiais e os arquivos civis. Toque nos gráficos para ver os números exatos.",
+  "drag on the histogram to filter by year · double-tap to reset": "arraste no histograma para filtrar por ano · toque duas vezes para redefinir",
 };

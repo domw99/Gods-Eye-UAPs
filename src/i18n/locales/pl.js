@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "Odświeżanie: {a}, {b}, {c} i {d}.",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "Styl wizualny wzorowany na {link} autorstwa Bilawala Sidhu (MIT).",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Glob: CesiumJS. Zdjęcia: Esri World Imagery (Powered by Esri). Światła miast po nocnej stronie: NASA Black Marble (VIIRS, 2016 — dzisiejsze światła, nie te z roku zdarzenia). Gwiazdy: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Style map i nazwy miejsc: Esri. Ukształtowanie terenu: Re:Earth / Mapterhorn (CC BY 4.0). Geokodowanie: GeoNames (CC BY 4.0). Multimedia: Wikimedia Commons (licencja podana przy każdym pliku), DVIDS (domena publiczna), Internet Archive. Streszczenia: Wikipedia (CC BY-SA). Satelity: CelesTrak.",
+  "· {n} ON": "· {n} WŁĄCZONE",
+  "{n} record shown|{n} records shown": {"one": "{n} wpis pokazany", "few": "{n} wpisy pokazane", "many": "{n} wpisów pokazanych", "other": "{n} wpisu pokazanego"},
+  "{n} on the map": "{n} na mapie",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Każda warstwa aplikacji, policzona: wybrane sprawy, oficjalne akta i archiwa cywilne. Dotknij wykresów, aby zobaczyć dokładne liczby.",
+  "drag on the histogram to filter by year · double-tap to reset": "przeciągnij po histogramie, aby filtrować wg roku · stuknij dwukrotnie, aby zresetować",
 };

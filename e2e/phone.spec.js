@@ -210,3 +210,37 @@ test('on a phone, the first visit says the app is roomier on a computer, once', 
   await page.waitForTimeout(3000);
   await expect(note).toBeHidden();
 });
+
+// The layer rows filled the case-list sheet; the first case was 600px below its fold.
+test('on a phone, the layers start folded with the ones that are on named, and a case is in sight', async ({ page }) => {
+  await openApp(page);
+  await expect(page.locator('#layers-toggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#layers-summary .layer-chip')).toHaveText(['Case files', 'Official U.S. footage', 'My sightings']);
+  const first = await page.locator('#case-list .case-item').first().boundingBox();
+  const body = await page.locator('#left .panel-body').boundingBox();
+  expect(first.y + 48).toBeLessThanOrEqual(body.y + body.height); // its title at least, in the sheet as it opens
+  await page.locator('#layers-toggle').tap();
+  await expect(page.locator('[data-layer="cases"]')).toBeVisible();
+});
+
+test('on a touch screen the hints say tap, not hover or double-click', async ({ page }) => {
+  await page.setViewportSize({ width: 915, height: 412 }); // sideways, where the years bar shows its hint
+  await openApp(page);
+  await expect(page.locator('#tl-hint')).toHaveText(/double-tap to reset/);
+  await page.locator('#btn-stats').evaluate((b) => b.click());
+  await expect(page.locator('.modal .lead')).toContainText('Tap the charts');
+});
+
+test('on a phone held sideways, the years bar steps aside while a case is open, and comes back when it closes', async ({ page }) => {
+  await page.setViewportSize({ width: 915, height: 412 });
+  await openApp(page);
+  await expect(page.locator('#timeline')).toBeVisible();
+  const before = (await page.locator('#left').boundingBox()).height;
+  await page.locator('#case-list .case-item').first().tap();
+  await expect(page.locator('#dossier')).not.toHaveClass(/hidden/);
+  await expect(page.locator('#playback')).toBeHidden(); // the newest case has no flight path to play
+  await expect(page.locator('#timeline')).toBeHidden();
+  expect((await page.locator('#left').boundingBox()).height).toBeGreaterThan(before + 60);
+  await page.locator('#dossier-close').tap();
+  await expect(page.locator('#timeline')).toBeVisible();
+});

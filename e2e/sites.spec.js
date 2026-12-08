@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { openApp } from './helpers.js';
+import { openApp, openLayers } from './helpers.js';
 
 /** Look straight down at a place from 300 km up and click the middle of the globe. */
 async function clickAt(page, lat, lon) {
@@ -19,6 +19,7 @@ test.describe('Nuclear sites and military bases', () => {
   test.describe.configure({ timeout: 180_000 }); // two camera moves and clicks on a software-rendered globe
   test('the two layers load on demand, and a click on a site opens what Wikidata says about it', async ({ page }) => {
     const errors = await openApp(page);
+    await openLayers(page); // the layer list starts folded
     const requested = [];
     page.on('request', (r) => requested.push(r.url()));
     const nuclear = page.locator('#layers [data-layer="nuclear"]');

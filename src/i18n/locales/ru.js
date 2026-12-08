@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "Обновить: {a}, {b}, {c} и {d}.",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "Визуальный стиль по мотивам {link} Билавала Сидху (MIT).",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Глобус: CesiumJS. Снимки: Esri World Imagery (Powered by Esri). Огни городов на ночной стороне: NASA Black Marble (VIIRS, 2016 — сегодняшние огни, а не огни года случая). Звёзды: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Стили карты и названия мест: Esri. Рельеф: Re:Earth / Mapterhorn (CC BY 4.0). Геокодирование: GeoNames (CC BY 4.0). Медиа: Wikimedia Commons (лицензия указана у каждого файла), DVIDS (общественное достояние), Internet Archive. Краткие описания: Википедия (CC BY-SA). Спутники: CelesTrak.",
+  "· {n} ON": "· ВКЛЮЧЕНО: {n}",
+  "{n} record shown|{n} records shown": {"one": "показана {n} запись", "few": "показаны {n} записи", "many": "показано {n} записей", "other": "показано {n} записи"},
+  "{n} on the map": "на карте: {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Каждый слой приложения в цифрах: отобранные случаи, официальные файлы и гражданские архивы. Коснитесь графиков, чтобы увидеть точные значения.",
+  "drag on the histogram to filter by year · double-tap to reset": "проведите по гистограмме, чтобы отфильтровать по году · двойное касание — сброс",
 };

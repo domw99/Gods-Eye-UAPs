@@ -1294,4 +1294,9 @@ export default {
   "Refresh with {a}, {b}, {c} and {d}.": "{a}, {b}, {c} और {d} से अद्यतन करें।",
   "Visual language after {link} by Bilawal Sidhu (MIT).": "दृश्य शैली बिलावल सिद्धू के {link} से प्रेरित (MIT)।",
   "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "ग्लोब: CesiumJS. उपग्रह चित्र: Esri World Imagery (Powered by Esri). रात वाले हिस्से की शहरी रोशनी: NASA Black Marble (VIIRS, 2016 — आज की रोशनी, केस वाले वर्ष की नहीं). तारे: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). मानचित्र शैलियाँ और स्थानों के नाम: Esri. भू-भाग: Re:Earth / Mapterhorn (CC BY 4.0). जियोकोडिंग: GeoNames (CC BY 4.0). मीडिया: Wikimedia Commons (हर फ़ाइल के साथ लाइसेंस दिया गया है), DVIDS (सार्वजनिक डोमेन), Internet Archive. सारांश: Wikipedia (CC BY-SA). उपग्रह: CelesTrak.",
+  "· {n} ON": "· {n} चालू",
+  "{n} record shown|{n} records shown": {"one": "{n} रिकॉर्ड दिखाया गया", "other": "{n} रिकॉर्ड दिखाए गए"},
+  "{n} on the map": "मानचित्र पर {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "ऐप की हर परत की गिनती: चुने हुए मामले, आधिकारिक फ़ाइलें और नागरिक अभिलेख। सटीक संख्याओं के लिए चार्ट पर टैप करें।",
+  "drag on the histogram to filter by year · double-tap to reset": "वर्ष से फ़िल्टर करने के लिए हिस्टोग्राम पर खींचें · रीसेट के लिए दो बार टैप करें",
 };

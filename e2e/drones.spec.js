@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openApp } from './helpers.js';
+import { openApp, openLayers } from './helpers.js';
 
 // The FAA UAS facility map is a live service: answer for it, so the test needs no network and always reads the same cell.
 const FACILITY_MAP = /FAA_UAS_FacilityMap_Data\/FeatureServer\/0\/query/;
@@ -9,6 +9,7 @@ test.describe('Drone restrictions', () => {
   test('the layer loads the FAA’s no-drone zones and a click on one opens what it is', async ({ page }) => {
     test.slow(); // about 2,300 shapes laid on the terrain, then a click on the globe: slow on a software GPU
     const errors = await openApp(page);
+    await openLayers(page); // the layer list starts folded
     const row = page.locator('#layers [data-layer="drones"]');
     await expect(row).toContainText('Drone restrictions');
     await expect(row).toHaveAttribute('aria-pressed', 'false');
