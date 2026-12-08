@@ -152,6 +152,7 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 - **Military airspace**: which FAA restricted or warning areas a case falls in.
 - **Geomagnetic activity**, for every case since 1932: the Kp index for the three hours of the case (GFZ Potsdam), NOAA's storm scale, and whether an aurora could have been seen from there (it needs a dark sky and a latitude the auroral oval reaches at that Kp). It is a classic cause of strange lights at low latitudes.
 - **Bright fireballs nearby**, for every case since 1988: any fireball in NASA's record within 600 km and 3 hours, with how long before or after, how far and in which direction. The record holds only the bigger events, so an empty answer does not rule one out.
+- **Strong earthquakes nearby**, for every case since 1900, on request: earthquakes of magnitude 4 or more in the USGS catalogue within 300 km and two days of the case (three days when its time of day is approximate, 500 km when only its region is known), with the magnitude, how far and in which direction, how long before or after, and a link to the USGS event page. A strong quake is sometimes reported with lights or booms, so it is context, never an explanation by itself; before about 1970 the catalogue is thin outside the United States.
 - **Nearest airfields**: the closest airports and military fields, with the distance and direction, and a note that aircraft on approach (landing lights, apparently hanging still) are a common cause of reports near them. The list is of airfields as they are today, and says so.
 - **Visible passes, next 24 hours**, in *Near me* and place search: when the ISS, the brightest satellites and Starlink trains will cross the dark sky there, where each appears, how high it climbs and where it disappears, computed on the device from CelesTrak's orbits (the idea of FindStarlink and Heavens-Above). Low Starlinks crossing a few minutes apart along the same way are shown as one train. Times are in your own time zone, and the file says that brightness varies and a new train can run minutes early or late.
 
@@ -444,6 +445,7 @@ src/
   services/   wiki.js (Wikipedia summaries, Commons media) · sky.js (planets, Moon, stars) · places.js (place search)
               launches.js (Launch Library 2) · weather.js (Open-Meteo) · airspace.js (FAA SUA)
               geomagnetic.js (Kp, aurora) · airfields.js (nearest airfields) · fireballs.js (NASA fireballs)
+              quakesnear.js (USGS earthquakes near a case)
               explain.js (sighting checker scoring) · mufon.js (MUFON Journal issues & page text)
               geipan.js (GEIPAN classes, dates, links) · journals.js (APRO, NICAP, CUFOS)
               textsearch.js (journal full-text search)
