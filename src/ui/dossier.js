@@ -13,6 +13,7 @@ import { launchesNear, cachedLaunchesNear, RateLimitError } from '../services/la
 import { loadKp, kpThirds, kpLabel, stormScale, STORM_NAMES, auroraChance } from '../services/geomagnetic.js';
 import { loadAirfields, nearestAirfields, airfieldProximity, SIZES } from '../services/airfields.js';
 import { loadFireballs, fireballRows, fireballsNear, describeEnergy, fireballsCover, SIGHT_KM } from '../services/fireballs.js';
+import { quakeWindow, quakeQueryUrl, quakesNear, quakesCover, quakesThin, loadQuakesNear, cachedQuakes, QUAKE_MIN_MAG } from '../services/quakesnear.js';
 import { skySection } from './skychart.js';
 import { radarScope } from './radar.js';
 import { JOURNALS_COLOR } from '../services/journals.js';
@@ -328,6 +329,89 @@ function autoFillLaunches() {
   if (!el) return;
   const cached = cachedLaunchesNear(el.dataset.when, 12);
   if (cached) showLaunches(el, cached, el.dataset.when, Number(el.dataset.lat), Number(el.dataset.lon));
+}
+
+/* ── Strong earthquakes near a case on its date (USGS catalogue, asked on demand) ── */
+const QUAKES_SHOWN = 8;
+
+/** The section, with the search it would run kept on the element for the button. */
+function quakeBlock(c) {
+  if (!quakesCover(c.date)) return '';
+  const win = quakeWindow(c.date, { end: c.end, timeApprox: c.timeApprox, precision: c.precision });
+  if (!win) return '';
+  return section(
+    'STRONG EARTHQUAKES NEARBY',
+    html`<div id="d-quakes" data-when="${new Date(c.date).toISOString()}" data-lat="${c.lat}" data-lon="${c.lon}" data-start="${win.start}" data-end="${win.end}" data-days="${win.days}" data-km="${win.radiusKm}" data-region="${c.precision === 'region' ? '1' : ''}" data-approx="${c.timeApprox ? '1' : ''}">
+      <p class="d-text">${t('A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.', { mag: QUAKE_MIN_MAG, km: win.radiusKm, days: win.days })}</p>
+      <div class="btn-row"><button class="chip" data-action="quake-check">${t('CHECK EARTHQUAKES ±{n} DAYS', { n: win.days })}</button></div></div>`,
+  );
+}
+
+/** "40 min before", "5 h after", "2 days before": how far a quake was from the case. */
+function quakeGap(ms) {
+  const min = Math.abs(ms) / 60000;
+  const s = min < 90 ? t('{n} min', { n: Math.round(min) }) : min < 48 * 60 ? t('{n} h', { n: Math.round(min / 60) }) : plural(Math.round(min / 1440), '{n} day', '{n} days');
+  return ms < 0 ? t('{gap} before', { gap: s }) : t('{gap} after', { gap: s });
+}
+
+/** The search kept on the section's element. */
+const quakeSearch = (el) => ({
+  lat: Number(el.dataset.lat),
+  lon: Number(el.dataset.lon),
+  when: el.dataset.when,
+  win: { start: Number(el.dataset.start), end: Number(el.dataset.end), days: Number(el.dataset.days), radiusKm: Number(el.dataset.km) },
+});
+
+async function fillQuakes(el) {
+  const token = renderToken; // the case open when the button was pressed
+  const { lat, lon, win } = quakeSearch(el);
+  mount(el, html`<div class="loading-line">${t('Asking the USGS earthquake catalogue…')}</div>`);
+  let json;
+  try {
+    json = await loadQuakesNear(lat, lon, win);
+  } catch (error) {
+    console.warn('[quakes]', error);
+    if (token !== renderToken || !el.isConnected) return;
+    mount(
+      el,
+      html`<p class="caveat">${t('The USGS earthquake catalogue could not be reached.')}</p>
+        <div class="btn-row"><button class="chip" data-action="quake-check">TRY AGAIN</button></div>`,
+    );
+    return;
+  }
+  // Another case may have been opened while the answer was on its way; it must not land there.
+  if (token !== renderToken || !el.isConnected) return;
+  showQuakes(el, json);
+}
+
+function showQuakes(el, json) {
+  const { lat, lon, when, win } = quakeSearch(el);
+  const rows = quakesNear(json, lat, lon, when, win.radiusKm);
+  const shown = rows.slice(0, QUAKES_SHOWN);
+  const notes = [t('Earthquakes are context, not an explanation: a strong quake is sometimes linked to reported lights or booms, but one nearby on the same day does not show that it caused the sighting. Source: USGS Earthquake Hazards Program (public domain).')];
+  if (quakesThin(when)) notes.push(t('Before about 1970 the catalogue is thin outside the United States, so a quake that is not listed may still have happened.'));
+  if (el.dataset.region) notes.push(t('The position of this case is known only to the region, so the distances are approximate and the search reaches {km} km.', { km: win.radiusKm }));
+  if (el.dataset.approx) notes.push(t('The time of day for this case is approximate, so the search is widened to {n} days on each side.', { n: win.days }));
+  mount(
+    el,
+    html`${shown.length
+      ? html`<ul class="source-list quake-list">${shown.map(
+          (q) => html`<li><span class="badge ${q.mag >= 6 ? 'official' : ''}">${q.mag != null ? `M ${q.mag.toFixed(1)}` : 'M ?'}</span>
+            <span><b>${t('{km} km {dir}', { km: Math.round(q.km), dir: compass(q.bearing) })}</b> · ${quakeGap(q.gapMs)}<br /><span class="dim">${q.url ? html`<a href="${safeUrl(q.url)}" target="_blank" rel="noopener">${q.place} ↗</a>` : q.place}${q.depthKm != null ? ` · ${t('{n} km deep', { n: Math.round(q.depthKm) })}` : ''} · ${fmtDate(new Date(q.time), { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC</span></span></li>`,
+        )}</ul>
+        ${rows.length > shown.length ? html`<p class="d-text dim">${t('The {n} closest in time are listed, of {total}.', { n: shown.length, total: rows.length })}</p>` : ''}`
+      : html`<p class="d-text">${t('No earthquake of magnitude {mag} or more in the USGS catalogue within {km} km, from {days} days before the case began to {days} days after it ended.', { mag: QUAKE_MIN_MAG, km: win.radiusKm, days: win.days })}</p>`}
+      <p class="caveat">${notes.join(' ')}</p>`,
+  );
+}
+
+/** Show a search already answered this visit without a new request. */
+function autoFillQuakes() {
+  const el = document.getElementById('d-quakes');
+  if (!el) return;
+  const { lat, lon, win } = quakeSearch(el);
+  const cached = cachedQuakes(quakeQueryUrl(lat, lon, win));
+  if (cached) showQuakes(el, cached);
 }
 
 const airspaceRow = (a, why) => html`<li><span class="badge" style="color:${AIRSPACE_TYPES[a.type]?.color}">${a.type}</span>
@@ -678,6 +762,7 @@ export function renderCase(item, ctx) {
     ${launchBlock(c.lat, c.lon, c.date)}
     ${geomagBlock(c.date)}
     ${c.precision === 'region' ? '' : fireballBlock(c.date)}
+    ${quakeBlock(c)}
     ${c.precision === 'region' ? '' : airfieldBlock()}
     ${nearUS(c.lat, c.lon) ? section('MILITARY AIRSPACE', html`<div id="d-airspace"><div class="loading-line">Checking FAA special-use airspace…</div></div>`) : ''}
 
@@ -709,6 +794,7 @@ export function renderCase(item, ctx) {
   mount(body(), content);
 
   autoFillLaunches();
+  autoFillQuakes();
   fillWeather(token, c.lat, c.lon, c.date, tracks.find((t) => t.kind === 'uap'), c.timeApprox);
   fillGeomag(token, c.lat, c.lon, c.date, c.timeApprox);
   if (c.precision !== 'region') fillFireballs(token, c.lat, c.lon, c.date, c.timeApprox);
@@ -1202,6 +1288,11 @@ export function bindDossierActions(handlers) {
     if (action === 'launch-check') {
       const el = btn.closest('#d-launches');
       if (el) fillLaunches(el);
+      return;
+    }
+    if (action === 'quake-check') {
+      const el = btn.closest('#d-quakes');
+      if (el) fillQuakes(el);
       return;
     }
     if (action === 'star') {

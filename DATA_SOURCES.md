@@ -45,6 +45,7 @@ The 298 curated case files (`src/data/cases/`) are written for this project. Eac
 | Rocket launches | [Launch Library 2](https://thespacedevs.com/llapi) (free tier, rate-limited) | The Space Devs' terms; the app caches and backs off |
 | Weather at the time of a sighting | [Open-Meteo](https://open-meteo.com/) archive and forecast APIs | CC BY 4.0, free for non-commercial use |
 | Earthquakes in the last 24 hours | [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/) | U.S. government data, public domain |
+| Strong earthquakes near a case on its date (asked when you press the button in the dossier) | [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/) catalogue, through its [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/) | U.S. government data, public domain |
 | Place search | [Photon](https://photon.komoot.io/) (OpenStreetMap data, © OpenStreetMap contributors) | Fair use; the app waits for you to stop typing |
 | Sky at the time (Sun, Moon, planets, bright stars) | Computed on the device with [astronomy-engine](https://github.com/cosinekitty/astronomy) | — |
 | Fonts | Google Fonts (Inter, JetBrains Mono) | SIL Open Font Licence |
