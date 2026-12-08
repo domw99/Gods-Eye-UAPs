@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "Şuradan gör: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "Launch Library sınırına ulaşıldı, bu yüzden fırlatmalar atlandı.",
   "Launch Library was unreachable.": "Launch Library’ye ulaşılamadı.",
-  "Search inside the journals for “{q}”": "Dergilerde “{q}” ara",
   "Play official video: {title}": "Resmî videoyu oynat: {title}",
   "File unavailable: {caption}": "Dosya kullanılamıyor: {caption}",
   "Could not load {file}": "{file} yüklenemedi",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "haritada {n}",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Uygulamadaki her katman sayılmıştır: seçilmiş vakalar, resmî dosyalar ve sivil arşivler. Tam sayılar için grafiklere dokunun.",
   "drag on the histogram to filter by year · double-tap to reset": "yıla göre süzmek için histogram üzerinde sürükleyin · sıfırlamak için iki kez dokunun",
+  "Search the journals and government files for “{q}”": "Dergilerde ve hükümet dosyalarında “{q}” ara",
 };

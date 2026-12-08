@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "Вид глазами: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "Достигнут лимит Launch Library, поэтому запуски пропущены.",
   "Launch Library was unreachable.": "Launch Library была недоступна.",
-  "Search inside the journals for “{q}”": "Искать «{q}» в журналах",
   "Play official video: {title}": "Воспроизвести официальное видео: {title}",
   "File unavailable: {caption}": "Файл недоступен: {caption}",
   "Could not load {file}": "Не удалось загрузить {file}",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "на карте: {n}",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Каждый слой приложения в цифрах: отобранные случаи, официальные файлы и гражданские архивы. Коснитесь графиков, чтобы увидеть точные значения.",
   "drag on the histogram to filter by year · double-tap to reset": "проведите по гистограмме, чтобы отфильтровать по году · двойное касание — сброс",
+  "Search the journals and government files for “{q}”": "Искать «{q}» в журналах и правительственных документах",
 };

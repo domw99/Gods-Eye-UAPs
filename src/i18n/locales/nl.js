@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "Bekijk het vanuit: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "De limiet van Launch Library is bereikt, dus lanceringen zijn overgeslagen.",
   "Launch Library was unreachable.": "Launch Library was niet bereikbaar.",
-  "Search inside the journals for “{q}”": "Zoek “{q}” in de tijdschriften",
   "Play official video: {title}": "Officiële video afspelen: {title}",
   "File unavailable: {caption}": "Bestand niet beschikbaar: {caption}",
   "Could not load {file}": "Kon {file} niet laden",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "{n} op de kaart",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Elke laag in de app, geteld: de geselecteerde zaken, de officiële dossiers en de burgerarchieven. Tik op de grafieken voor de exacte aantallen.",
   "drag on the histogram to filter by year · double-tap to reset": "sleep over het histogram om op jaar te filteren · dubbeltik om te herstellen",
+  "Search the journals and government files for “{q}”": "Zoek „{q}” in de tijdschriften en overheidsdossiers",
 };

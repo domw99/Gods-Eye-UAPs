@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "{who} の視点で見る (V)",
   "Launch Library limit reached, so launches were skipped.": "Launch Library の上限に達したため、打ち上げは確認しませんでした。",
   "Launch Library was unreachable.": "Launch Library に接続できませんでした。",
-  "Search inside the journals for “{q}”": "会報の中で「{q}」を検索",
   "Play official video: {title}": "公式動画を再生：{title}",
   "File unavailable: {caption}": "ファイルを利用できません：{caption}",
   "Could not load {file}": "{file} を読み込めませんでした",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "地図上に{n}件",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "アプリのすべてのレイヤーを集計しました：厳選事案、公式ファイル、民間アーカイブ。グラフをタップすると正確な数値が表示されます。",
   "drag on the histogram to filter by year · double-tap to reset": "ヒストグラムをドラッグして年で絞り込み · ダブルタップでリセット",
+  "Search the journals and government files for “{q}”": "雑誌と政府文書で「{q}」を検索",
 };

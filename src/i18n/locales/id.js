@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "Lihat dari: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "Batas Launch Library tercapai, jadi peluncuran dilewati.",
   "Launch Library was unreachable.": "Launch Library tidak dapat dijangkau.",
-  "Search inside the journals for “{q}”": "Cari “{q}” di dalam jurnal",
   "Play official video: {title}": "Putar video resmi: {title}",
   "File unavailable: {caption}": "Berkas tidak tersedia: {caption}",
   "Could not load {file}": "Tidak dapat memuat {file}",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "{n} di peta",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Setiap lapisan di aplikasi, dihitung: kasus pilihan, berkas resmi, dan arsip warga. Ketuk bagan untuk melihat angka pastinya.",
   "drag on the histogram to filter by year · double-tap to reset": "seret pada histogram untuk memfilter tahun · ketuk dua kali untuk mengatur ulang",
+  "Search the journals and government files for “{q}”": "Cari “{q}” di jurnal dan berkas pemerintah",
 };

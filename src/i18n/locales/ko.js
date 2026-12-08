@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "{who}의 시점으로 보기 (V)",
   "Launch Library limit reached, so launches were skipped.": "Launch Library 한도에 도달해 발사 확인을 건너뛰었습니다.",
   "Launch Library was unreachable.": "Launch Library에 연결할 수 없었습니다.",
-  "Search inside the journals for “{q}”": "저널에서 “{q}” 검색",
   "Play official video: {title}": "공식 영상 재생: {title}",
   "File unavailable: {caption}": "파일을 사용할 수 없음: {caption}",
   "Could not load {file}": "{file}을(를) 불러올 수 없습니다",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "지도에 {n}건",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "앱의 모든 레이어를 집계했습니다: 엄선 사건, 공식 파일, 민간 자료실. 차트를 탭하면 정확한 수치가 표시됩니다.",
   "drag on the histogram to filter by year · double-tap to reset": "히스토그램을 드래그해 연도별로 필터링 · 두 번 탭하면 초기화",
+  "Search the journals and government files for “{q}”": "저널과 정부 문서에서 “{q}” 검색",
 };

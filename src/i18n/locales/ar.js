@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "شاهده من منظور: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "تم بلوغ حد Launch Library، لذا تم تخطي عمليات الإطلاق.",
   "Launch Library was unreachable.": "تعذّر الوصول إلى Launch Library.",
-  "Search inside the journals for “{q}”": "ابحث عن “{q}” في المجلات",
   "Play official video: {title}": "تشغيل الفيديو الرسمي: {title}",
   "File unavailable: {caption}": "الملف غير متاح: {caption}",
   "Could not load {file}": "تعذّر تحميل {file}",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "على الخريطة: {n}",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "كل طبقة في التطبيق مع عدّها: الحالات المختارة والملفات الرسمية والأرشيفات المدنية. المس المخططات لمعرفة الأرقام الدقيقة.",
   "drag on the histogram to filter by year · double-tap to reset": "اسحب على المخطط لتصفية السنوات · المس مرتين لإعادة الضبط",
+  "Search the journals and government files for “{q}”": "ابحث عن «{q}» في المجلات والملفات الحكومية",
 };

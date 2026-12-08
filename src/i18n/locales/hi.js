@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "यहाँ से देखें: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "Launch Library की सीमा पूरी हो गई, इसलिए प्रक्षेपण छोड़ दिए गए।",
   "Launch Library was unreachable.": "Launch Library तक पहुँचा नहीं जा सका।",
-  "Search inside the journals for “{q}”": "पत्रिकाओं में “{q}” खोजें",
   "Play official video: {title}": "आधिकारिक वीडियो चलाएँ: {title}",
   "File unavailable: {caption}": "फ़ाइल उपलब्ध नहीं: {caption}",
   "Could not load {file}": "{file} लोड नहीं हो सका",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "मानचित्र पर {n}",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "ऐप की हर परत की गिनती: चुने हुए मामले, आधिकारिक फ़ाइलें और नागरिक अभिलेख। सटीक संख्याओं के लिए चार्ट पर टैप करें।",
   "drag on the histogram to filter by year · double-tap to reset": "वर्ष से फ़िल्टर करने के लिए हिस्टोग्राम पर खींचें · रीसेट के लिए दो बार टैप करें",
+  "Search the journals and government files for “{q}”": "पत्रिकाओं और सरकारी फ़ाइलों में “{q}” खोजें",
 };

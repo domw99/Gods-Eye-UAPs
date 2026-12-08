@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "从 {who} 的视角观看 (V)",
   "Launch Library limit reached, so launches were skipped.": "已达到 Launch Library 的限额，因此跳过了发射记录。",
   "Launch Library was unreachable.": "无法连接 Launch Library。",
-  "Search inside the journals for “{q}”": "在期刊中搜索“{q}”",
   "Play official video: {title}": "播放官方视频：{title}",
   "File unavailable: {caption}": "文件不可用：{caption}",
   "Could not load {file}": "无法加载 {file}",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "地图上 {n} 条",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "应用中每个图层的统计：精选案件、官方档案和民间档案库。轻触图表可查看确切数字。",
   "drag on the histogram to filter by year · double-tap to reset": "在直方图上拖动以按年份筛选 · 轻点两下重置",
+  "Search the journals and government files for “{q}”": "在期刊和政府文件中搜索“{q}”",
 };

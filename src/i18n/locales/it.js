@@ -753,7 +753,6 @@ export default {
   "See it from: {who} (V)": "Vederlo da: {who} (V)",
   "Launch Library limit reached, so launches were skipped.": "Limite di Launch Library raggiunto, quindi i lanci sono stati saltati.",
   "Launch Library was unreachable.": "Launch Library non era raggiungibile.",
-  "Search inside the journals for “{q}”": "Cerca “{q}” nelle riviste",
   "Play official video: {title}": "Riproduci il video ufficiale: {title}",
   "File unavailable: {caption}": "File non disponibile: {caption}",
   "Could not load {file}": "Impossibile caricare {file}",
@@ -1299,4 +1298,5 @@ export default {
   "{n} on the map": "{n} sulla mappa",
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Ogni livello dell’app, conteggiato: i casi selezionati, i documenti ufficiali e gli archivi civili. Tocca i grafici per i numeri esatti.",
   "drag on the histogram to filter by year · double-tap to reset": "trascina sull’istogramma per filtrare per anno · doppio tocco per ripristinare",
+  "Search the journals and government files for “{q}”": "Cerca «{q}» nelle riviste e nei documenti governativi",
 };

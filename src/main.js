@@ -2687,7 +2687,7 @@ subscribe((s, reason) => {
     return;
   }
   // Searching the journals' full text is always offered for a real word.
-  const journalRow = q.length >= 4 ? html`<li><button type="button" data-journals>⌕ <span>${t('Search inside the journals for “{q}”', { q })}</span><span class="go">TEXT</span></button></li>` : '';
+  const journalRow = q.length >= 4 ? html`<li><button type="button" data-journals>⌕ <span>${t('Search the journals and government files for “{q}”', { q })}</span><span class="go">TEXT</span></button></li>` : '';
   mount(placeList, journalRow);
   placeTimer = setTimeout(async () => {
     placeAbort = new AbortController();
