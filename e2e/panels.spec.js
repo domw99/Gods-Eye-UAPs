@@ -181,8 +181,8 @@ test.describe('panels', () => {
     const toggle = page.locator('#layers-toggle');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('#layers')).toBeHidden();
-    await expect(page.locator('#layers-on')).toHaveText('· 3 ON');
-    await expect(page.locator('#layers-summary .layer-chip')).toHaveText(['Case files', 'Official U.S. footage', 'GEIPAN (France)']);
+    await expect(page.locator('#layers-on')).toHaveText('· 4 ON');
+    await expect(page.locator('#layers-summary .layer-chip')).toHaveText(['Case files', 'Official U.S. footage', 'GEIPAN (France)', 'My sightings']);
     const first = await page.locator('#case-list .case-item').first().boundingBox();
     const panel = await page.locator('#left').boundingBox();
     expect(first.y + first.height).toBeLessThan(panel.y + panel.height); // a case in sight without scrolling
@@ -194,7 +194,7 @@ test.describe('panels', () => {
     await expect(page.locator('#layers-summary')).toBeHidden();
     await page.locator('[data-layer="fireballs"]').focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#layers-on')).toHaveText('· 4 ON');
+    await expect(page.locator('#layers-on')).toHaveText('· 5 ON');
     // GEIPAN's row counts the files with a place, and says so.
     await expect(page.locator('[data-layer="geipan"] .state')).toHaveText(/^\d{1,3}(,\d{3})* on the map$/, { timeout: 30_000 });
     await page.reload();
