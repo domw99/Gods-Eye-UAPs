@@ -51,12 +51,25 @@ describe('case pages', () => {
   });
 
   it('lists the app, the case index, the browse index, the open data and every case in the sitemap', () => {
-    const xml = sitemap(SITE, ['a', 'b'], '2026-01-02');
+    const xml = sitemap(SITE, ['a', 'b'], { lastmod: { b: '2026-01-02' } });
     expect(xml.match(/<url>/g)).toHaveLength(6);
     expect(xml).toContain(`<loc>${SITE}browse/</loc>`);
     expect(xml).toContain(`<loc>${SITE}case/</loc>`);
     expect(xml).toContain(`<loc>${SITE}open-data/</loc>`);
     expect(xml).toContain(`<loc>${SITE}case/b/</loc><lastmod>2026-01-02</lastmod>`);
+    // No date is better than a made-up one (the build date on every page).
+    expect(xml).toContain(`<url><loc>${SITE}case/a/</loc></url>`);
+    expect(xml).toContain(`<url><loc>${SITE}</loc></url>`);
+  });
+
+  it('states when a case was revised only when its file says so', async () => {
+    const { caseUpdated } = await import('../scripts/lib/case-pages.mjs');
+    const ld = (c) => JSON.parse(casePage(c, { site: SITE }).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+    expect(ld(CASES[0]).dateModified).toBeUndefined();
+    expect(ld(CASES[0]).datePublished).toBeUndefined();
+    expect(ld({ ...CASES[0], updated: '2026-03-04' }).dateModified).toBe('2026-03-04');
+    expect(caseUpdated({ updated: 'soon' })).toBeNull();
+    expect(caseUpdated({ updated: '2026-13-45' })).toBeNull();
   });
 });
 

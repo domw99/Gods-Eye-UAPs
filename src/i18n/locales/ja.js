@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "地球儀の描画が止まりました。ブラウザが使用中のグラフィックメモリを取り戻したためです。ページを再読み込みすると元に戻ります。開いていた事案は開いたままです。",
   "RELOAD": "再読み込み",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0の新機能：37件の事例を追加、任意の場所で見える衛星の通過予報、一覧のエクスポート",
+  "{year}: {n} record|{year}: {n} records": {"other": "{year}年: {n}件"},
+  "{n} in the research archives": "研究アーカイブに{n}件",
+  "Refresh with {a}, {b}, {c} and {d}.": "更新するには {a}、{b}、{c}、{d} を実行します。",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "ビジュアルは Bilawal Sidhu の {link}（MIT）に倣っています。",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "地球儀: CesiumJS。画像: Esri World Imagery（Powered by Esri）。夜側の街の灯り: NASA Black Marble（VIIRS、2016年。事例の年ではなく現在の灯り）。星: NASA Deep Star Maps 2020（NASA/Goddard SVS、Hipparcos-2、Tycho-2、Gaia DR2）。地図のスタイルと地名: Esri。地形: Re:Earth / Mapterhorn（CC BY 4.0）。ジオコーディング: GeoNames（CC BY 4.0）。メディア: Wikimedia Commons（ライセンスはファイルごとに表示）、DVIDS（パブリックドメイン）、Internet Archive。概要: Wikipedia（CC BY-SA）。衛星: CelesTrak。",
 };

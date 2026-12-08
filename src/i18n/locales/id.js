@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Globe berhenti digambar: browser mengambil kembali memori grafis yang dipakainya. Muat ulang halaman untuk memunculkannya lagi; kasus yang sedang terbuka tetap terbuka.",
   "RELOAD": "MUAT ULANG",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Baru di 3.0: 37 kasus lagi, lintasan satelit yang terlihat untuk tempat mana pun, dan ekspor daftar",
+  "{year}: {n} record|{year}: {n} records": {"other": "{year}: {n} catatan"},
+  "{n} in the research archives": "{n} di arsip riset",
+  "Refresh with {a}, {b}, {c} and {d}.": "Perbarui dengan {a}, {b}, {c} dan {d}.",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "Bahasa visual mengikuti {link} karya Bilawal Sidhu (MIT).",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Globe: CesiumJS. Citra: Esri World Imagery (Powered by Esri). Lampu kota di sisi malam: NASA Black Marble (VIIRS, 2016 — lampu masa kini, bukan lampu pada tahun kasus). Bintang: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Gaya peta dan nama tempat: Esri. Medan: Re:Earth / Mapterhorn (CC BY 4.0). Geokode: GeoNames (CC BY 4.0). Media: Wikimedia Commons (lisensi tertera per berkas), DVIDS (domain publik), Internet Archive. Ringkasan: Wikipedia (CC BY-SA). Satelit: CelesTrak.",
 };

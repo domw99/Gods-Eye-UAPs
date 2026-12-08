@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Küre artık çizilmiyor: tarayıcı, kürenin kullandığı grafik belleğini geri aldı. Geri getirmek için sayfayı yeniden yükleyin; açık olan vaka açık kalır.",
   "RELOAD": "YENİDEN YÜKLE",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0’da yeni: 37 yeni vaka, her yer için görünür uydu geçişleri ve listeyi dışa aktarma",
+  "{year}: {n} record|{year}: {n} records": {"one": "{year}: {n} kayıt", "other": "{year}: {n} kayıt"},
+  "{n} in the research archives": "araştırma arşivlerinde {n}",
+  "Refresh with {a}, {b}, {c} and {d}.": "{a}, {b}, {c} ve {d} ile güncellenir.",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "Görsel dil, Bilawal Sidhu'nun {link} projesinden (MIT).",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "Küre: CesiumJS. Uydu görüntüleri: Esri World Imagery (Powered by Esri). Gece tarafındaki şehir ışıkları: NASA Black Marble (VIIRS, 2016 — vakanın yılındaki değil, bugünkü ışıklar). Yıldızlar: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Harita stilleri ve yer adları: Esri. Arazi: Re:Earth / Mapterhorn (CC BY 4.0). Coğrafi kodlama: GeoNames (CC BY 4.0). Medya: Wikimedia Commons (lisanslar her dosyada belirtilir), DVIDS (kamu malı), Internet Archive. Özetler: Wikipedia (CC BY-SA). Uydular: CelesTrak.",
 };

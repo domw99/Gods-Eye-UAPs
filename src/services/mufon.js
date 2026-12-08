@@ -77,31 +77,35 @@ export async function loadMufon(base) {
 const textCache = new Map();
 const KEEP_ISSUES = 4; // an issue's text is megabytes once unpacked: the last few read are kept, not every one ever opened
 export async function pageText(is, leaf) {
-  if (!textCache.has(is.id)) {
+  let entry = textCache.get(is.id);
+  if (entry) {
+    // Least recently used goes first: an issue being paged through is not dropped for one opened once in between.
+    textCache.delete(is.id);
+    textCache.set(is.id, entry);
+  } else {
     while (textCache.size >= KEEP_ISSUES) textCache.delete(textCache.keys().next().value);
-    textCache.set(
-      is.id,
-      (async () => {
-        const get = async (suffix) => {
-          const res = await fetchWithTimeout(download(is, suffix), {}, 90_000); // the OCR files are megabytes: slow, not stuck
-          if (!res.ok) throw new Error(`archive.org ${res.status}`);
-          const buf = new Uint8Array(await res.arrayBuffer());
-          // Gzip files arrive as raw bytes; some proxies decode them on the way.
-          if (buf[0] !== 0x1f || buf[1] !== 0x8b) return new TextDecoder().decode(buf);
-          const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
-          return new Response(stream).text();
-        };
-        // Some scans have no page index; their djvu.xml marks every page instead.
-        if (is.text === 'djvu') return { pages: djvuPages(await get('_djvu.xml')) };
-        const [text, index] = await Promise.all([get('_hocr_searchtext.txt.gz'), get('_hocr_pageindex.json.gz')]);
-        return { cps: Array.from(text), index: JSON.parse(index) };
-      })().catch((e) => {
-        textCache.delete(is.id);
-        throw e;
-      }),
-    );
+    entry = (async () => {
+      const get = async (suffix) => {
+        const res = await fetchWithTimeout(download(is, suffix), {}, 90_000); // the OCR files are megabytes: slow, not stuck
+        if (!res.ok) throw new Error(`archive.org ${res.status}`);
+        const buf = new Uint8Array(await res.arrayBuffer());
+        // Gzip files arrive as raw bytes; some proxies decode them on the way.
+        if (buf[0] !== 0x1f || buf[1] !== 0x8b) return new TextDecoder().decode(buf);
+        const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+        return new Response(stream).text();
+      };
+      // Some scans have no page index; their djvu.xml marks every page instead.
+      if (is.text === 'djvu') return { pages: djvuPages(await get('_djvu.xml')) };
+      const [text, index] = await Promise.all([get('_hocr_searchtext.txt.gz'), get('_hocr_pageindex.json.gz')]);
+      return { cps: Array.from(text), index: JSON.parse(index) };
+    })().catch((e) => {
+      // Only this request's entry: once it was evicted, a newer request for the issue may hold the key.
+      if (textCache.get(is.id) === entry) textCache.delete(is.id);
+      throw e;
+    });
+    textCache.set(is.id, entry);
   }
-  const { cps, index, pages } = await textCache.get(is.id);
+  const { cps, index, pages } = await entry;
   if (pages) return joinBrokenWords(pages[leaf]);
   const span = index[leaf];
   return span ? joinBrokenWords(cps.slice(span[0], span[1]).join('').trim()) : '';

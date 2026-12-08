@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "지구본이 더 이상 그려지지 않습니다. 브라우저가 지구본이 쓰던 그래픽 메모리를 회수했습니다. 페이지를 새로 고치면 다시 나타나며, 열어 둔 사건은 그대로 열려 있습니다.",
   "RELOAD": "새로 고침",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0 새 기능: 사례 37건 추가, 어느 곳에서나 보이는 위성 통과 예보, 목록 내보내기",
+  "{year}: {n} record|{year}: {n} records": {"other": "{year}년: {n}건"},
+  "{n} in the research archives": "연구 자료실 {n}건",
+  "Refresh with {a}, {b}, {c} and {d}.": "{a}, {b}, {c}, {d}로 새로 고칩니다.",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "시각 언어는 Bilawal Sidhu의 {link}(MIT)를 따랐습니다.",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "지구본: CesiumJS. 영상: Esri World Imagery (Powered by Esri). 밤 쪽의 도시 불빛: NASA Black Marble (VIIRS, 2016 — 사건 당시가 아닌 오늘날의 불빛). 별: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). 지도 스타일과 지명: Esri. 지형: Re:Earth / Mapterhorn (CC BY 4.0). 지오코딩: GeoNames (CC BY 4.0). 미디어: Wikimedia Commons (파일마다 라이선스 표시), DVIDS (퍼블릭 도메인), Internet Archive. 요약: 위키백과 (CC BY-SA). 위성: CelesTrak.",
 };

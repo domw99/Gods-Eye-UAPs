@@ -69,11 +69,15 @@ export function officialToItem(o) {
  * Is this stored log entry one the app could have written? An entry with no date or id (an older or
  * hand-edited log) would put NaN in the years bar and stop the app from starting, so it is left out.
  */
+// The optional text a log entry may carry; the dossier and the search call string methods on them.
+const TEXT_FIELDS = ['title', 'place', 'shape', 'description', 'duration', 'media'];
 export function isLogEntry(u) {
   return Boolean(
     u && typeof u === 'object' && typeof u.id === 'string' && typeof u.date === 'string' && !Number.isNaN(Date.parse(u.date)) &&
       Number.isFinite(u.lat) && Number.isFinite(u.lon) && Math.abs(u.lat) <= 90 && Math.abs(u.lon) <= 180 &&
-      (u.title === undefined || typeof u.title === 'string'), // a title that is not text would stop the app when the entry is opened
+      // A field that is not text (hand-edited storage, an imported file) would stop the app when the entry is opened.
+      TEXT_FIELDS.every((k) => u[k] == null || typeof u[k] === 'string') &&
+      (u.witnesses == null || typeof u.witnesses === 'string' || Number.isFinite(u.witnesses)),
   );
 }
 

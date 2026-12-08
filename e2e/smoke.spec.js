@@ -192,6 +192,17 @@ test.describe('God’s Eye // UAP', () => {
     await expect(page.locator('#dossier-id')).toHaveText('MUFON FILES');
   });
 
+  test('a link the app rewrites does not trap Back', async ({ page }) => {
+    // …/003 is shown as …/3 once the journal has loaded; that must replace the
+    // entry, or Back lands on …/003, which opens the page and pushes …/3 again.
+    await openApp(page);
+    await page.goto('/#/mufon/1978_01/003');
+    await expect(page.locator('#dossier-id')).toHaveText('MUFON FILES');
+    await expect(page).toHaveURL(/#\/mufon\/1978_01\/3$/);
+    await page.goBack();
+    await expect(page.locator('#dossier')).toHaveClass(/hidden/);
+  });
+
   test('archive layers load their data', async ({ page }) => {
     await openApp(page);
     for (const layer of ['geipan', 'journals']) {

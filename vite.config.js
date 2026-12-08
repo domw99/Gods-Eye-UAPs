@@ -1,13 +1,15 @@
 import { defineConfig } from 'vite';
 import cesium from 'vite-plugin-cesium';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { CASES } from './src/data/cases/index.js';
-import { casePage, caseIndex, sitemap, siteStructuredData, ldJson } from './scripts/lib/case-pages.mjs';
+import { casePage, caseIndex, sitemap, siteStructuredData, ldJson, caseUpdated } from './scripts/lib/case-pages.mjs';
 import { openData } from './scripts/lib/open-data.mjs';
 import { browseGroups, browseIndex, groupPage, groupPath, groupsOf } from './scripts/lib/browse-pages.mjs';
 import { robotsTxt, llmsTxt, llmsFullTxt } from './scripts/lib/llms.mjs';
 import { notFoundPage } from './scripts/lib/page-shell.mjs';
 import { siteUrl } from './scripts/lib/site.mjs';
+import { withBuildAssets } from './scripts/lib/sw-assets.mjs';
 import { similarCases } from './src/data/similar.js';
 import { RELEASE, SITE_URL } from './src/config.js';
 
@@ -63,12 +65,28 @@ export default defineConfig({
         emit('open-data/cases.csv', `\uFEFF${data.csv}`); // the byte-order mark tells Excel the file is UTF-8
         emit('open-data/cases.geojson', data.geojson);
         emit('404.html', notFoundPage({ site: SITE }));
-        emit('sitemap.xml', sitemap(SITE, CASES.map((c) => c.id), today, groups.map(groupPath)));
+        const lastmod = Object.fromEntries(CASES.filter(caseUpdated).map((c) => [c.id, caseUpdated(c)]));
+        emit('sitemap.xml', sitemap(SITE, CASES.map((c) => c.id), { extra: groups.map(groupPath), lastmod }));
         emit('robots.txt', robotsTxt(SITE));
         emit('llms.txt', llmsTxt(CASES, { site: SITE }));
         emit('llms-full.txt', llmsFullTxt(CASES, { site: SITE }));
       },
     },
+    // The service worker learns this build's hashed files, so it can drop earlier builds' from its cache.
+    (() => {
+      let assets = [];
+      return {
+        name: 'sw-build-assets',
+        apply: 'build',
+        generateBundle(_, bundle) {
+          assets = Object.keys(bundle).filter((f) => f.startsWith('assets/'));
+        },
+        writeBundle({ dir }) {
+          const file = path.join(dir, 'sw.js'); // copied from public/ before the bundle is written
+          writeFileSync(file, withBuildAssets(readFileSync(file, 'utf8'), assets));
+        },
+      };
+    })(),
   ],
   server: { port: 5173, host: true },
   preview: { port: 4173 },

@@ -13,6 +13,9 @@
 const PAGES = 'gods-eye-pages-v1';
 const FILES = 'gods-eye-files-v1';
 const PATIENCE = 5000; // ms to wait for the network before showing a saved page
+// This build's hashed files (assets/…). The build writes the list in (scripts/lib/sw-assets.mjs);
+// null in development, where nothing is pruned.
+const BUILD_ASSETS = null;
 
 /** Store a copy. Clone now: the page reads the original's body straight away. */
 function keep(cache, req, res) {
@@ -36,6 +39,27 @@ function unchanged(saved, res) {
 
 self.addEventListener('install', () => self.skipWaiting());
 
+/** Drop the saved hashed files of earlier builds: no page of this build asks for them again. */
+function pruneAssets() {
+  if (!Array.isArray(BUILD_ASSETS)) return Promise.resolve();
+  const current = new Set(BUILD_ASSETS.map((f) => new URL(f, self.location.href).pathname));
+  return caches
+    .open(FILES)
+    .then((cache) =>
+      cache.keys().then((reqs) =>
+        Promise.all(
+          reqs
+            .filter((req) => {
+              const path = new URL(req.url).pathname;
+              return path.includes('/assets/') && !current.has(path);
+            })
+            .map((req) => cache.delete(req)),
+        ),
+      ),
+    )
+    .catch(() => {});
+}
+
 self.addEventListener('activate', (event) => {
   // Only this worker's own caches: the satellite element sets (gods-eye-uap-tle) are kept for two hours so CelesTrak is not asked again.
   event.waitUntil(
@@ -43,6 +67,7 @@ self.addEventListener('activate', (event) => {
       caches
         .keys()
         .then((keys) => Promise.all(keys.filter((k) => /^gods-eye-(pages|files)-/.test(k) && k !== PAGES && k !== FILES).map((k) => caches.delete(k)))),
+      pruneAssets(),
       self.registration?.navigationPreload?.enable().catch(() => {}),
     ]).then(() => self.clients.claim()),
   );

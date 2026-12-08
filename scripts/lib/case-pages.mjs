@@ -52,6 +52,8 @@ export function casePage(c, { site, card = false, similar = [], groups = [] }) {
         isPartOf: { '@type': 'WebSite', name: "God's Eye // UAP", url: site },
         about: { '@type': 'Thing', name: 'Unidentified anomalous phenomena', sameAs: 'https://en.wikipedia.org/wiki/Unidentified_flying_object' },
         temporalCoverage: c.date,
+        // Only a date the case file states; no made-up publication date.
+        ...(caseUpdated(c) ? { dateModified: caseUpdated(c) } : {}),
         contentLocation: {
           '@type': 'Place',
           name: c.place,
@@ -98,7 +100,7 @@ export function casePage(c, { site, card = false, similar = [], groups = [] }) {
 <style>
 :root{color-scheme:dark}
 body{margin:0;background:#05070c;color:#e8eaed;font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:40px 20px 56px}
+main{max-width:680px;margin:0 auto;padding:40px 20px 0}
 a{color:#00d4ff}
 .brand{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-decoration:none}
 h1{font-size:30px;line-height:1.2;margin:18px 0 6px;text-wrap:balance}
@@ -112,7 +114,7 @@ ul{padding-left:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .chips a{display:inline-block;padding:4px 10px;border:1px solid #1d2633;border-radius:999px;text-decoration:none;font-size:14px}
 img{max-width:100%;height:auto;border-radius:8px;margin-top:22px}
-footer{margin-top:40px;font-size:12px;color:#8a93a1}
+footer{max-width:680px;margin:40px auto 0;padding:0 20px 56px;font-size:12px;color:#8a93a1}
 footer a{color:inherit}
 </style>
 </head>
@@ -131,8 +133,8 @@ ${sources.length ? `<h2>Sources</h2>\n<ul>\n${sources.map((s) => `<li><a href="$
 ${groups.length ? `<h2>Browse</h2>\n<ul class="chips">\n${groups.map((g) => `<li><a href="../../browse/${esc(g.kind)}/${esc(g.slug)}/">${esc(g.name)}</a></li>`).join('\n')}\n</ul>` : ''}
 ${similar.length ? `<h2>Similar cases</h2>\n<ul>\n${similar.map((d) => `<li><a href="../${esc(d.id)}/">${esc(d.title)}</a> <span class="meta">${esc(caseDate(d.date))}</span></li>`).join('\n')}\n</ul>` : ''}
 <a class="open" href="${esc(app)}">Open on the 3D globe →</a>
-<footer>God's Eye // UAP · <a href="../">All case files</a> · <a href="../../browse/">Browse</a> · <a href="../../open-data/">Open data</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </main>
+<footer>God's Eye // UAP · <a href="../">All case files</a> · <a href="../../browse/">Browse</a> · <a href="../../open-data/">Open data</a> · <a href="${esc(REPO_URL)}">Source code</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </body>
 </html>
 `;
@@ -248,7 +250,7 @@ export function caseIndex(cases, { site }) {
 <style>
 :root{color-scheme:dark}
 body{margin:0;background:#05070c;color:#e8eaed;font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 0}
 a{color:#00d4ff}
 .brand{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-decoration:none}
 h1{font-size:30px;line-height:1.2;margin:18px 0 6px;text-wrap:balance}
@@ -258,7 +260,7 @@ li{padding:7px 0;border-bottom:1px solid #141a24}
 .meta{font:13px "JetBrains Mono",ui-monospace,monospace;color:#9aa4b2}
 .status{font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;white-space:nowrap}
 .open{display:inline-block;margin:18px 12px 0 0;padding:10px 18px;border:1px solid #00d4ff;border-radius:8px;text-decoration:none;font-weight:600}
-footer{margin-top:40px;font-size:12px;color:#8a93a1}
+footer{max-width:760px;margin:40px auto 0;padding:0 20px 56px;font-size:12px;color:#8a93a1}
 footer a{color:inherit}
 </style>
 </head>
@@ -269,19 +271,35 @@ footer a{color:inherit}
 <p>${esc(description)} Each link opens the case file; from there it opens on the 3D globe with its flight path, the footage and the files.</p>
 <a class="open" href="../">Open the 3D globe →</a><a class="open" href="../browse/">Browse by country, status and more</a><a class="open" href="../open-data/">Download the data</a>
 ${[...groups].map(([k, list]) => `<h2>${esc(k)} · ${list.length}</h2>\n<ul>\n${list.map(row).join('\n')}\n</ul>`).join('\n')}
-<footer>God's Eye // UAP · <a href="../browse/">Browse</a> · <a href="../open-data/">Open data</a> · <a href="${esc(REPO_URL)}">Source code</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </main>
+<footer>God's Eye // UAP · <a href="../browse/">Browse</a> · <a href="../open-data/">Open data</a> · <a href="${esc(REPO_URL)}">Source code</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </body>
 </html>
 `;
 }
 
-/** sitemap.xml for the app, the case index, the browse pages (`extra`: their paths under the site), the open data and every case page. */
-export function sitemap(site, ids, lastmod, extra = []) {
-  const urls = [site, `${site}case/`, `${site}browse/`, `${site}open-data/`, ...extra.map((path) => `${site}${path}`), ...ids.map((id) => `${site}case/${id}/`)];
+/**
+ * When a case's text was last revised, if its file says so (`updated: 'YYYY-MM-DD'`); otherwise null.
+ * The build date is not used: every page would claim to have changed on every deploy, and search
+ * engines learn to ignore a sitemap whose dates are not real.
+ */
+export function caseUpdated(c) {
+  const d = typeof c.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.updated) ? c.updated : null;
+  return d && !Number.isNaN(Date.parse(d)) ? d : null;
+}
+
+/**
+ * sitemap.xml for the app, the case index, the browse pages (`extra`: their paths under the site), the open data and every case page.
+ * `lastmod` maps a case id to the date it was last revised; a page without a known date has no <lastmod>.
+ */
+export function sitemap(site, ids, { extra = [], lastmod = {} } = {}) {
+  const urls = [
+    ...[site, `${site}case/`, `${site}browse/`, `${site}open-data/`, ...extra.map((path) => `${site}${path}`)].map((loc) => ({ loc })),
+    ...ids.map((id) => ({ loc: `${site}case/${id}/`, date: lastmod[id] })),
+  ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}
+${urls.map(({ loc, date }) => `  <url><loc>${esc(loc)}</loc>${date ? `<lastmod>${esc(date)}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
 }

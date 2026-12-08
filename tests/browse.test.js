@@ -120,7 +120,7 @@ describe('browse pages', () => {
     const page = casePage(c, { site: SITE, groups: groupsOf(c, groups) });
     expect(page).toContain('<h2>Browse</h2>');
     expect(page).toContain('href="../../browse/status/unresolved/"');
-    const xml = sitemap(SITE, ['a'], '2026-01-01', groups.map(groupPath));
+    const xml = sitemap(SITE, ['a'], { extra: groups.map(groupPath) });
     expect(xml).toContain(`<loc>${SITE}browse/</loc>`);
     expect(xml).toContain(`<loc>${SITE}browse/country/fr/</loc>`);
     // the app, the case list, the browse index, the open data, every group and the one case
@@ -133,6 +133,23 @@ describe('browse pages', () => {
     expect(page).toContain('<meta name="robots" content="index,follow,max-image-preview:large">');
     expect(page).not.toContain('</script><');
     expect(page).toContain(`<meta property="og:image" content="${SITE}og.jpg">`);
+  });
+
+  it('ends every static page with the same footer, outside <main> so it is the page\'s contentinfo', async () => {
+    const { openData } = await import('../scripts/lib/open-data.mjs');
+    const pages = {
+      case: casePage(CASES[0], { site: SITE }),
+      index: caseIndex(CASES, { site: SITE }),
+      browse: browseIndex(CASES, { site: SITE, groups }),
+      group: groupPage(groups[0], { site: SITE, groups }),
+      openData: openData(CASES, { site: SITE, version: 'x', date: '2026-01-01' }).page,
+      notFound: notFoundPage({ site: SITE }),
+    };
+    for (const [name, page] of Object.entries(pages)) {
+      const footer = page.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+      expect(footer, name).toContain('Source code');
+      expect(page.indexOf('</main>'), name).toBeLessThan(page.indexOf('<footer>'));
+    }
   });
 
   it('has a not-found page with absolute links back, kept out of search, with no script', () => {
