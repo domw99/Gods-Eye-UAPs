@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "Wymieniono pierwsze {n}; pozostałe przypadają później w ciągu dnia.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Globus przestał się rysować: przeglądarka odebrała pamięć graficzną, której używał. Wczytaj stronę ponownie, aby go przywrócić; otwarta sprawa pozostanie otwarta.",
   "RELOAD": "WCZYTAJ PONOWNIE",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Nowość w 3.0: 37 nowych przypadków, widoczne przeloty satelitów dla dowolnego miejsca i eksport listy",
   "STRONG EARTHQUAKES NEARBY": "SILNE TRZĘSIENIA ZIEMI W POBLIŻU",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "Silne trzęsienie ziemi bywa zgłaszane jako huki, drżenie gruntu lub światła na niebie. Tu w katalogu USGS szukane są wstrząsy o magnitudzie {mag} lub większej w promieniu {km} km od przypadku, od {days} dni przed jego początkiem do {days} dni po jego końcu.",
   "CHECK EARTHQUAKES ±{n} DAYS": "SPRAWDŹ TRZĘSIENIA ±{n} DNI",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Każda warstwa aplikacji, policzona: wybrane sprawy, oficjalne akta i archiwa cywilne. Dotknij wykresów, aby zobaczyć dokładne liczby.",
   "drag on the histogram to filter by year · double-tap to reset": "przeciągnij po histogramie, aby filtrować wg roku · stuknij dwukrotnie, aby zresetować",
   "Search the journals and government files for “{q}”": "Szukaj „{q}” w czasopismach i aktach rządowych",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "Nowość w 3.1: trzęsienia ziemi, obiekty jądrowe, bazy wojskowe i strefy zakazu lotów dronów wokół każdego przypadku oraz wyszukiwanie w aktach war.gov",
 };

@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "Показаны первые {n}; остальные будут позже в течение дня.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Глобус перестал отрисовываться: браузер забрал графическую память, которую он использовал. Перезагрузите страницу, чтобы вернуть его; открытое дело останется открытым.",
   "RELOAD": "ПЕРЕЗАГРУЗИТЬ",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Новое в 3.0: ещё 37 случаев, видимые пролёты спутников для любого места и экспорт списка",
   "STRONG EARTHQUAKES NEARBY": "СИЛЬНЫЕ ЗЕМЛЕТРЯСЕНИЯ ПОБЛИЗОСТИ",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "О сильном землетрясении иногда сообщают как о грохоте, дрожании земли или огнях в небе. Здесь в каталоге USGS ищутся толчки магнитудой {mag} и выше в радиусе {km} км от случая, от {days} дн. до его начала до {days} дн. после его окончания.",
   "CHECK EARTHQUAKES ±{n} DAYS": "ПРОВЕРИТЬ ЗЕМЛЕТРЯСЕНИЯ ±{n} ДН.",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Каждый слой приложения в цифрах: отобранные случаи, официальные файлы и гражданские архивы. Коснитесь графиков, чтобы увидеть точные значения.",
   "drag on the histogram to filter by year · double-tap to reset": "проведите по гистограмме, чтобы отфильтровать по году · двойное касание — сброс",
   "Search the journals and government files for “{q}”": "Искать «{q}» в журналах и правительственных документах",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "Новое в 3.1: землетрясения, ядерные объекты, военные базы и запретные для дронов зоны вокруг каждого случая, а также поиск по документам war.gov",
 };

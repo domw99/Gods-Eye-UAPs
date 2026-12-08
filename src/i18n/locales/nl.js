@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "De eerste {n} staan vermeld; de andere komen later op de dag.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "De globe wordt niet meer getekend: de browser heeft het grafische geheugen teruggenomen dat hij gebruikte. Laad de pagina opnieuw om hem terug te krijgen; de zaak die open stond, blijft open.",
   "RELOAD": "OPNIEUW LADEN",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Nieuw in 3.0: 37 extra zaken, zichtbare satellietpassages voor elke plek en export van de lijst",
   "STRONG EARTHQUAKES NEARBY": "ZWARE AARDBEVINGEN IN DE BUURT",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "Een zware aardbeving wordt soms gemeld met knallen, een trillende grond of lichten aan de hemel. Hier wordt in de USGS-catalogus gezocht naar bevingen van magnitude {mag} of meer binnen {km} km van de zaak, van {days} dagen voor het begin tot {days} dagen na het einde.",
   "CHECK EARTHQUAKES ±{n} DAYS": "AARDBEVINGEN ±{n} DAGEN CONTROLEREN",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Elke laag in de app, geteld: de geselecteerde zaken, de officiële dossiers en de burgerarchieven. Tik op de grafieken voor de exacte aantallen.",
   "drag on the histogram to filter by year · double-tap to reset": "sleep over het histogram om op jaar te filteren · dubbeltik om te herstellen",
   "Search the journals and government files for “{q}”": "Zoek „{q}” in de tijdschriften en overheidsdossiers",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "Nieuw in 3.1: aardbevingen, nucleaire locaties, militaire bases en no-flyzones voor drones rond elke zaak, en zoeken in de war.gov-dossiers",
 };

@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "{n} yang pertama dicantumkan; sisanya menyusul lebih lambat pada hari itu.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Globe berhenti digambar: browser mengambil kembali memori grafis yang dipakainya. Muat ulang halaman untuk memunculkannya lagi; kasus yang sedang terbuka tetap terbuka.",
   "RELOAD": "MUAT ULANG",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Baru di 3.0: 37 kasus lagi, lintasan satelit yang terlihat untuk tempat mana pun, dan ekspor daftar",
   "STRONG EARTHQUAKES NEARBY": "GEMPA KUAT DI SEKITAR",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "Gempa kuat kadang dilaporkan disertai dentuman, tanah berguncang, atau cahaya di langit. Ini mencari di katalog USGS gempa bermagnitudo {mag} atau lebih dalam radius {km} km dari kasus, dari {days} hari sebelum kasus dimulai hingga {days} hari setelah berakhir.",
   "CHECK EARTHQUAKES ±{n} DAYS": "PERIKSA GEMPA ±{n} HARI",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Setiap lapisan di aplikasi, dihitung: kasus pilihan, berkas resmi, dan arsip warga. Ketuk bagan untuk melihat angka pastinya.",
   "drag on the histogram to filter by year · double-tap to reset": "seret pada histogram untuk memfilter tahun · ketuk dua kali untuk mengatur ulang",
   "Search the journals and government files for “{q}”": "Cari “{q}” di jurnal dan berkas pemerintah",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "Baru di 3.1: gempa bumi, situs nuklir, pangkalan militer, dan zona larangan drone di sekitar setiap kasus, serta pencarian di berkas war.gov",
 };

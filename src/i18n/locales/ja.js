@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "最初の{n}件を表示しています。残りはその日の後の時間帯です。",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "地球儀の描画が止まりました。ブラウザが使用中のグラフィックメモリを取り戻したためです。ページを再読み込みすると元に戻ります。開いていた事案は開いたままです。",
   "RELOAD": "再読み込み",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0の新機能：37件の事例を追加、任意の場所で見える衛星の通過予報、一覧のエクスポート",
   "STRONG EARTHQUAKES NEARBY": "近くの強い地震",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "強い地震は、轟音や地面の揺れ、空の光とともに報告されることがあります。ここではUSGSのカタログから、事例の{km} km以内でマグニチュード{mag}以上の地震を、事例の始まる{days}日前から終わった{days}日後まで探します。",
   "CHECK EARTHQUAKES ±{n} DAYS": "地震を確認 ±{n}日",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "アプリのすべてのレイヤーを集計しました：厳選事案、公式ファイル、民間アーカイブ。グラフをタップすると正確な数値が表示されます。",
   "drag on the histogram to filter by year · double-tap to reset": "ヒストグラムをドラッグして年で絞り込み · ダブルタップでリセット",
   "Search the journals and government files for “{q}”": "雑誌と政府文書で「{q}」を検索",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "3.1の新機能：各事例の周辺の地震、原子力施設、軍事基地、ドローン飛行禁止区域、そしてwar.gov文書の検索",
 };

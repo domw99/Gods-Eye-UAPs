@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "列出了前 {n} 次；其余的在当天稍晚。",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "地球仪已停止绘制：浏览器收回了它所使用的图形内存。重新加载页面即可恢复；你打开的案件会保持打开。",
   "RELOAD": "重新加载",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0 新增：37 个案例，任意地点可见的卫星过境预报，以及列表导出",
   "STRONG EARTHQUAKES NEARBY": "附近的强烈地震",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "强烈地震有时会伴随轰鸣声、地面晃动或空中光亮被报告。这里在 USGS 目录中查找距案例 {km} 公里以内、震级 {mag} 及以上的地震，时间从案例开始前 {days} 天到结束后 {days} 天。",
   "CHECK EARTHQUAKES ±{n} DAYS": "检查地震 ±{n} 天",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "应用中每个图层的统计：精选案件、官方档案和民间档案库。轻触图表可查看确切数字。",
   "drag on the histogram to filter by year · double-tap to reset": "在直方图上拖动以按年份筛选 · 轻点两下重置",
   "Search the journals and government files for “{q}”": "在期刊和政府文件中搜索“{q}”",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "3.1 新增：每个案例周边的地震、核设施、军事基地和无人机禁飞区，以及 war.gov 文件检索",
 };

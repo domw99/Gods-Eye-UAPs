@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "تُعرض أول {n}؛ والباقي يأتي لاحقًا في اليوم.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "توقفت الكرة الأرضية عن الظهور: استعاد المتصفح ذاكرة الرسوميات التي كانت تستخدمها. أعد تحميل الصفحة لاستعادتها؛ وتبقى الحالة التي كانت مفتوحة مفتوحة.",
   "RELOAD": "أعد التحميل",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "جديد في 3.0: 37 حالة إضافية، ومرور الأقمار الصناعية المرئي لأي مكان، وتصدير القائمة",
   "STRONG EARTHQUAKES NEARBY": "زلازل قوية قريبة",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "يُبلَّغ أحيانًا عن الزلزال القوي مصحوبًا بدويّ أو اهتزاز للأرض أو أضواء في السماء. يبحث هذا في فهرس هيئة المسح الجيولوجي الأمريكية (USGS) عن زلازل بقوة {mag} أو أكثر ضمن {km} كم من الحالة، من {days} أيام قبل بدايتها إلى {days} أيام بعد نهايتها.",
   "CHECK EARTHQUAKES ±{n} DAYS": "تحقق من الزلازل ±{n} أيام",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "كل طبقة في التطبيق مع عدّها: الحالات المختارة والملفات الرسمية والأرشيفات المدنية. المس المخططات لمعرفة الأرقام الدقيقة.",
   "drag on the histogram to filter by year · double-tap to reset": "اسحب على المخطط لتصفية السنوات · المس مرتين لإعادة الضبط",
   "Search the journals and government files for “{q}”": "ابحث عن «{q}» في المجلات والملفات الحكومية",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "جديد في 3.1: الزلازل والمواقع النووية والقواعد العسكرية ومناطق حظر الطائرات المسيّرة حول كل حالة، والبحث في ملفات war.gov",
 };

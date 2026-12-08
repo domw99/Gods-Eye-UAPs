@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "처음 {n}개만 표시합니다. 나머지는 그날 더 늦게 지나갑니다.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "지구본이 더 이상 그려지지 않습니다. 브라우저가 지구본이 쓰던 그래픽 메모리를 회수했습니다. 페이지를 새로 고치면 다시 나타나며, 열어 둔 사건은 그대로 열려 있습니다.",
   "RELOAD": "새로 고침",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0 새 기능: 사례 37건 추가, 어느 곳에서나 보이는 위성 통과 예보, 목록 내보내기",
   "STRONG EARTHQUAKES NEARBY": "인근의 강한 지진",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "강한 지진은 때때로 굉음, 땅의 흔들림, 하늘의 빛과 함께 보고됩니다. 여기서는 USGS 목록에서 사례로부터 {km} km 이내, 규모 {mag} 이상의 지진을 사례 시작 {days}일 전부터 종료 {days}일 후까지 찾습니다.",
   "CHECK EARTHQUAKES ±{n} DAYS": "지진 확인 ±{n}일",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "앱의 모든 레이어를 집계했습니다: 엄선 사건, 공식 파일, 민간 자료실. 차트를 탭하면 정확한 수치가 표시됩니다.",
   "drag on the histogram to filter by year · double-tap to reset": "히스토그램을 드래그해 연도별로 필터링 · 두 번 탭하면 초기화",
   "Search the journals and government files for “{q}”": "저널과 정부 문서에서 “{q}” 검색",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "3.1 새 기능: 각 사례 주변의 지진, 원자력 시설, 군사 기지, 드론 비행 금지 구역, 그리고 war.gov 문서 검색",
 };

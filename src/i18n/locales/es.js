@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "Se muestran los primeros {n}; los demás llegan más tarde en el día.",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "El globo ha dejado de dibujarse: el navegador ha recuperado la memoria gráfica que usaba. Recarga la página para recuperarlo; el caso que tenías abierto seguirá abierto.",
   "RELOAD": "RECARGAR",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Novedades de la 3.0: 37 casos más, pasos visibles de satélites para cualquier lugar y exportación de la lista",
   "STRONG EARTHQUAKES NEARBY": "TERREMOTOS FUERTES CERCANOS",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "Un terremoto fuerte se reporta a veces con estruendos, temblor del suelo o luces en el cielo. Aquí se buscan en el catálogo del USGS sismos de magnitud {mag} o más a menos de {km} km del caso, desde {days} días antes de su inicio hasta {days} días después de su final.",
   "CHECK EARTHQUAKES ±{n} DAYS": "COMPROBAR TERREMOTOS ±{n} DÍAS",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Todas las capas de la app, contadas: los casos seleccionados, los archivos oficiales y los archivos civiles. Toca los gráficos para ver las cifras exactas.",
   "drag on the histogram to filter by year · double-tap to reset": "arrastra sobre el histograma para filtrar por año · toca dos veces para restablecer",
   "Search the journals and government files for “{q}”": "Buscar «{q}» en las revistas y los archivos del gobierno",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "Novedades de la 3.1: terremotos, centrales nucleares, bases militares y zonas de exclusión de drones alrededor de cada caso, y búsqueda en los archivos de war.gov",
 };

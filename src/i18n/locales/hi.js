@@ -1192,7 +1192,6 @@ export default {
   "The first {n} are listed; the others come later in the day.": "पहले {n} सूचीबद्ध हैं; बाकी दिन में बाद में आते हैं।",
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "ग्लोब दिखना बंद हो गया: ब्राउज़र ने वह ग्राफ़िक्स मेमोरी वापस ले ली जिसका वह उपयोग कर रहा था। उसे वापस लाने के लिए पेज फिर से लोड करें; जो केस खुला था वह खुला रहेगा।",
   "RELOAD": "फिर से लोड करें",
-  "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0 में नया: 37 और मामले, किसी भी जगह के लिए दिखने वाले उपग्रह गुज़रने, और सूची का निर्यात",
   "STRONG EARTHQUAKES NEARBY": "आसपास के तेज़ भूकंप",
   "A strong earthquake is sometimes reported with booms, a shaking ground or lights in the sky. This looks in the USGS catalogue for quakes of magnitude {mag} or more within {km} km of the case, from {days} days before it began to {days} days after it ended.": "किसी तेज़ भूकंप के साथ कभी-कभी धमाकों, ज़मीन हिलने या आकाश में रोशनी की सूचना मिलती है। यह USGS सूची में मामले से {km} किमी के भीतर {mag} या उससे अधिक तीव्रता के भूकंप खोजता है, मामले के शुरू होने से {days} दिन पहले से उसके ख़त्म होने के {days} दिन बाद तक।",
   "CHECK EARTHQUAKES ±{n} DAYS": "भूकंप जाँचें ±{n} दिन",
@@ -1299,4 +1298,5 @@ export default {
   "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "ऐप की हर परत की गिनती: चुने हुए मामले, आधिकारिक फ़ाइलें और नागरिक अभिलेख। सटीक संख्याओं के लिए चार्ट पर टैप करें।",
   "drag on the histogram to filter by year · double-tap to reset": "वर्ष से फ़िल्टर करने के लिए हिस्टोग्राम पर खींचें · रीसेट के लिए दो बार टैप करें",
   "Search the journals and government files for “{q}”": "पत्रिकाओं और सरकारी फ़ाइलों में “{q}” खोजें",
+  "New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files": "3.1 में नया: हर मामले के आसपास भूकंप, परमाणु स्थल, सैन्य अड्डे और ड्रोन निषिद्ध क्षेत्र, और war.gov फ़ाइलों में खोज",
 };
