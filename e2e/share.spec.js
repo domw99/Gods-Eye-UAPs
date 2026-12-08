@@ -54,7 +54,7 @@ test.describe('Sharing and the pages search engines read', () => {
     const geo = await (await request.get('/open-data/cases.geojson')).json();
     expect(geo.type).toBe('FeatureCollection');
     const csv = await (await request.get('/open-data/cases.csv')).text();
-    expect(csv.startsWith('id,title,date')).toBe(true);
+    expect(csv).toMatch(/^\uFEFF?id,title,date/); // the byte-order mark tells Excel the file is UTF-8
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('/case/</loc>');
     expect(sitemap).toContain('/open-data/</loc>');
