@@ -162,6 +162,7 @@ export function bindList({ onSelect }) {
   const places = document.getElementById('place-results');
   const rows = () => [...places.querySelectorAll('button')];
   search.addEventListener('keydown', (e) => {
+    if (e.isComposing) return; // Enter that confirms Japanese, Chinese or Korean input is not a search
     if (e.key === 'ArrowDown' && rows().length) {
       e.preventDefault();
       rows()[0].focus();

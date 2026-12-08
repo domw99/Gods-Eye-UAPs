@@ -6,6 +6,7 @@ import { MOON_INK, moonGroup, moonGlyph } from '../data/moon.js';
 import { glyphUrl } from '../layers/glyphs.js';
 import { translateDom } from '../i18n/index.js';
 import { lonDelta } from '../util/geo.js';
+import { fetchWithTimeout } from '../util/net.js';
 
 /**
  * The Moon as a globe you can turn and zoom, like the Earth one. Cesium draws
@@ -195,7 +196,8 @@ export async function createMoonGlobe(container, { base, creditContainer, profil
   let told = false;
   /** NASA's tiles: one quick request tells whether they can be reached at all (the picture that travels with the app shows meanwhile). */
   function probe(def) {
-    fetch(def.url.replace('{z}', '0').replace('{y}', '0').replace('{x}', '0'))
+    // With a timeout: a connection that stalls says "offline" like one that fails.
+    fetchWithTimeout(def.url.replace('{z}', '0').replace('{y}', '0').replace('{x}', '0'))
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
       })

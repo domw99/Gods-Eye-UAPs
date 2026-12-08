@@ -336,11 +336,13 @@ async function fillLaunches(el) {
   const when = el.dataset.when;
   const lat = Number(el.dataset.lat);
   const lon = Number(el.dataset.lon);
+  const token = renderToken; // another record opened while asking: its dossier is not this one's to fill
   mount(el, html`<div class="loading-line">Asking Launch Library 2…</div>`);
   let list;
   try {
     list = await launchesNear(when, 12);
   } catch (error) {
+    if (token !== renderToken) return;
     mount(
       el,
       html`<p class="caveat">${error instanceof RateLimitError ? t('Launch Library allows about 15 look-ups an hour without a key. Try again later.') : t('Launch Library could not be reached.')}</p>
@@ -348,7 +350,7 @@ async function fillLaunches(el) {
     );
     return;
   }
-  showLaunches(el, list, when, lat, lon);
+  if (token === renderToken) showLaunches(el, list, when, lat, lon);
 }
 
 function showLaunches(el, list, when, lat, lon) {
@@ -805,7 +807,7 @@ async function fillWiki(token, container, title) {
       </a>`,
     );
   } catch {
-    mount(container, html`<div class="loading-line">Wikipedia summary unavailable.</div>`);
+    if (token === renderToken) mount(container, html`<div class="loading-line">Wikipedia summary unavailable.</div>`);
   }
 }
 

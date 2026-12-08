@@ -1,5 +1,5 @@
 import { state, update, YEAR_MIN, YEAR_MAX } from '../state.js';
-import { t, translateDom } from '../i18n/index.js';
+import { t, plural, translateDom } from '../i18n/index.js';
 
 /**
  * Year histogram with brush selection. Bars: curated + official + user items
@@ -10,7 +10,7 @@ const LINES = [
   { key: 'bluebook', color: '#ffb547', label: 'Blue Book' },
   { key: 'geipan', color: '#5f8bff', label: 'GEIPAN' },
   { key: 'mufon', color: '#b58cff', label: 'MUFON' },
-  { key: 'journals', color: '#3fd4b0', label: 'archives' },
+  { key: 'journals', color: '#3fd4b0', label: null }, // not a name: worded in the hover text (it is translated)
 ];
 export function createTimeline({ onPlayToggle }) {
   const canvas = document.getElementById('tl-canvas');
@@ -104,8 +104,9 @@ export function createTimeline({ onPlayToggle }) {
       const x = xOf(hoverYear, w);
       g.fillStyle = 'rgba(255,255,255,0.8)';
       g.fillRect(x + bw / 2, pad.t, 1, plotH);
-      const parts = [`${hoverYear === YEAR_MIN ? '≤ 1900' : hoverYear}: ${bars[i]} records`]; // the first bar holds everything up to 1900
-      for (const { key, label } of LINES) if (lines[key]) parts.push(`${lines[key][i]} ${label}`);
+      // The first bar holds everything up to 1900. The series names are proper nouns and stay as they are.
+      const parts = [plural(bars[i], '{year}: {n} record', '{year}: {n} records', { year: hoverYear === YEAR_MIN ? '≤ 1900' : hoverYear })];
+      for (const { key, label } of LINES) if (lines[key]) parts.push(label ? `${lines[key][i]} ${label}` : t('{n} in the research archives', { n: lines[key][i] }));
       if (nuforc) parts.push(`${nuforc[i]} NUFORC`);
       const text = parts.join(' · ');
       g.font = '10.5px JetBrains Mono, monospace';

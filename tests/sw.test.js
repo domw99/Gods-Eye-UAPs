@@ -6,13 +6,17 @@ const SOURCE = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8')
 const PAGE = 'https://example.test/app/';
 
 /** Run the service worker's script against a fake worker scope; returns what it registered. */
-function loadWorker({ fetchImpl, saved = null, cacheNames = [], deleted = [], registration }) {
+function loadWorker({ fetchImpl, saved = null, cacheNames = [], deleted = [], registration, source = SOURCE }) {
   const handlers = {};
   const store = new Map(saved ? [[PAGE, saved]] : []);
   const at = (req) => (typeof req === 'string' ? new URL(req, PAGE).href : req.url);
   const caches = {
     match: async (req) => store.get(at(req)),
-    open: async () => ({ put: async (req, res) => void store.set(at(req), res) }),
+    open: async () => ({
+      put: async (req, res) => void store.set(at(req), res),
+      keys: async () => [...store.keys()].map((url) => ({ url })),
+      delete: async (req) => store.delete(at(req)),
+    }),
     keys: async () => cacheNames,
     delete: async (name) => deleted.push(name) > 0,
   };
@@ -24,7 +28,7 @@ function loadWorker({ fetchImpl, saved = null, cacheNames = [], deleted = [], re
     Promise,
     setTimeout: (...a) => setTimeout(...a),
   };
-  vm.runInNewContext(SOURCE, scope);
+  vm.runInNewContext(source, scope);
   return { handlers, store };
 }
 
@@ -147,6 +151,32 @@ describe('service worker: cleaning up old caches', () => {
     handlers.activate({ waitUntil: (p) => (done = p) });
     await done;
     expect(deleted.sort()).toEqual(['gods-eye-files-v0', 'gods-eye-pages-v0']);
+  });
+
+  it('drops the hashed files of earlier builds, keeping this build\'s and everything else', async () => {
+    const { withBuildAssets } = await import('../scripts/lib/sw-assets.mjs');
+    const source = withBuildAssets(SOURCE, ['assets/main-new.js', 'assets/moon-new.js']);
+    const { handlers, store } = loadWorker({ fetchImpl: async () => new Response(''), source });
+    for (const f of ['assets/main-old.js', 'assets/main-new.js', 'assets/moon-new.js', 'cesium/Cesium.js', 'data/mufon.json']) store.set(`${PAGE}${f}`, new Response(f));
+    let done;
+    handlers.activate({ waitUntil: (p) => (done = p) });
+    await done;
+    expect([...store.keys()].map((u) => u.slice(PAGE.length)).sort()).toEqual(['assets/main-new.js', 'assets/moon-new.js', 'cesium/Cesium.js', 'data/mufon.json']);
+  });
+
+  it('prunes nothing without a build\'s list (the development server)', async () => {
+    const { handlers, store } = loadWorker({ fetchImpl: async () => new Response('') });
+    store.set(`${PAGE}assets/x.js`, new Response('x'));
+    let done;
+    handlers.activate({ waitUntil: (p) => (done = p) });
+    await done;
+    expect(store.has(`${PAGE}assets/x.js`)).toBe(true);
+  });
+
+  it('the build finds the place for its list in the worker', async () => {
+    const { withBuildAssets } = await import('../scripts/lib/sw-assets.mjs');
+    expect(withBuildAssets(SOURCE, ['assets/b.js', 'assets/a.js'])).toContain('const BUILD_ASSETS = ["assets/a.js","assets/b.js"];');
+    expect(() => withBuildAssets('no list here', [])).toThrow();
   });
 });
 

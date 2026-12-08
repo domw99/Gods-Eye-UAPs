@@ -1289,4 +1289,9 @@ export default {
   "closed": "已关闭",
   "military bases": "军事基地",
   "{name} and {name2} — context layers from Wikidata (CC0): about 530 nuclear power plants, reactors, weapons and test sites, and about 5,700 air, naval and missile bases, as listed today, so a site may have opened or closed after a case. Each case file names the nearest of each.": "{name}和{name2}——来自维基数据（CC0）的背景图层：按现今列表约 530 处核电站、反应堆、武器与试验场，以及约 5,700 处空军、海军与导弹基地；因此某处可能在案例之后才启用或关闭。每个案例档案都会列出各类中最近的一处。",
+  "{year}: {n} record|{year}: {n} records": {"other": "{year}年：{n} 条记录"},
+  "{n} in the research archives": "研究档案中 {n} 条",
+  "Refresh with {a}, {b}, {c} and {d}.": "用 {a}、{b}、{c} 和 {d} 更新。",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "视觉风格参照 Bilawal Sidhu 的 {link}（MIT）。",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "地球仪：CesiumJS。影像：Esri World Imagery（Powered by Esri）。夜半球城市灯光：NASA Black Marble（VIIRS，2016 年——是今天的灯光，而非案件当年的）。星空：NASA Deep Star Maps 2020（NASA/Goddard SVS；Hipparcos-2、Tycho-2、Gaia DR2）。地图样式与地名：Esri。地形：Re:Earth / Mapterhorn（CC BY 4.0）。地理编码：GeoNames（CC BY 4.0）。媒体：Wikimedia Commons（每个文件注明许可）、DVIDS（公有领域）、Internet Archive。摘要：维基百科（CC BY-SA）。卫星：CelesTrak。",
 };

@@ -66,5 +66,9 @@ describe('the sighting log across tabs', () => {
     expect(isLogEntry({ ...e('t'), title: 5 })).toBe(false);
     expect(isLogEntry({ ...e('t'), title: 'My light' })).toBe(true);
     expect(isLogEntry(e('t'))).toBe(true);
+    // Every field the dossier calls a string method on must be text.
+    for (const k of ['shape', 'place', 'description', 'duration', 'media']) expect(isLogEntry({ ...e('t'), [k]: { x: 1 } })).toBe(false);
+    expect(isLogEntry({ ...e('t'), shape: 'disc', witnesses: 3, media: '' })).toBe(true);
+    expect(isLogEntry({ ...e('t'), witnesses: [] })).toBe(false);
   });
 });

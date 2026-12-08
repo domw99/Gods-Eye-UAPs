@@ -1289,4 +1289,9 @@ export default {
   "closed": "閉鎖",
   "military bases": "軍事基地",
   "{name} and {name2} — context layers from Wikidata (CC0): about 530 nuclear power plants, reactors, weapons and test sites, and about 5,700 air, naval and missile bases, as listed today, so a site may have opened or closed after a case. Each case file names the nearest of each.": "{name}と{name2} — ウィキデータ（CC0）による背景レイヤー。現在の一覧による約530の原子力発電所・原子炉・兵器施設・核実験場と、約5,700の空軍・海軍・ミサイル基地です。事例の後に開設・閉鎖された施設もあり得ます。各事例ファイルにそれぞれ最寄りのものを示します。",
+  "{year}: {n} record|{year}: {n} records": {"other": "{year}年: {n}件"},
+  "{n} in the research archives": "研究アーカイブに{n}件",
+  "Refresh with {a}, {b}, {c} and {d}.": "更新するには {a}、{b}、{c}、{d} を実行します。",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "ビジュアルは Bilawal Sidhu の {link}（MIT）に倣っています。",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "地球儀: CesiumJS。画像: Esri World Imagery（Powered by Esri）。夜側の街の灯り: NASA Black Marble（VIIRS、2016年。事例の年ではなく現在の灯り）。星: NASA Deep Star Maps 2020（NASA/Goddard SVS、Hipparcos-2、Tycho-2、Gaia DR2）。地図のスタイルと地名: Esri。地形: Re:Earth / Mapterhorn（CC BY 4.0）。ジオコーディング: GeoNames（CC BY 4.0）。メディア: Wikimedia Commons（ライセンスはファイルごとに表示）、DVIDS（パブリックドメイン）、Internet Archive。概要: Wikipedia（CC BY-SA）。衛星: CelesTrak。",
 };

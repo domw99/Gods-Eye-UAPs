@@ -31,7 +31,7 @@ export function titleWithYear(c) {
 
 export const PAGE_CSS = `:root{color-scheme:dark}
 body{margin:0;background:#05070c;color:#e8eaed;font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 0}
 a{color:#00d4ff}
 .brand{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-decoration:none}
 .crumbs{font:13px "JetBrains Mono",ui-monospace,monospace;color:#8a93a1}
@@ -47,7 +47,7 @@ li{padding:7px 0;border-bottom:1px solid #141a24}
 .chips li{padding:0;border:0}
 .chips a{display:inline-block;padding:4px 10px;border:1px solid #1d2633;border-radius:999px;text-decoration:none;font-size:14px}
 .chips small{color:#9aa4b2}
-footer{margin-top:40px;font-size:12px;color:#8a93a1}
+footer{max-width:760px;margin:40px auto 0;padding:0 20px 56px;font-size:12px;color:#8a93a1}
 footer a{color:inherit}`;
 
 /**
@@ -82,8 +82,8 @@ ${PAGE_CSS}
 <body>
 <main>
 ${body}
-<footer>God's Eye // UAP · <a href="${root}case/">All case files</a> · <a href="${root}browse/">Browse</a> · <a href="${root}open-data/">Open data</a> · <a href="${esc(REPO_URL)}">Source code</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </main>
+<footer>God's Eye // UAP · <a href="${root}case/">All case files</a> · <a href="${root}browse/">Browse</a> · <a href="${root}open-data/">Open data</a> · <a href="${esc(REPO_URL)}">Source code</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </body>
 </html>
 `;

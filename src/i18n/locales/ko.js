@@ -1289,4 +1289,9 @@ export default {
   "closed": "폐쇄",
   "military bases": "군사 기지",
   "{name} and {name2} — context layers from Wikidata (CC0): about 530 nuclear power plants, reactors, weapons and test sites, and about 5,700 air, naval and missile bases, as listed today, so a site may have opened or closed after a case. Each case file names the nearest of each.": "{name}와 {name2} — 위키데이터(CC0)의 배경 레이어: 현재 목록 기준 약 530곳의 원자력 발전소·원자로·무기 시설·핵실험장과 약 5,700곳의 공군·해군·미사일 기지입니다. 사례 이후에 열리거나 닫힌 시설도 있을 수 있습니다. 각 사례 파일에 종류별로 가장 가까운 곳을 표시합니다.",
+  "{year}: {n} record|{year}: {n} records": {"other": "{year}년: {n}건"},
+  "{n} in the research archives": "연구 자료실 {n}건",
+  "Refresh with {a}, {b}, {c} and {d}.": "{a}, {b}, {c}, {d}로 새로 고칩니다.",
+  "Visual language after {link} by Bilawal Sidhu (MIT).": "시각 언어는 Bilawal Sidhu의 {link}(MIT)를 따랐습니다.",
+  "Globe: CesiumJS. Imagery: Esri World Imagery (Powered by Esri). Night-side city lights: NASA Black Marble (VIIRS, 2016 — today’s lights, not those of the case year). Stars: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). Map styles and place names: Esri. Terrain: Re:Earth / Mapterhorn (CC BY 4.0). Geocoding: GeoNames (CC BY 4.0). Media: Wikimedia Commons (licences shown per file), DVIDS (public domain), Internet Archive. Summaries: Wikipedia (CC BY-SA). Satellites: CelesTrak.": "지구본: CesiumJS. 영상: Esri World Imagery (Powered by Esri). 밤 쪽의 도시 불빛: NASA Black Marble (VIIRS, 2016 — 사건 당시가 아닌 오늘날의 불빛). 별: NASA Deep Star Maps 2020 (NASA/Goddard SVS; Hipparcos-2, Tycho-2, Gaia DR2). 지도 스타일과 지명: Esri. 지형: Re:Earth / Mapterhorn (CC BY 4.0). 지오코딩: GeoNames (CC BY 4.0). 미디어: Wikimedia Commons (파일마다 라이선스 표시), DVIDS (퍼블릭 도메인), Internet Archive. 요약: 위키백과 (CC BY-SA). 위성: CelesTrak.",
 };

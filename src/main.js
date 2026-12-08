@@ -551,6 +551,7 @@ function ensureBlueBook() {
   bluebookPromise ||= (async () => {
     renderLayersNow({ bluebook: 'loading…' });
     const res = await fetch(`${BASE}data/bluebook.json`);
+    if (!res.ok) throw new Error(`bluebook.json ${res.status}`); // a 404 page is not a JSON error
     const data = await res.json();
     const records = data.records.map(([id, lat, lon, prec, place]) => {
       const m = id.match(/^(\d{4})-(\d{1,2})?/);
@@ -695,6 +696,7 @@ function ensureNuforc() {
   nuforcPromise ||= (async () => {
     renderLayersNow({ nuforc: 'loading…' });
     const res = await fetch(`${BASE}data/nuforc.json`);
+    if (!res.ok) throw new Error(`nuforc.json ${res.status}`);
     nuforc = await res.json();
     nuforcLayer.setData(nuforc.lat, {
       lat: (_, i) => nuforc.lat[i],
@@ -986,7 +988,8 @@ function select(key, source = 'api') {
   return true;
 }
 
-async function selectBlueBook(id) {
+/** fromRoute: opened from the address (a link, Back / Forward), so the entry is replaced, not added. */
+async function selectBlueBook(id, { fromRoute = false } = {}) {
   focusRecord();
   stopTour();
   story.stop(true);
@@ -1011,11 +1014,13 @@ async function selectBlueBook(id) {
       duration: 2,
       offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-55), rec.prec === 1 ? 900e3 : 60e3),
     });
-  setHash(`#/bluebook/${encodeURIComponent(id)}`);
+  // The await above outlasts the routing flag; replacing keeps Back from landing
+  // on a differently encoded address that routes here and pushes again.
+  setHash(`#/bluebook/${encodeURIComponent(id)}`, { replace: fromRoute });
   setTarget(`BLUE BOOK ${rec.place}`.slice(0, 40).toUpperCase());
 }
 
-async function selectGeipan(id) {
+async function selectGeipan(id, { fromRoute = false } = {}) {
   focusRecord();
   stopTour();
   story.stop(true);
@@ -1041,15 +1046,15 @@ async function selectGeipan(id) {
       duration: 2,
       offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-55), rec.prec === 1 ? 400e3 : 45e3),
     });
-  setHash(`#/geipan/${encodeURIComponent(id)}`);
+  setHash(`#/geipan/${encodeURIComponent(id)}`, { replace: fromRoute });
   setTarget(`GEIPAN ${rec.place}`.slice(0, 40).toUpperCase());
 }
 
-const selectMufonPage = (issueId, leaf, recordIndex = null) => selectArchivePage('mufon', issueId, leaf, recordIndex);
-const selectJournalPage = (issueId, leaf, recordIndex = null) => selectArchivePage('journals', issueId, leaf, recordIndex);
+const selectMufonPage = (issueId, leaf, recordIndex = null, opts) => selectArchivePage('mufon', issueId, leaf, recordIndex, opts);
+const selectJournalPage = (issueId, leaf, recordIndex = null, opts) => selectArchivePage('journals', issueId, leaf, recordIndex, opts);
 
 /** Open a page of the MUFON Journal ('mufon') or of the research archives ('journals'). */
-async function selectArchivePage(layer, issueId, leaf, recordIndex = null) {
+async function selectArchivePage(layer, issueId, leaf, recordIndex = null, { fromRoute = false } = {}) {
   focusRecord();
   stopTour();
   story.stop(true);
@@ -1077,7 +1082,8 @@ async function selectArchivePage(layer, issueId, leaf, recordIndex = null) {
       duration: 2,
       offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-55), 60e3),
     });
-  setHash(`#/${layer === 'mufon' ? 'mufon' : 'journal'}/${encodeURIComponent(is.id)}/${leaf}`);
+  // #/mufon/x/007 normalises to …/7 here; from a route that replaces the entry (see selectBlueBook).
+  setHash(`#/${layer === 'mufon' ? 'mufon' : 'journal'}/${encodeURIComponent(is.id)}/${leaf}`, { replace: fromRoute });
   const tag = layer === 'mufon' ? 'MUFON' : SERIES_SHORT[is.series] || 'ARCHIVE';
   setTarget(`${tag} ${record ? record.place : issueDate(is)}`.slice(0, 40).toUpperCase());
 }
@@ -1134,15 +1140,15 @@ function routeFromHash() {
   }
   const mj = location.hash.match(/^#\/(mufon|journal)\/([^/]+)\/(\d+)$/);
   if (mj) {
-    (mj[1] === 'mufon' ? selectMufonPage : selectJournalPage)(decodeHashPart(mj[2]), +mj[3]);
+    (mj[1] === 'mufon' ? selectMufonPage : selectJournalPage)(decodeHashPart(mj[2]), +mj[3], null, { fromRoute: true });
     return true;
   }
   const m = location.hash.match(/^#\/(case|official|user|bluebook|geipan)\/(.+)$/);
   if (!m) return false;
   const [, kind, raw] = m;
   const id = decodeHashPart(raw);
-  if (kind === 'bluebook') selectBlueBook(id);
-  else if (kind === 'geipan') selectGeipan(id);
+  if (kind === 'bluebook') selectBlueBook(id, { fromRoute: true });
+  else if (kind === 'geipan') selectGeipan(id, { fromRoute: true });
   else if (!select(`${kind}:${id}`, 'hash')) {
     toast(kind === 'user' ? 'That sighting is not in this browser’s log' : t('Nothing found for “{id}”', { id }));
     return false;
@@ -2525,6 +2531,7 @@ function moonKey(e, typing) {
 }
 
 window.addEventListener('keydown', (e) => {
+  if (e.isComposing) return; // Esc or Enter inside an input method's composition belongs to it, not to the app
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (isMoonOpen()) return moonKey(e, typing);
   if (e.key === 'Escape') {

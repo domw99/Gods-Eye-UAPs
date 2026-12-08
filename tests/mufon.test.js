@@ -179,6 +179,54 @@ describe('the page text cache', () => {
       globalThis.fetch = real;
     }
   });
+
+  it('lets go of the issue read longest ago, not the one opened first', async () => {
+    const { pageText } = await import('../src/services/mufon.js');
+    const asked = [];
+    const real = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      asked.push(String(url));
+      return new Response(String(url).includes('pageindex') ? '[[0,5]]' : 'hello world');
+    };
+    const issue = (n) => ({ id: `lru-${n}`, item: `lru${n}`, file: `lru${n}`, text: 'hocr' });
+    try {
+      for (const n of [0, 1, 2, 3]) await pageText(issue(n), 0);
+      await pageText(issue(0), 0); // read again: now the most recent
+      await pageText(issue(4), 0); // makes room by dropping 1
+      const before = asked.length;
+      await pageText(issue(0), 0);
+      expect(asked.length).toBe(before);
+      await pageText(issue(1), 0);
+      expect(asked.length).toBe(before + 2);
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+
+  it('a request that fails after its issue was dropped does not throw out a newer copy', async () => {
+    const { pageText } = await import('../src/services/mufon.js');
+    const real = globalThis.fetch;
+    let fail;
+    let asked = 0;
+    globalThis.fetch = (url) => {
+      if (String(url).includes('slow') && !fail) return new Promise((_, reject) => (fail = () => reject(new Error('offline'))));
+      asked++;
+      return Promise.resolve(new Response(String(url).includes('pageindex') ? '[[0,5]]' : 'hello world'));
+    };
+    const slow = { id: 'race-slow', item: 'slow', file: 'slow', text: 'hocr' };
+    try {
+      const first = pageText(slow, 0).catch(() => 'failed');
+      for (const n of [1, 2, 3, 4]) await pageText({ id: `race-${n}`, item: `r${n}`, file: `r${n}`, text: 'hocr' }, 0);
+      expect(await pageText(slow, 0)).toBe('hello'); // a new copy, the first request still pending
+      fail();
+      expect(await first).toBe('failed');
+      const before = asked;
+      expect(await pageText(slow, 0)).toBe('hello');
+      expect(asked).toBe(before); // still held
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
 });
 
 describe('the page text request', () => {

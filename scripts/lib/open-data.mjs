@@ -178,7 +178,7 @@ export function openData(cases, { site, version, date }) {
 <style>
 :root{color-scheme:dark}
 body{margin:0;background:#05070c;color:#e8eaed;font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 0}
 a{color:#00d4ff}
 .brand{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-decoration:none}
 h1{font-size:30px;line-height:1.2;margin:18px 0 6px;text-wrap:balance}
@@ -192,7 +192,7 @@ td{padding:7px 10px 7px 0;border-bottom:1px solid #141a24;vertical-align:top}
 td:first-child{font:13px "JetBrains Mono",ui-monospace,monospace;color:#9aa4b2;white-space:nowrap}
 code,pre{font:13px "JetBrains Mono",ui-monospace,monospace}
 pre{background:#0b1018;border:1px solid #141a24;border-radius:8px;padding:12px;overflow-x:auto}
-footer{margin-top:40px;font-size:12px;color:#8a93a1}
+footer{max-width:760px;margin:40px auto 0;padding:0 20px 56px;font-size:12px;color:#8a93a1}
 footer a{color:inherit}
 </style>
 </head>
@@ -217,8 +217,8 @@ ${fields.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('
   .then(({ records }) => records.filter((c) => c.status === 'unresolved'));</pre>
 <h2>Accuracy</h2>
 <p>Positions follow the sources and are only as exact as <code>locationPrecision</code> says. Flight paths are reconstructions; each says what it is based on, and “approximate” ones are drawn from descriptions. A status says what the evidence supports, not what anyone believes. Corrections are welcome as <a href="${esc(REPO_URL)}/issues">issues on GitHub</a>.</p>
-<footer>God's Eye // UAP · <a href="../case/">All case files</a> · <a href="../browse/">Browse</a> · <a href="../">The 3D globe</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </main>
+<footer>God's Eye // UAP · <a href="../case/">All case files</a> · <a href="../browse/">Browse</a> · <a href="../">The 3D globe</a> · <a href="${esc(REPO_URL)}">Source code</a> · made by <a href="${AUTHOR_URL}">${AUTHOR}</a></footer>
 </body>
 </html>
 `;
