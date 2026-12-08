@@ -308,6 +308,7 @@ describe('label tables', () => {
     const fields = await import('../src/services/airfields.js');
     const geipan = await import('../src/services/geipan.js');
     const sky = await import('../src/services/sky.js');
+    const sites = await import('../src/services/sites.js');
     const keys = new Map();
     const need = (text, where) => text && keys.set(text, where);
     for (const [k, v] of Object.entries(tax.EVIDENCE)) {
@@ -324,6 +325,8 @@ describe('label tables', () => {
     for (const [k, v] of Object.entries(air.AIRSPACE_TYPES)) need(v.label, `AIRSPACE_TYPES.${k}`);
     for (const [k, v] of Object.entries(drones.DRONE_KINDS)) need(v.label, `DRONE_KINDS.${k}`);
     for (const size of fields.SIZES) need(size, 'airfield size');
+    for (const [layer, kinds] of Object.entries(sites.SITE_KINDS)) for (const kind of kinds) need(kind, `SITE_KINDS.${layer}`);
+    for (const [layer, list] of Object.entries(sites.SITE_STATUS)) for (const status of list) need(status, `SITE_STATUS.${layer}`);
     for (const [k, v] of Object.entries(geipan.GEIPAN_CLASSES)) {
       need(v.label, `GEIPAN_CLASSES.${k}.label`);
       need(v.long, `GEIPAN_CLASSES.${k}.long`);

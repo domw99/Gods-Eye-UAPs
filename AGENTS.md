@@ -20,7 +20,7 @@ A static web app (no backend, no accounts, no API keys): a CesiumJS 3D globe of 
 | `npm run data` | Rebuilds every dataset in `public/data/` from its source (slow, network) |
 | `npm run build:changelog` / `build:notices` | Regenerate `CHANGELOG.md` / `THIRD_PARTY_NOTICES.md`. Tests fail when they are stale |
 | `npm run i18n:add strings.json` | Add interface strings to all 15 language files (see below) |
-| `npm run build:kp` / `build:fireballs` / `build:airfields` | Rebuild those bundled datasets (Kp index, NASA fireballs, airfields) |
+| `npm run build:kp` / `build:fireballs` / `build:airfields` / `build:sites` | Rebuild those bundled datasets (Kp index, NASA fireballs, airfields, nuclear sites and military bases from Wikidata) |
 | `npm run mcp` | Start the MCP server for AI assistants ([docs/MCP.md](docs/MCP.md)); `scripts/lib/mcp.mjs` holds the tools |
 
 ## Where things are

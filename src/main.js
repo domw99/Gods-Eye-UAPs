@@ -27,7 +27,7 @@ import { listRecord, listCsv, listGeoJson, describeFilters, exportName } from '.
 import { createTimeline, countByYear } from './ui/timeline.js';
 import {
   renderCase, renderOfficial, renderBlueBook, renderNuforc, renderUser, renderSatellite,
-  renderSkyCheck, renderPasses, redrawDossier, closeDossier, bindDossierActions, showOcr, renderLaunchPad, renderQuake, renderFireball, fireballEnergy, renderAirspace, renderDroneZone, renderMufon, showMufonText, renderGeipan, renderNearby,
+  renderSkyCheck, renderPasses, redrawDossier, closeDossier, bindDossierActions, showOcr, renderLaunchPad, renderQuake, renderFireball, renderSite, siteLine, fireballEnergy, renderAirspace, renderDroneZone, renderMufon, showMufonText, renderGeipan, renderNearby,
 } from './ui/dossier.js';
 import { loadMufon, issueDate, pageNumber } from './services/mufon.js';
 import { loadQuakes, quakeSize, quakeColor } from './services/quakes.js';
@@ -49,6 +49,7 @@ import { searchPlaces } from './services/places.js';
 import { loadKp, kpThirds, auroraChance } from './services/geomagnetic.js';
 import { loadAirfields, nearestAirfields } from './services/airfields.js';
 import { loadFireballs, fireballRows, fireballsNear, fireballSize, fireballsCover, SIGHT_KM } from './services/fireballs.js';
+import { loadSites, siteRows, siteInYears } from './services/sites.js';
 import { rankCandidates, describeChecks, confidenceLabel, HEIGHTS, MOTIONS } from './services/explain.js';
 import { createStory } from './ui/story.js';
 import { toast, esc, html, mount } from './util/dom.js';
@@ -154,6 +155,13 @@ const journalsLayer = createPointLayer(viewer, { name: 'journals', color: JOURNA
 const geipanLayer = createPointLayer(viewer, { name: 'geipan', color: GEIPAN_COLOR, size: 18, alpha: 0.95 });
 const quakeLayer = createPointLayer(viewer, { name: 'quakes', color: '#e6c37a', size: 16, alpha: 0.92, near: 1.35, far: 0.7 });
 const fireballLayer = createPointLayer(viewer, { name: 'fireballs', color: '#fff3b0', size: 16, alpha: 0.95, near: 1.35, far: 0.7 });
+// Context, not records: the nuclear sites and military bases many famous cases happened near.
+const siteLayers = {
+  nuclear: createPointLayer(viewer, { name: 'nuclear', color: '#5cffa1', size: 15, alpha: 0.92, near: 1.35, far: 0.6 }),
+  bases: createPointLayer(viewer, { name: 'bases', color: '#c9d16a', size: 13, alpha: 0.88, near: 1.35, far: 0.55 }),
+};
+const siteRowsBy = { nuclear: [], bases: [] }; // filled the first time each layer is shown
+const sitesLoading = {}; // the request in flight per layer, so toggling quickly asks once
 const nuforcLayer = createPointLayer(viewer, { name: 'nuforc', color: '#ff7a45', size: 8, alpha: 0.5, near: 1.4, far: 0.8, underneath: true });
 const satLayer = createSatelliteLayer(viewer, (msg) => renderLayersNow({ satellites: msg.replace(/ \(CelesTrak, live\)/, '') }));
 const buildingLayer = createBuildingLayer(viewer, { onStatus: (s) => renderLayersNow({ buildings: s }) });
@@ -179,7 +187,7 @@ let mufon = null; // { issues, records, byIssueId, cases, chapters }
 let shareImage = ''; // the card last shown in the share dialog, released when the next is made
 let geipan = null; // { meta, records, byId }
 let journals = null; // { series, issues, records, byIssueId, cases }
-const layerCounts = { cases: CASE_ITEMS.length, official: '…', bluebook: '10k', geipan: '2.8k', mufon: '2.5k', journals: '2.5k', nuforc: '80k', satellites: 'live', launches: 'live', quakes: 'live', fireballs: '0.9k', airspace: '1.5k', drones: '2.3k', buildings: 'zoom in', user: userItems.length };
+const layerCounts = { cases: CASE_ITEMS.length, official: '…', bluebook: '10k', geipan: '2.8k', mufon: '2.5k', journals: '2.5k', nuforc: '80k', satellites: 'live', launches: 'live', quakes: 'live', fireballs: '0.9k', airspace: '1.5k', drones: '2.3k', nuclear: '0.5k', bases: '5.7k', buildings: 'zoom in', user: userItems.length };
 
 loadingStep(t('LOADING CASE FILES…'), 45);
 try {
@@ -336,6 +344,7 @@ function refresh() {
     layerCounts.nuforc = n.toLocaleString();
   }
   if (fireballRowsList.length && state.layers.fireballs) layerCounts.fireballs = fireballLayer.filter((i, year) => inYearRange(year)).toLocaleString();
+  for (const layer of ['nuclear', 'bases']) if (siteRowsBy[layer].length && state.layers[layer]) layerCounts[layer] = filterSites(layer);
   layerCounts.user = userItems.length;
   renderLayersNow();
   renderActiveFilters();
@@ -375,6 +384,10 @@ async function applyLayers() {
   if (L.quakes) ensureQuakes();
   fireballLayer.show = L.fireballs;
   if (L.fireballs) ensureFireballs();
+  for (const layer of ['nuclear', 'bases']) {
+    siteLayers[layer].show = L[layer];
+    if (L[layer]) ensureSites(layer);
+  }
   if (L.launches) ensureLaunches();
   airspaceLayer.show = L.airspace;
   if (L.airspace && !airspaceLayer.count) ensureAirspaceLayer();
@@ -465,6 +478,33 @@ function ensureFireballs() {
     }
   })();
   return fireballsLoading;
+}
+
+/** Show the sites that existed in the chosen years (a site with no dates always shows); the count shown, formatted. */
+function filterSites(layer) {
+  const rows = siteRowsBy[layer];
+  const [y0, y1] = state.yearRange || [-Infinity, Infinity];
+  return siteLayers[layer].filter((i) => siteInYears(rows[i], y0, y1)).toLocaleString();
+}
+/** The bundled nuclear sites or military bases (Wikidata): one request each, the first time the layer is shown. */
+function ensureSites(layer) {
+  if (siteRowsBy[layer].length) return Promise.resolve();
+  sitesLoading[layer] ||= (async () => {
+    renderLayersNow({ [layer]: 'loading…' });
+    try {
+      siteRowsBy[layer] = siteRows(await loadSites(layer, BASE));
+      siteLayers[layer].setData(siteRowsBy[layer], { lat: (s) => s.lat, lon: (s) => s.lon, year: () => YEAR_MAX });
+      renderLayersNow({ [layer]: filterSites(layer) });
+    } catch (e) {
+      console.warn(`[${layer}]`, e);
+      renderLayersNow({ [layer]: 'offline' });
+      if (layer === 'nuclear') toast('Nuclear sites unavailable');
+      else toast('Military bases unavailable');
+    } finally {
+      delete sitesLoading[layer];
+    }
+  })();
+  return sitesLoading[layer];
 }
 
 let quakeRows = [];
@@ -1396,6 +1436,12 @@ handler.setInputAction((click) => {
       deselect();
       renderFireball(f);
     }
+  } else if (hit.type === 'nuclear' || hit.type === 'bases') {
+    const site = siteRowsBy[hit.type][hit.index];
+    if (site) {
+      deselect();
+      renderSite(hit.type, site);
+    }
   }
 }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
@@ -1451,6 +1497,9 @@ handler.setInputAction((move) => {
     } else if (hit?.type === 'fireballs') {
       const f = fireballRowsList[hit.index];
       if (f) lines = [t('Fireball · {when}', { when: `${fmtDate(new Date(f.time), { timeZone: 'UTC' })} UTC` }), fireballEnergy(f.impactKt) || ''];
+    } else if (hit?.type === 'nuclear' || hit?.type === 'bases') {
+      const site = siteRowsBy[hit.type][hit.index];
+      if (site) lines = [site.name, siteLine(hit.type, site)];
     } else if (hit?.type === 'launch') {
       const p = launchLayer.info(hit.index);
       const l = p?.next || p?.last;

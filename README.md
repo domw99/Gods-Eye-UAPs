@@ -117,7 +117,9 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 
 - **Drone restrictions** (new in 3.1): the FAA's 2,297 National Security UAS Flight Restrictions, the no-drone zones over military bases, national labs, prisons, dams and other federal sites (surface to 400 ft above ground), laid on the ground with a quadcopter marker on each, plus the U.S. territorial-waters band where drones must keep 3,000 ft from Navy and Coast Guard vessels. Click one for what it is and its limits. They are today's rules: the first took effect in 2017, so they say nothing about what was restricted at the time of an older case.
 
-- **A symbol for every layer**: rings for cases, diamonds for official releases, triangles for your own sightings, and a file, shield, hexagon, open book, spark and seismograph for Blue Book, GEIPAN, MUFON, the research archives, civilian reports and earthquakes, so you can tell the dots apart at a glance.
+- **Nuclear sites and military bases** (context layers): about 530 nuclear power plants, research reactors, weapons and test sites, and about 5,700 air, naval and missile bases and radar stations, from Wikidata (CC0), drawn as cooling towers and stars. Malmstrom, Minot, Rendlesham, Loring, Kirtland and Genkai are all about such places. Hover or click for the type, country, status and years of operation where Wikidata has them; the year bar hides the sites that had closed, or had not opened, in the years shown. The layers show sites as they are listed today, and say so.
+
+- **A symbol for every layer**: rings for cases, diamonds for official releases, triangles for your own sightings, and a file, shield, hexagon, open book, spark, seismograph, comet, cooling tower, star and quadcopter for Blue Book, GEIPAN, MUFON, the research archives, civilian reports, earthquakes, fireballs, nuclear sites, military bases and drone restrictions, so you can tell the dots apart at a glance.
 
 ### 🔭 Check it yourself
 
@@ -157,6 +159,7 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 - **Bright fireballs nearby**, for every case since 1988: any fireball in NASA's record within 600 km and 3 hours, with how long before or after, how far and in which direction. The record holds only the bigger events, so an empty answer does not rule one out.
 - **Strong earthquakes nearby**, for every case since 1900, on request: earthquakes of magnitude 4 or more in the USGS catalogue within 300 km and two days of the case (three days when its time of day is approximate, 500 km when only its region is known), with the magnitude, how far and in which direction, how long before or after, and a link to the USGS event page. A strong quake is sometimes reported with lights or booms, so it is context, never an explanation by itself; before about 1970 the catalogue is thin outside the United States.
 - **Nearest airfields**: the closest airports and military fields, with the distance and direction, and a note that aircraft on approach (landing lights, apparently hanging still) are a common cause of reports near them. The list is of airfields as they are today, and says so.
+- **Nearest nuclear site and military base**: the closest of each within 300 km, with distance, direction, type and years, and a warning when the site opened after the case or had closed before it (Wikidata, as listed today).
 - **Visible passes, next 24 hours**, in *Near me* and place search: when the ISS, the brightest satellites and Starlink trains will cross the dark sky there, where each appears, how high it climbs and where it disappears, computed on the device from CelesTrak's orbits (the idea of FindStarlink and Heavens-Above). Low Starlinks crossing a few minutes apart along the same way are shown as one train. Times are in your own time zone, and the file says that brightness varies and a new train can run minutes early or late.
 
 <table>
@@ -407,13 +410,14 @@ flowchart LR
     KP["GFZ Potsdam<br/>Kp index"] --> S8["build-kp.mjs"]
     FB["NASA CNEOS<br/>fireballs"] --> S10["build-fireballs.mjs"]
     OA["OurAirports<br/>airfields"] --> S9["build-airfields.mjs"]
+    WD["Wikidata<br/>nuclear sites · bases"] --> S14["build-sites.mjs"]
     MUF["MUFON Journal<br/>OCR (Internet Archive)"] --> S5["build-mufon.mjs"]
     GEI["GEIPAN<br/>published CSV"] --> S6["build-geipan.mjs"]
     ARC["APRO · NICAP · CUFOS<br/>OCR (Internet Archive)"] --> S7["build-journals.mjs"]
     S5 & S7 --> S11["build-textindex.mjs"]
     HF["UFOCR · war.gov file list<br/>(Hugging Face)"] --> S13["build-govtext.mjs"]
   end
-  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 & S13 --> DATA[("public/data/*.json")]
+  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 & S13 & S14 --> DATA[("public/data/*.json")]
   CASES["src/data/cases/*.js<br/>300 curated cases"] --> APP
   DATA --> APP["<b>Browser app</b><br/>Vite · CesiumJS<br/>astronomy-engine<br/>satellite.js"]
   LIVE["<b>Live, keyless APIs</b><br/>Esri imagery · terrain<br/>OpenFreeMap buildings<br/>CelesTrak TLEs<br/>Launch Library 2<br/>USGS earthquakes<br/>Open-Meteo weather<br/>FAA UAS facility maps<br/>Wikipedia · Photon"] --> APP
@@ -454,13 +458,14 @@ src/
               drones.js (FAA drone restrictions, UAS facility map look-up)
               geomagnetic.js (Kp, aurora) · airfields.js (nearest airfields) · fireballs.js (NASA fireballs)
               quakesnear.js (USGS earthquakes near a case)
+              sites.js (nuclear sites and military bases, nearest site)
               explain.js (sighting checker scoring) · mufon.js (MUFON Journal issues & page text)
               geipan.js (GEIPAN classes, dates, links) · journals.js (APRO, NICAP, CUFOS)
               textsearch.js (full-text search: journals, war.gov files)
   ui/         list.js · dossier.js · timeline.js · modals.js · skychart.js · story.js
               stats.js (statistics charts) · sharecard.js (share images)
 scripts/      sync-dvids.mjs · build-bluebook.mjs · build-nuforc.mjs · build-airspace.mjs · build-drones.mjs
-              build-kp.mjs · build-fireballs.mjs · build-airfields.mjs · mcp-server.mjs (MCP server for AI assistants)
+              build-kp.mjs · build-fireballs.mjs · build-airfields.mjs · build-sites.mjs · mcp-server.mjs (MCP server for AI assistants)
               build-mufon.mjs · build-geipan.mjs · build-journals.mjs · build-textindex.mjs · build-govtext.mjs
               build-cards.mjs (case preview images) · indexnow.mjs (search engines) · archive-pages.mjs (Wayback Machine)
               build-skybox.py (NASA star map → sky box)
@@ -502,6 +507,7 @@ All datasets ship in `public/data/` and are rebuilt by scripts:
 | `npm run build:kp` | The Kp geomagnetic index every three hours since 1932 from [GFZ Potsdam](https://kp.gfz.de/en/data) (CC BY 4.0), packed one character per interval | `kp.json` |
 | `npm run build:fireballs` | NASA/JPL [CNEOS](https://cneos.jpl.nasa.gov/fireballs/) fireball data API (U.S. government data, public domain): bright meteors since 1988 with a position, packed as compact events | `fireballs.json` |
 | `npm run build:airfields` | [OurAirports](https://ourairports.com/data/) (public domain): large and medium airports, small ones with an ICAO code or flights, and military fields by name | `airfields.json` |
+| `npm run build:sites` | [Wikidata](https://query.wikidata.org/) (CC0): nuclear power plants, research reactors, weapons and test sites, and air, naval and missile bases with a position, country, status and years where recorded; proposed and cancelled sites, barracks and castles left out | `nuclear-sites.json`, `military-bases.json` |
 | `npm run build:nuforc` | [planetsig/ufo-reports](https://github.com/planetsig/ufo-reports) (geocoded NUFORC), facts only with the narratives removed | `nuforc.json` |
 | `npm run build:mufon` | The MUFON Archive on the Internet Archive ([`MUFON_UFO_Journal_-_Skylook`](https://archive.org/details/MUFON_UFO_Journal_-_Skylook)). It reads each issue's OCR text page by page, finds "Town, State" places in sighting reports (skipping addresses, meetings and hometowns), geocodes them with GeoNames and matches pages to curated cases. Only places, page numbers and short quotes are stored. | `mufon.json` |
 | `npm run build:geipan` | GEIPAN's published case and testimony files ([cnes-geipan.fr](https://www.cnes-geipan.fr/fr/recherche/cas), CSV; the current export dates from February 2019). It joins them, restores the accents lost in the case file from the testimony file's vocabulary, geocodes each commune with the GeoNames France dump and converts observation times to UTC. | `geipan.json` |
