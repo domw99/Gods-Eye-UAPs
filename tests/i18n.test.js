@@ -304,6 +304,7 @@ describe('label tables', () => {
   const wanted = async () => {
     const tax = await import('../src/data/taxonomy.js');
     const air = await import('../src/services/airspace.js');
+    const drones = await import('../src/services/drones.js');
     const fields = await import('../src/services/airfields.js');
     const geipan = await import('../src/services/geipan.js');
     const sky = await import('../src/services/sky.js');
@@ -321,6 +322,7 @@ describe('label tables', () => {
     for (const [k, v] of Object.entries(tax.PRECISION)) need(v, `PRECISION.${k}`);
     for (const [k, v] of Object.entries(tax.TRACK_BASIS)) need(v.toUpperCase(), `TRACK_BASIS.${k} (shown in capitals)`);
     for (const [k, v] of Object.entries(air.AIRSPACE_TYPES)) need(v.label, `AIRSPACE_TYPES.${k}`);
+    for (const [k, v] of Object.entries(drones.DRONE_KINDS)) need(v.label, `DRONE_KINDS.${k}`);
     for (const size of fields.SIZES) need(size, 'airfield size');
     for (const [k, v] of Object.entries(geipan.GEIPAN_CLASSES)) {
       need(v.label, `GEIPAN_CLASSES.${k}.label`);

@@ -115,6 +115,8 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 
 - **Fireballs** (new in 2.0): the 888 bright meteors that U.S. government sensors have recorded since 1988 (NASA CNEOS), drawn as comets sized by energy, with the year bar filtering them. A fireball outshines the Moon for a few seconds, so it is a familiar cause of "a light that crossed the sky and went out".
 
+- **Drone restrictions** (new in 3.1): the FAA's 2,297 National Security UAS Flight Restrictions, the no-drone zones over military bases, national labs, prisons, dams and other federal sites (surface to 400 ft above ground), laid on the ground with a quadcopter marker on each, plus the U.S. territorial-waters band where drones must keep 3,000 ft from Navy and Coast Guard vessels. Click one for what it is and its limits. They are today's rules: the first took effect in 2017, so they say nothing about what was restricted at the time of an older case.
+
 - **A symbol for every layer**: rings for cases, diamonds for official releases, triangles for your own sightings, and a file, shield, hexagon, open book, spark and seismograph for Blue Book, GEIPAN, MUFON, the research archives, civilian reports and earthquakes, so you can tell the dots apart at a glance.
 
 ### 🔭 Check it yourself
@@ -150,6 +152,7 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 
   <img src="docs/media/orbit-day.jpg" alt="The O'Hare case: NASA's satellite picture of 7 November 2006 over the globe shows Chicago under solid cloud; the dossier shows 100% overcast and the THAT DAY FROM ORBIT button" width="100%" />
 - **Military airspace**: which FAA restricted or warning areas a case falls in.
+- **Drone restrictions** (new in 3.1), for U.S. cases: whether the case position lies inside one of today's FAA no-drone zones (the 2023 Langley drones sit inside Langley AFB's), or how far the nearest is, and the FAA UAS Facility Map ceiling there, asked live (the height up to which drone flights can be approved near an airport). The file says these are today's rules, not those at the time of the case.
 - **Geomagnetic activity**, for every case since 1932: the Kp index for the three hours of the case (GFZ Potsdam), NOAA's storm scale, and whether an aurora could have been seen from there (it needs a dark sky and a latitude the auroral oval reaches at that Kp). It is a classic cause of strange lights at low latitudes.
 - **Bright fireballs nearby**, for every case since 1988: any fireball in NASA's record within 600 km and 3 hours, with how long before or after, how far and in which direction. The record holds only the bigger events, so an empty answer does not rule one out.
 - **Strong earthquakes nearby**, for every case since 1900, on request: earthquakes of magnitude 4 or more in the USGS catalogue within 300 km and two days of the case (three days when its time of day is approximate, 500 km when only its region is known), with the magnitude, how far and in which direction, how long before or after, and a link to the USGS event page. A strong quake is sometimes reported with lights or booms, so it is context, never an explanation by itself; before about 1970 the catalogue is thin outside the United States.
@@ -399,6 +402,7 @@ flowchart LR
     DVIDS["DVIDS / AARO<br/>official releases"] --> S1["sync-dvids.mjs"]
     IA["Internet Archive<br/>Blue Book scans"] --> S2["build-bluebook.mjs"]
     FAA["FAA special-use<br/>airspace"] --> S3["build-airspace.mjs"]
+    UAS["FAA national-security<br/>drone restrictions"] --> S12["build-drones.mjs"]
     NUF["NUFORC<br/>(geocoded)"] --> S4["build-nuforc.mjs"]
     KP["GFZ Potsdam<br/>Kp index"] --> S8["build-kp.mjs"]
     FB["NASA CNEOS<br/>fireballs"] --> S10["build-fireballs.mjs"]
@@ -407,12 +411,12 @@ flowchart LR
     GEI["GEIPAN<br/>published CSV"] --> S6["build-geipan.mjs"]
     ARC["APRO · NICAP · CUFOS<br/>OCR (Internet Archive)"] --> S7["build-journals.mjs"]
     S5 & S7 --> S11["build-textindex.mjs"]
-    HF["UFOCR · war.gov file list<br/>(Hugging Face)"] --> S12["build-govtext.mjs"]
+    HF["UFOCR · war.gov file list<br/>(Hugging Face)"] --> S13["build-govtext.mjs"]
   end
-  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 --> DATA[("public/data/*.json")]
+  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 & S13 --> DATA[("public/data/*.json")]
   CASES["src/data/cases/*.js<br/>300 curated cases"] --> APP
   DATA --> APP["<b>Browser app</b><br/>Vite · CesiumJS<br/>astronomy-engine<br/>satellite.js"]
-  LIVE["<b>Live, keyless APIs</b><br/>Esri imagery · terrain<br/>OpenFreeMap buildings<br/>CelesTrak TLEs<br/>Launch Library 2<br/>USGS earthquakes<br/>Open-Meteo weather<br/>Wikipedia · Photon"] --> APP
+  LIVE["<b>Live, keyless APIs</b><br/>Esri imagery · terrain<br/>OpenFreeMap buildings<br/>CelesTrak TLEs<br/>Launch Library 2<br/>USGS earthquakes<br/>Open-Meteo weather<br/>FAA UAS facility maps<br/>Wikipedia · Photon"] --> APP
 ```
 
 **Built to stay quick.** The globe draws only when something changes, and a still globe redraws every 2 s. It starts without waiting for the imagery's service description (the loading screen clears about 40% sooner in local tests), asks the map servers for up to 18 tiles at a time, and uses coarser tiles while the camera moves. Markers and labels keep their GPU buffers when they change: with every layer on, a search uploads about 3 MB instead of 35 MB. Repeat visits load Cesium and the data from the offline cache without rewriting it.
@@ -444,9 +448,10 @@ src/
   layers/     items.js (case & release markers) · tracks.js (flight paths + playback) · billboard-buffers.js (markers keep their GPU buffers)
               points.js (Blue Book / GEIPAN / MUFON / NUFORC) · satellites.js (live SGP4)
               buildings.js (keyless OpenStreetMap 3D buildings) · launches.js (launch pads)
-              airspace.js (military airspace volumes) · declutter.js (label overlap)
+              airspace.js (military airspace volumes) · drones.js (FAA no-drone zones) · declutter.js (label overlap)
   services/   wiki.js (Wikipedia summaries, Commons media) · sky.js (planets, Moon, stars) · places.js (place search)
               launches.js (Launch Library 2) · weather.js (Open-Meteo) · airspace.js (FAA SUA)
+              drones.js (FAA drone restrictions, UAS facility map look-up)
               geomagnetic.js (Kp, aurora) · airfields.js (nearest airfields) · fireballs.js (NASA fireballs)
               quakesnear.js (USGS earthquakes near a case)
               explain.js (sighting checker scoring) · mufon.js (MUFON Journal issues & page text)
@@ -454,7 +459,7 @@ src/
               textsearch.js (full-text search: journals, war.gov files)
   ui/         list.js · dossier.js · timeline.js · modals.js · skychart.js · story.js
               stats.js (statistics charts) · sharecard.js (share images)
-scripts/      sync-dvids.mjs · build-bluebook.mjs · build-nuforc.mjs · build-airspace.mjs
+scripts/      sync-dvids.mjs · build-bluebook.mjs · build-nuforc.mjs · build-airspace.mjs · build-drones.mjs
               build-kp.mjs · build-fireballs.mjs · build-airfields.mjs · mcp-server.mjs (MCP server for AI assistants)
               build-mufon.mjs · build-geipan.mjs · build-journals.mjs · build-textindex.mjs · build-govtext.mjs
               build-cards.mjs (case preview images) · indexnow.mjs (search engines) · archive-pages.mjs (Wayback Machine)
@@ -493,6 +498,7 @@ All datasets ship in `public/data/` and are rebuilt by scripts:
 | `npm run sync:official` | [DVIDS](https://www.dvidshub.net/unit/AARO) search, then each asset page (title, date, description, duration, thumbnail). Regions are resolved by `src/data/regions.js`. Runs weekly in CI. | `official-uap-media.json` |
 | `npm run build:bluebook` | Internet Archive collection [`project-blue-book`](https://archive.org/details/project-blue-book), geocoded offline with [GeoNames](https://www.geonames.org/) cities1000 | `bluebook.json` |
 | `npm run build:airspace` | FAA special-use airspace (ArcGIS open data), simplified | `airspace.json` |
+| `npm run build:drones` | FAA National Security UAS Flight Restrictions, full-time and part-time (ArcGIS open data, U.S. government data, public domain), simplified and delta-encoded; the FAA's points of contact are left out | `drones.json` |
 | `npm run build:kp` | The Kp geomagnetic index every three hours since 1932 from [GFZ Potsdam](https://kp.gfz.de/en/data) (CC BY 4.0), packed one character per interval | `kp.json` |
 | `npm run build:fireballs` | NASA/JPL [CNEOS](https://cneos.jpl.nasa.gov/fireballs/) fireball data API (U.S. government data, public domain): bright meteors since 1988 with a position, packed as compact events | `fireballs.json` |
 | `npm run build:airfields` | [OurAirports](https://ourairports.com/data/) (public domain): large and medium airports, small ones with an ICAO code or flights, and military fields by name | `airfields.json` |
@@ -590,6 +596,7 @@ Corrections and new cases are welcome, especially with sources. [CONTRIBUTING.md
   - Launches: [Launch Library 2](https://thespacedevs.com/llapi) by The Space Devs.
   - Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), ERA5 reanalysis by ECMWF / Copernicus.
   - Military airspace: FAA Aeronautical Information Services (public domain).
+  - Drone restrictions and UAS Facility Maps: FAA (U.S. government data, public domain).
   - Sky positions: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT).
   - Place search: [Photon](https://photon.komoot.io/) by komoot.
   - Geocoding: GeoNames (CC BY 4.0).

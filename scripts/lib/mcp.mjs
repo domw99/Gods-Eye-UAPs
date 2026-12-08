@@ -203,7 +203,7 @@ export function fireballsNearTool(args = {}, rows = fireballData()) {
 }
 
 // The layers a link can switch on (the keys of DEFAULT_LAYERS in src/state.js; a test keeps the two in step).
-export const LINK_LAYERS = ['bluebook', 'geipan', 'mufon', 'journals', 'nuforc', 'satellites', 'launches', 'quakes', 'fireballs', 'airspace', 'buildings'];
+export const LINK_LAYERS = ['bluebook', 'geipan', 'mufon', 'journals', 'nuforc', 'satellites', 'launches', 'quakes', 'fireballs', 'airspace', 'drones', 'buildings'];
 
 /** A link that opens the globe on a case or a place, with layers on. Everywhere the text of a reply can carry a link, this is the way to "show" the globe. */
 export function globeLink(args = {}, cases = CASES) {
