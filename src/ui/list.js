@@ -1,5 +1,5 @@
 import { html, mount, raw, remount } from '../util/dom.js';
-import { t, translateDom } from '../i18n/index.js';
+import { t, plural, translateDom } from '../i18n/index.js';
 import { glyphSvg } from '../layers/glyphs.js';
 import { EVIDENCE, STATUS, SHAPES, evidenceScore } from '../data/taxonomy.js';
 import { state, update, toggleIn, setLayer, filtersActive, resetFilters, DEFAULT_LAYERS } from '../state.js';
@@ -10,8 +10,9 @@ import { rove, bindListbox, revealRow } from '../app/listbox.js';
 export const LAYER_DEFS = [
   { id: 'cases', name: 'Case files', sub: 'Curated encounters with reconstructed paths', color: '#00d4ff' },
   { id: 'official', name: 'Official U.S. footage', sub: 'PURSUE / AARO releases via DVIDS', color: '#ff5ce1' },
-  { id: 'bluebook', name: 'Project Blue Book', sub: 'USAF case files 1947–1969 (scans)', color: '#ffb547' },
-  { id: 'geipan', name: 'GEIPAN (France)', sub: 'French space agency files 1937–2018 · A–D findings', color: '#5f8bff' },
+  // `placed`: the count is of the files with a place to draw, fewer than the archive holds (the Files and Stats totals).
+  { id: 'bluebook', name: 'Project Blue Book', sub: 'USAF case files 1947–1969 (scans)', color: '#ffb547', placed: true },
+  { id: 'geipan', name: 'GEIPAN (France)', sub: 'French space agency files 1937–2018 · A–D findings', color: '#5f8bff', placed: true },
   { id: 'mufon', name: 'MUFON files', sub: 'MUFON UFO Journal 1967–2008 · places named', color: '#b58cff' },
   { id: 'journals', name: 'Research archives', sub: 'APRO, NICAP & CUFOS journals, MUFON chapters · places named', color: '#3fd4b0' },
   { id: 'nuforc', name: 'Civilian reports', sub: 'NUFORC, ~80k unverified reports', color: '#ff7a45' },
@@ -31,15 +32,50 @@ const EVIDENCE_FILTERS = [
 
 const layersAreDefault = () => Object.entries(DEFAULT_LAYERS).every(([k, v]) => Boolean(state.layers[k]) === v);
 
+/**
+ * The layer switches filled a short panel (fourteen rows: no case was in sight on a laptop or a phone), so they fold
+ * away like the filters. Folded, the heading still names the layers that are on, so none is on unseen. Open by
+ * default only where there is room for them and the list below; the choice is remembered.
+ */
+const LAYERS_OPEN_KEY = 'gods-eye-uap:layers-open';
+const roomForLayers = () => window.innerHeight >= 1100 && window.innerWidth > 720;
+function layersOpenAtStart() {
+  try {
+    const saved = localStorage.getItem(LAYERS_OPEN_KEY);
+    if (saved === '1' || saved === '0') return saved === '1';
+  } catch {}
+  return roomForLayers();
+}
+function setLayersOpen(open, { remember = true } = {}) {
+  document.getElementById('layers-toggle')?.setAttribute('aria-expanded', String(open));
+  document.getElementById('layers')?.toggleAttribute('hidden', !open);
+  if (remember)
+    try {
+      localStorage.setItem(LAYERS_OPEN_KEY, open ? '1' : '0');
+    } catch {}
+}
+
+/** A layer's count, saying what it counts where that is not the whole archive (some files have no place to show). */
+function layerState(l, counts) {
+  const n = counts[l.id] ?? '';
+  return l.placed && /^\d/.test(String(n)) ? t('{n} on the map', { n }) : n;
+}
+
 export function renderLayers(counts) {
   document.getElementById('layers-reset')?.classList.toggle('hidden', layersAreDefault());
+  // The folded heading: how many layers are on, and which (the names are translated by mount's pass).
+  const on = LAYER_DEFS.filter((l) => state.layers[l.id]);
+  const onCount = document.getElementById('layers-on');
+  if (onCount) onCount.textContent = t('· {n} ON', { n: on.length });
+  const summary = document.getElementById('layers-summary');
+  if (summary) mount(summary, html`${on.map((l) => html`<span class="layer-chip" style="--c:${l.color}">${l.name}</span>`)}`);
   remount(
     document.getElementById('layers'),
     html`${LAYER_DEFS.map(
       (l) => html`<button class="layer" data-layer="${l.id}" aria-pressed="${state.layers[l.id] ? 'true' : 'false'}" style="color:${l.color}">
         ${glyphSvg(l.id) ? raw(glyphSvg(l.id)) : html`<span class="swatch"></span>`}
         <span style="color:var(--text-primary)"><span class="name">${l.name}</span><span class="sub">${l.sub}</span></span>
-        <span class="state">${counts[l.id] ?? ''}</span>
+        <span class="state">${layerState(l, counts)}</span>
       </button>`,
     )}`,
   );
@@ -101,7 +137,8 @@ export const sortedItems = (items) => [...items].sort(SORTERS[state.sort] || SOR
 export function renderList(items) {
   const sorted = sortedItems(items);
   const list = document.getElementById('case-list');
-  document.getElementById('case-count').textContent = t('{n} shown', { n: items.length });
+  // Records, not cases: the list holds the official releases and your own sightings too, so it outnumbers the Case files layer.
+  document.getElementById('case-count').textContent = plural(items.length, '{n} record shown', '{n} records shown');
   if (!sorted.length) {
     mount(
       list,
@@ -176,6 +213,8 @@ export function bindList({ onSelect }) {
     e.stopPropagation();
   });
   document.getElementById('sort').addEventListener('change', (e) => update({ sort: e.target.value }, 'sort'));
+  setLayersOpen(layersOpenAtStart(), { remember: false });
+  document.getElementById('layers-toggle')?.addEventListener('click', (e) => setLayersOpen(e.currentTarget.getAttribute('aria-expanded') !== 'true'));
   document.getElementById('layers').addEventListener('click', (e) => {
     const b = e.target.closest('[data-layer]');
     if (b) setLayer(b.dataset.layer, !state.layers[b.dataset.layer]);

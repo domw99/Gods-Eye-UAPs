@@ -479,6 +479,9 @@ async function ensureLaunches() {
   }
 }
 
+/** Files with a place on the map: the Blue Book and GEIPAN layers draw (and count) only these. */
+const placedCount = (records) => records.reduce((n, r) => n + (r.lat != null), 0);
+
 let bluebookPromise = null;
 function ensureBlueBook() {
   bluebookPromise ||= (async () => {
@@ -497,7 +500,7 @@ function ensureBlueBook() {
       year: (r) => r.year,
       jitter: (r, i, la, lo) => (r.prec === 3 ? [la, lo] : townJitter(r.id, la, lo, r.prec === 1 ? 25 : 2.5)),
     });
-    layerCounts.bluebook = records.filter((r) => r.lat != null).length.toLocaleString();
+    layerCounts.bluebook = placedCount(records).toLocaleString();
     renderLayersNow(); // a case file loads this too, with no refresh after it to replace "loading…"
     return bluebook;
   })().catch((e) => {
@@ -545,7 +548,7 @@ function ensureGeipan() {
       // Many cases share a commune; department-level cases spread wider.
       jitter: (r, i, la, lo) => townJitter(`g${r.id}`, la, lo, r.prec === 1 ? 20 : 2),
     });
-    layerCounts.geipan = geipan.records.filter((r) => r.lat != null).length.toLocaleString();
+    layerCounts.geipan = placedCount(geipan.records).toLocaleString();
     renderLayersNow();
     return geipan;
   })().catch((e) => {
@@ -1173,8 +1176,9 @@ async function statsData(withNuforc) {
       { value: CASE_ITEMS.length, label: 'CURATED CASES' },
       { value: cases.filter((c) => c.tracks?.length).length, label: 'WITH FLIGHT PATHS' },
       { value: officialItems.length, label: 'OFFICIAL U.S. RELEASES' },
-      { value: bb.records.length.toLocaleString(), label: 'BLUE BOOK FILES' },
-      { value: g.records.length.toLocaleString(), label: 'GEIPAN FILES' },
+      // The whole archive; the note is the part the map layer shows (and counts), the files with a place.
+      { value: bb.records.length.toLocaleString(), label: 'BLUE BOOK FILES', note: t('{n} on the map', { n: placedCount(bb.records).toLocaleString() }) },
+      { value: g.records.length.toLocaleString(), label: 'GEIPAN FILES', note: t('{n} on the map', { n: placedCount(g.records).toLocaleString() }) },
       { value: (m.issues.length + j.issues.length).toLocaleString(), label: 'JOURNAL ISSUES' },
     ],
     status: ['unresolved', 'disputed', 'explained', 'identified', 'unassessed']
@@ -2212,6 +2216,8 @@ const openFiles = () =>
       official: officialItems.length,
       bluebook: bluebook ? bluebook.records.length.toLocaleString() : '10,515',
       geipan: geipan ? geipan.records.length.toLocaleString() : '2,768',
+      bluebookPlaced: bluebook ? placedCount(bluebook.records) : null, // once loaded, as the layer counts them
+      geipanPlaced: geipan ? placedCount(geipan.records) : null,
       mufon: mufon ? mufon.issues.length : 485,
       nuforc: nuforc ? nuforc.count.toLocaleString() : '80,332',
     },

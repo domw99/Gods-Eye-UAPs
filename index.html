@@ -90,7 +90,10 @@
     </div>
     <div class="panel-body">
       <input id="search" type="search" placeholder="Search cases, places, evidence…  ( / )" autocomplete="off" />
-      <div class="section-label layers-label"><span>LAYERS</span><button id="layers-reset" class="link-btn hidden" type="button" title="Back to the default layers">RESET</button></div>
+      <div class="section-label layers-label">
+        <button id="layers-toggle" class="layers-toggle" type="button" aria-expanded="true" aria-controls="layers"><span class="lt-row"><span>LAYERS</span><span id="layers-on" class="active-count"></span></span><span id="layers-summary" class="layers-summary"></span></button>
+        <button id="layers-reset" class="link-btn hidden" type="button" title="Back to the default layers">RESET</button>
+      </div>
       <div id="layers" class="layer-list"></div>
       <details class="filters" id="filters">
         <summary class="section-label"><span>FILTERS<span id="filter-count" class="active-count"></span></span></summary>

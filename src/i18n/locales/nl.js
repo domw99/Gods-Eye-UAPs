@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "De globe wordt niet meer getekend: de browser heeft het grafische geheugen teruggenomen dat hij gebruikte. Laad de pagina opnieuw om hem terug te krijgen; de zaak die open stond, blijft open.",
   "RELOAD": "OPNIEUW LADEN",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Nieuw in 3.0: 37 extra zaken, zichtbare satellietpassages voor elke plek en export van de lijst",
+  "· {n} ON": "· {n} AAN",
+  "{n} record shown|{n} records shown": {"one": "{n} item getoond", "other": "{n} items getoond"},
+  "{n} on the map": "{n} op de kaart",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Elke laag in de app, geteld: de geselecteerde zaken, de officiële dossiers en de burgerarchieven. Tik op de grafieken voor de exacte aantallen.",
+  "drag on the histogram to filter by year · double-tap to reset": "sleep over het histogram om op jaar te filteren · dubbeltik om te herstellen",
 };

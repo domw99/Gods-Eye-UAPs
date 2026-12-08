@@ -14,4 +14,11 @@ export async function openApp(page, path = '/') {
   return errors;
 }
 
-export const caseCount = async (page) => Number((await page.locator('#case-count').textContent()).match(/\d+/)[0]);
+/** Unfold the layer switches (folded by default on a laptop-sized or smaller window). */
+export async function openLayers(page) {
+  const toggle = page.locator('#layers-toggle');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(page.locator('#layers')).toBeVisible();
+}
+
+export const caseCount =async (page) => Number((await page.locator('#case-count').textContent()).match(/\d+/)[0]);

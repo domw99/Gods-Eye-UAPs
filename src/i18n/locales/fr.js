@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Le globe ne s’affiche plus : le navigateur a repris la mémoire graphique qu’il utilisait. Rechargez la page pour le retrouver ; le cas que vous aviez ouvert reste ouvert.",
   "RELOAD": "RECHARGER",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Nouveau dans la 3.0 : 37 cas de plus, les passages visibles de satellites pour n’importe quel lieu et l’export de la liste",
+  "· {n} ON": "· {n} ACTIVES",
+  "{n} record shown|{n} records shown": {"one": "{n} fiche affichée", "other": "{n} fiches affichées"},
+  "{n} on the map": "{n} sur la carte",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Toutes les couches de l’appli, comptées : les cas sélectionnés, les dossiers officiels et les archives civiles. Touchez les graphiques pour voir les chiffres exacts.",
+  "drag on the histogram to filter by year · double-tap to reset": "faites glisser sur l’histogramme pour filtrer par année · touchez deux fois pour réinitialiser",
 };

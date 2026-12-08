@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "ग्लोब दिखना बंद हो गया: ब्राउज़र ने वह ग्राफ़िक्स मेमोरी वापस ले ली जिसका वह उपयोग कर रहा था। उसे वापस लाने के लिए पेज फिर से लोड करें; जो केस खुला था वह खुला रहेगा।",
   "RELOAD": "फिर से लोड करें",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0 में नया: 37 और मामले, किसी भी जगह के लिए दिखने वाले उपग्रह गुज़रने, और सूची का निर्यात",
+  "· {n} ON": "· {n} चालू",
+  "{n} record shown|{n} records shown": {"one": "{n} रिकॉर्ड दिखाया गया", "other": "{n} रिकॉर्ड दिखाए गए"},
+  "{n} on the map": "मानचित्र पर {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "ऐप की हर परत की गिनती: चुने हुए मामले, आधिकारिक फ़ाइलें और नागरिक अभिलेख। सटीक संख्याओं के लिए चार्ट पर टैप करें।",
+  "drag on the histogram to filter by year · double-tap to reset": "वर्ष से फ़िल्टर करने के लिए हिस्टोग्राम पर खींचें · रीसेट के लिए दो बार टैप करें",
 };

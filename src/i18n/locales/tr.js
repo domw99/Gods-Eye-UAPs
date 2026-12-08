@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Küre artık çizilmiyor: tarayıcı, kürenin kullandığı grafik belleğini geri aldı. Geri getirmek için sayfayı yeniden yükleyin; açık olan vaka açık kalır.",
   "RELOAD": "YENİDEN YÜKLE",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0’da yeni: 37 yeni vaka, her yer için görünür uydu geçişleri ve listeyi dışa aktarma",
+  "· {n} ON": "· {n} AÇIK",
+  "{n} record shown|{n} records shown": {"one": "{n} kayıt gösteriliyor", "other": "{n} kayıt gösteriliyor"},
+  "{n} on the map": "haritada {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Uygulamadaki her katman sayılmıştır: seçilmiş vakalar, resmî dosyalar ve sivil arşivler. Tam sayılar için grafiklere dokunun.",
+  "drag on the histogram to filter by year · double-tap to reset": "yıla göre süzmek için histogram üzerinde sürükleyin · sıfırlamak için iki kez dokunun",
 };

@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Globe berhenti digambar: browser mengambil kembali memori grafis yang dipakainya. Muat ulang halaman untuk memunculkannya lagi; kasus yang sedang terbuka tetap terbuka.",
   "RELOAD": "MUAT ULANG",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Baru di 3.0: 37 kasus lagi, lintasan satelit yang terlihat untuk tempat mana pun, dan ekspor daftar",
+  "· {n} ON": "· {n} AKTIF",
+  "{n} record shown|{n} records shown": {"other": "{n} catatan ditampilkan"},
+  "{n} on the map": "{n} di peta",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Setiap lapisan di aplikasi, dihitung: kasus pilihan, berkas resmi, dan arsip warga. Ketuk bagan untuk melihat angka pastinya.",
+  "drag on the histogram to filter by year · double-tap to reset": "seret pada histogram untuk memfilter tahun · ketuk dua kali untuk mengatur ulang",
 };

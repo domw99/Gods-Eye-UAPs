@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "地球儀の描画が止まりました。ブラウザが使用中のグラフィックメモリを取り戻したためです。ページを再読み込みすると元に戻ります。開いていた事案は開いたままです。",
   "RELOAD": "再読み込み",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0の新機能：37件の事例を追加、任意の場所で見える衛星の通過予報、一覧のエクスポート",
+  "· {n} ON": "· {n}件オン",
+  "{n} record shown|{n} records shown": {"other": "{n}件の記録を表示"},
+  "{n} on the map": "地図上に{n}件",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "アプリのすべてのレイヤーを集計しました：厳選事案、公式ファイル、民間アーカイブ。グラフをタップすると正確な数値が表示されます。",
+  "drag on the histogram to filter by year · double-tap to reset": "ヒストグラムをドラッグして年で絞り込み · ダブルタップでリセット",
 };

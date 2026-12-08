@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Der Globus wird nicht mehr gezeichnet: Der Browser hat sich den Grafikspeicher zurückgeholt, den er nutzte. Laden Sie die Seite neu, um ihn zurückzubekommen; der geöffnete Fall bleibt geöffnet.",
   "RELOAD": "NEU LADEN",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Neu in 3.0: 37 weitere Fälle, sichtbare Satellitenüberflüge für jeden Ort und Export der Liste",
+  "· {n} ON": "· {n} AN",
+  "{n} record shown|{n} records shown": {"one": "{n} Eintrag angezeigt", "other": "{n} Einträge angezeigt"},
+  "{n} on the map": "{n} auf der Karte",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Jede Ebene der App, gezählt: die ausgewählten Fälle, die offiziellen Akten und die zivilen Archive. Tippe auf die Diagramme, um die genauen Zahlen zu sehen.",
+  "drag on the histogram to filter by year · double-tap to reset": "im Histogramm ziehen, um nach Jahr zu filtern · zweimal tippen zum Zurücksetzen",
 };

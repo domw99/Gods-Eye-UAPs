@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "지구본이 더 이상 그려지지 않습니다. 브라우저가 지구본이 쓰던 그래픽 메모리를 회수했습니다. 페이지를 새로 고치면 다시 나타나며, 열어 둔 사건은 그대로 열려 있습니다.",
   "RELOAD": "새로 고침",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "3.0 새 기능: 사례 37건 추가, 어느 곳에서나 보이는 위성 통과 예보, 목록 내보내기",
+  "· {n} ON": "· {n}개 켜짐",
+  "{n} record shown|{n} records shown": {"other": "기록 {n}개 표시"},
+  "{n} on the map": "지도에 {n}건",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "앱의 모든 레이어를 집계했습니다: 엄선 사건, 공식 파일, 민간 자료실. 차트를 탭하면 정확한 수치가 표시됩니다.",
+  "drag on the histogram to filter by year · double-tap to reset": "히스토그램을 드래그해 연도별로 필터링 · 두 번 탭하면 초기화",
 };

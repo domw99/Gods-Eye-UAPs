@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "Глобус перестал отрисовываться: браузер забрал графическую память, которую он использовал. Перезагрузите страницу, чтобы вернуть его; открытое дело останется открытым.",
   "RELOAD": "ПЕРЕЗАГРУЗИТЬ",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "Новое в 3.0: ещё 37 случаев, видимые пролёты спутников для любого места и экспорт списка",
+  "· {n} ON": "· ВКЛЮЧЕНО: {n}",
+  "{n} record shown|{n} records shown": {"one": "показана {n} запись", "few": "показаны {n} записи", "many": "показано {n} записей", "other": "показано {n} записи"},
+  "{n} on the map": "на карте: {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "Каждый слой приложения в цифрах: отобранные случаи, официальные файлы и гражданские архивы. Коснитесь графиков, чтобы увидеть точные значения.",
+  "drag on the histogram to filter by year · double-tap to reset": "проведите по гистограмме, чтобы отфильтровать по году · двойное касание — сброс",
 };

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openApp, caseCount } from './helpers.js';
+import { openApp, caseCount, openLayers } from './helpers.js';
 
 test.describe('God’s Eye // UAP', () => {
   test('boots with the globe, the case list and the loading screen gone', async ({ page }) => {
@@ -194,9 +194,11 @@ test.describe('God’s Eye // UAP', () => {
 
   test('archive layers load their data', async ({ page }) => {
     await openApp(page);
-    for (const layer of ['geipan', 'journals']) {
+    await openLayers(page);
+    // GEIPAN counts the files with a place, fewer than the archive's total in the Files dialog, and says so.
+    for (const [layer, count] of [['geipan', /^\d{1,3}(,\d{3})+ on the map$/], ['journals', /^\d{1,3}(,\d{3})+$/]]) {
       await page.locator(`[data-layer="${layer}"]`).click();
-      await expect(page.locator(`[data-layer="${layer}"] .state`)).toHaveText(/^\d{1,3}(,\d{3})+$/);
+      await expect(page.locator(`[data-layer="${layer}"] .state`)).toHaveText(count);
     }
   });
 

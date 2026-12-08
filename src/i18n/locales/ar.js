@@ -1196,4 +1196,9 @@ export default {
   "The globe stopped drawing: the browser took back the graphics memory it was using. Reload the page to bring it back; the case you had open stays open.": "توقفت الكرة الأرضية عن الظهور: استعاد المتصفح ذاكرة الرسوميات التي كانت تستخدمها. أعد تحميل الصفحة لاستعادتها؛ وتبقى الحالة التي كانت مفتوحة مفتوحة.",
   "RELOAD": "أعد التحميل",
   "New in 3.0: 37 more cases, visible satellite passes for any place, and export of the list": "جديد في 3.0: 37 حالة إضافية، ومرور الأقمار الصناعية المرئي لأي مكان، وتصدير القائمة",
+  "· {n} ON": "· {n} مفعّلة",
+  "{n} record shown|{n} records shown": {"zero": "السجلات المعروضة: {n}", "one": "السجلات المعروضة: {n}", "two": "السجلات المعروضة: {n}", "few": "السجلات المعروضة: {n}", "many": "السجلات المعروضة: {n}", "other": "السجلات المعروضة: {n}"},
+  "{n} on the map": "على الخريطة: {n}",
+  "Every layer in the app, counted: the curated cases, the official files and the civilian archives. Tap the charts for exact numbers.": "كل طبقة في التطبيق مع عدّها: الحالات المختارة والملفات الرسمية والأرشيفات المدنية. المس المخططات لمعرفة الأرقام الدقيقة.",
+  "drag on the histogram to filter by year · double-tap to reset": "اسحب على المخطط لتصفية السنوات · المس مرتين لإعادة الضبط",
 };

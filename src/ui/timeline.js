@@ -171,6 +171,20 @@ export function createTimeline({ onPlayToggle }) {
     update({ yearRange: range }, 'yearRange');
   });
   canvas.addEventListener('dblclick', () => update({ yearRange: null }, 'yearRange'));
+  // A touch screen says "double-tap", and a double tap clears the range whether or not the browser makes a dblclick of it.
+  let lastTap = -Infinity;
+  canvas.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'touch') return;
+    if (e.timeStamp - lastTap < 350) {
+      lastTap = -Infinity;
+      update({ yearRange: null }, 'yearRange');
+    } else lastTap = e.timeStamp;
+  });
+  const hint = document.getElementById('tl-hint');
+  if (hint && globalThis.matchMedia?.('(hover: none)').matches) {
+    hint.textContent = 'drag on the histogram to filter by year · double-tap to reset'; // English, translated in place like the page
+    translateDom(hint);
+  }
   document.getElementById('tl-play').addEventListener('click', onPlayToggle);
   new ResizeObserver(resize).observe(canvas);
 
