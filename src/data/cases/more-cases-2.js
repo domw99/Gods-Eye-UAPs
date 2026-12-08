@@ -351,7 +351,7 @@ export default [
     evidence: ['police-witness', 'multiple-witnesses', 'official-document'],
     status: 'unresolved',
     explanation:
-      'No one has been identified. Danish leaders at first spoke of a “capable actor” and Russia was widely suspected, but in June 2026 Copenhagen police said they had been unable to prove or rule out that drones were over the airport at all on September 22, and that they “were not clear enough” with their reservations.',
+      'No one has been identified. Danish leaders at first spoke of a “capable actor” and Russia was widely suspected, but in June 2026 Copenhagen police said they had been unable to prove or rule out that drones were over the airport at all on September 22, and that they “were not clear enough” with their reservations. In July 2026 a study by the International Institute for Strategic Studies, which listed the Copenhagen closure among 144 suspected drone sightings across Europe, judged it “highly likely” that the Kremlin had run a drone campaign over the continent; it is an outside assessment of the pattern, not a finding about what was over the airport that night.',
     shape: 'Two or three large drones with lights, seen repeatedly in the airport’s airspace',
     witnesses: 'Copenhagen police and airport staff; police, air traffic control and the public at the later airports',
     duration: 'Copenhagen closed for nearly four hours; the closures ran from September to November',
@@ -364,6 +364,7 @@ export default [
       { t: 'Nov 6', text: 'Brussels Airport closes temporarily.' },
       { t: 'Nov 9', text: 'Liège Airport closes for just under an hour.' },
       { t: 'Jun 2026', text: 'Copenhagen police say they can neither prove nor rule out drones on Sep 22.' },
+      { t: 'Jul 2, 2026', text: 'An IISS study judges a Russian drone campaign over Europe “highly likely”.' },
     ],
     tracks: [],
     observers: [
@@ -375,7 +376,10 @@ export default [
     ],
     wiki: '2025 European drone sightings',
     media: [],
-    sources: [link('Wikipedia — 2025 European drone sightings', 'https://en.wikipedia.org/wiki/2025_European_drone_sightings')],
+    sources: [
+      link('Wikipedia — 2025 European drone sightings', 'https://en.wikipedia.org/wiki/2025_European_drone_sightings'),
+      link('AP via Spectrum News — Russia waged a drone campaign in Europe and likely launched drones from shadow ships, report says (Jul 2, 2026)', 'https://ny1.com/nyc/all-boroughs/ap-top-news/2026/07/02/russia-waged-a-drone-campaign-in-europe-and-likely-launched-drones-from-shadow-ships-report-says', 'analysis'),
+    ],
   },
 ];
 

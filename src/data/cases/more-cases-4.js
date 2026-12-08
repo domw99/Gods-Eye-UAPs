@@ -34,14 +34,16 @@ export default [
     witnesses: 'Terry and Gwen Sherman, who owned the ranch in 1994–1996; later investigators and neighbours',
     duration: 'Reports since the mid-1990s',
     summary:
-      'Terry and Gwen Sherman owned this ranch in Utah’s Uinta Basin from 1994 to 1996. Their accounts of strange lights, impressions in the grass and soil, and cattle that vanished or were found mutilated reached the Deseret News in June 1996. That year Robert Bigelow bought the ranch for his National Institute for Discovery Science; its scientist Colm Kelleher and the journalist George Knapp later wrote that they had seen or investigated close to a hundred incidents. In 2010 a task force from Bigelow’s company BAASS, then working for the Defense Intelligence Agency’s AAWSAP study, went back to the ranch and its neighbours; its April 2010 report, released by the Department of War in October 2026, records neighbours’ accounts of red and blue balls of light and of hairy creatures, game cameras set up on the land and hair samples sent for DNA analysis. Brandon Fugal bought the ranch in 2016, and it has been the subject of a History channel series since 2020.',
+      'Terry and Gwen Sherman owned this ranch in Utah’s Uinta Basin from 1994 to 1996. Their accounts of strange lights, impressions in the grass and soil, and cattle that vanished or were found mutilated reached the Deseret News in June 1996. That year Robert Bigelow bought the ranch for his National Institute for Discovery Science; its scientist Colm Kelleher and the journalist George Knapp later wrote that they had seen or investigated close to a hundred incidents. In June 2009, under the Defense Intelligence Agency’s AAWSAP contract, three military advisers spent two nights at the ranch; their report, released in November 2026, describes a light on a mesa that six people saw only through night-vision goggles, each as a different shape, and a patch of cold air on a road, and suggests the light may have been trespassers’ night-vision equipment, since cigarette ends and boot prints were found at the spot the next day. In 2010 a task force from Bigelow’s company BAASS, then working for the Defense Intelligence Agency’s AAWSAP study, went back to the ranch and its neighbours; its April 2010 report, released by the Department of War in October 2026, records neighbours’ accounts of red and blue balls of light and of hairy creatures, game cameras set up on the land and hair samples sent for DNA analysis. Brandon Fugal bought the ranch in 2016, and it has been the subject of a History channel series since 2020.',
     timeline: [
       { t: '1994–1996', text: 'The Sherman family owns the ranch and reports lights, traces and cattle deaths.' },
       { t: 'Jun 30, 1996', text: 'The Deseret News publishes “Frequent Fliers?”.' },
       { t: '1996', text: 'Robert Bigelow buys the ranch for the National Institute for Discovery Science.' },
+      { t: 'Jun 30–Jul 2, 2009', text: 'Three military advisers visit for AAWSAP; a light is seen only through night-vision goggles.' },
       { t: 'Mar–Apr 2010', text: 'A BAASS task force interviews neighbours and sets up game cameras.' },
       { t: '2016', text: 'Brandon Fugal’s company buys the ranch.' },
       { t: 'Oct 23, 2026', text: 'The 2010 report is released in PURSUE’s seventh batch (DOW-UAP-D174).' },
+      { t: 'Nov 20, 2026', text: 'BAASS’s ten-month report of July 2009, with the advisers’ visit, is released (DOW-UAP-D172).' },
     ],
     tracks: [],
     wiki: 'Skinwalker Ranch',
@@ -49,6 +51,7 @@ export default [
     sources: [
       link('Wikipedia — Skinwalker Ranch', 'https://en.wikipedia.org/wiki/Skinwalker_Ranch'),
       link('DOW-UAP-D174, Utah Ranch Investigation, April 2010 (BAASS; copy at The Black Vault)', `${BV}DOW-UAP-D174-Utah_Ranch_Investigation_Report_April_2010.pdf`, 'primary'),
+      link('DOW-UAP-D172, BAASS ten-month report, July 2009, pp. 159–163 (copy at The Black Vault)', `${BV}DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009.pdf`, 'primary'),
     ],
   },
   {

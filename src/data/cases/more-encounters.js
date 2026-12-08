@@ -588,9 +588,9 @@ export default [
     precision: 'area',
     category: 'military-encounter',
     evidence: ['military-witness', 'official-document'],
-    status: 'unresolved',
+    status: 'disputed',
     explanation:
-      'The U.S. Air Force and the Ministry of Defence confirmed the drones, and the Ministry of Defence Police opened an investigation, but the operators were not identified.',
+      'The U.S. Air Force and the Ministry of Defence confirmed the drones, but the operators were never identified, and the Ministry of Defence’s investigation into the Lakenheath incidents ended with no suspects. In July 2026 a study by the International Institute for Strategic Studies of 144 suspected drone sightings across Europe judged it “highly likely” that the Kremlin had run a drone campaign over Europe, probably launched from Russian-linked ships, and counted the Lakenheath overflights among its key incidents, noting that the cargo ship Hav Dolphin was in a British port at the time. The case against Russia here is circumstantial: a British defence official said the police investigation had found no evidence to conclusively link the sightings in the UK to Russia, and no government has attributed them.',
     shape: 'Small drones of varying number and type',
     witnesses: 'U.S. Air Force personnel; residents of nearby villages',
     duration: 'About a week',
@@ -601,6 +601,7 @@ export default [
       { t: 'Nov 21', text: 'A KC-46 tanker bound for Mildenhall diverts to Prestwick because of drone reports.' },
       { t: 'Nov 22–26', text: 'More incursions, including at Fairford; British counter-drone teams are deployed.' },
       { t: 'Nov 27', text: 'The Ministry of Defence Police open an investigation; the operators remain unknown.' },
+      { t: 'Jul 2, 2026', text: 'An IISS study judges a Russian drone campaign over Europe “highly likely” and includes Lakenheath; the UK makes no attribution.' },
     ],
     tracks: [],
     observers: [
@@ -615,6 +616,9 @@ export default [
       link('Military Times — Criminal probe launched after US Air Force spots drones over UK bases (2024)', 'https://www.militarytimes.com/news/your-military/2024/11/27/criminal-probe-launched-after-us-air-force-spots-drones-over-uk-bases/'),
       link('The Aviationist — Unauthorised drones continue to plague U.S. Air Force bases in the UK', 'https://theaviationist.com/2024/11/27/unauthorised-drones-continue-to-plague-u-s-air-force-bases-in-the-uk/', 'analysis'),
       link('Wikipedia — 2024 drone sightings, United Kingdom', 'https://en.wikipedia.org/wiki/2024_drone_sightings#United_Kingdom'),
+      link('The War Zone — Russia “highly likely” behind drone incursions over U.S. bases in England, report concludes (Jul 2, 2026)', 'https://www.twz.com/air/russia-highly-likely-behind-drone-incursions-over-u-s-bases-in-england-report-concludes', 'analysis'),
+      link('AP via Spectrum News — Russia waged a drone campaign in Europe and likely launched drones from shadow ships, report says (Jul 2, 2026)', 'https://ny1.com/nyc/all-boroughs/ap-top-news/2026/07/02/russia-waged-a-drone-campaign-in-europe-and-likely-launched-drones-from-shadow-ships-report-says'),
+      link('Forces News — Air defences seen lacking as Russian drones manage to spy on RAF bases, study finds (Jul 6, 2026)', 'https://www.forcesnews.com/russia/air-defences-seen-lacking-russian-drones-manage-spy-raf-bases-study-finds'),
     ],
   },
 ];
