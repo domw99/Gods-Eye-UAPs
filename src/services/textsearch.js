@@ -187,6 +187,8 @@ export function snippet(text, terms, radius = 90) {
   let at = 0;
   re.lastIndex = 0;
   for (const m of part.matchAll(re)) {
+    // The passage can start inside a word (no space to start on): the lookbehind cannot see the letter cut off before it.
+    if (m.index === 0 && a > 0 && /\p{L}/u.test(text[a - 1])) continue;
     if (m.index > at) out.push({ text: part.slice(at, m.index), mark: false });
     out.push({ text: m[0], mark: true });
     at = m.index + m[0].length;

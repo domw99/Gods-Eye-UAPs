@@ -62,6 +62,10 @@ describe('searching the government files', () => {
     expect(snippet('O’Brien said', ['obrien'])).toBeNull();
     expect(snippet('ROSWELL and roswell', ['roswell']).filter((p) => p.mark)).toHaveLength(2);
     expect(snippet('', ['x'])).toBeNull();
+    // A passage that has to start inside a word does not mark the tail of that word as a hit.
+    const cut = snippet('xxufo-------ufo end', ['ufo'], 10);
+    expect(cut.filter((p) => p.mark)).toHaveLength(1);
+    expect(cut.map((p) => p.text).join('')).toBe('…ufo-------ufo end');
   });
 
   it('groups pages by document, the documents with most pages first', async () => {

@@ -122,6 +122,18 @@ const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const WATERS = /territorial waters/i;
 
 /** One GeoJSON feature from the FAA as a compact row, or null when it has no shape or limits we can read. */
+/**
+ * The zone's name. The FAA's Facility field is sometimes only a placeholder ("Installation", "1", "BOX 2") for the
+ * base named beside it: then the base leads, with the placeholder kept after it to tell its zones apart.
+ */
+export function zoneName(a) {
+  const facility = clean(a.Facility);
+  const base = clean(a.Base);
+  if (!facility) return base;
+  if (base && /^(installation|box|area|site|zone)?\s*\d*[a-z]?$/i.test(facility)) return `${base} · ${facility}`;
+  return facility;
+}
+
 export function packFeature(f, kind = 0) {
   const a = f?.properties || {};
   const polygons = packGeometry(f?.geometry);
@@ -130,7 +142,7 @@ export function packFeature(f, kind = 0) {
   if (!polygons.length || floorFt == null || ceilingFt == null) return null;
   // The coastal bands are where the stand-off from Navy and Coast Guard vessels applies (since May 2019), not a closed area.
   const k = WATERS.test(`${a.Facility} ${a.Airspace}`) ? 2 : kind;
-  return [clean(a.Facility) || clean(a.Base), clean(a.Base), clean(a.Proponent), clean(a.Branch), clean(a.State), k, floorFt, ceilingFt, polygons];
+  return [zoneName(a), clean(a.Base), clean(a.Proponent), clean(a.Branch), clean(a.State), k, floorFt, ceilingFt, polygons];
 }
 
 async function page(url, offset) {

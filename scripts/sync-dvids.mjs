@@ -305,11 +305,13 @@ async function main() {
   }
   const ids = args.includes('--ids') ? parseIdList(args[args.indexOf('--ids') + 1]) : null;
   let found;
+  let searchFound = 0; // assets the search itself found (the listed ones are added to these)
   if (ids) found = { assets: ids, failed: 0 };
   else {
     const known = readKnownList(JSON.parse(await readFile(KNOWN, 'utf8')));
     console.log('Discovering DVIDS UAP assets…');
     found = await discover();
+    searchFound = found.assets.length;
     console.log(`The search found ${found.assets.length}; ${known.length} more are listed in ${path.relative(ROOT, KNOWN)}`);
     // Say on the run (a warning annotation) that only the listed assets could be looked at; the earlier items are kept below.
     if (!found.assets.length && found.failed)
@@ -338,9 +340,10 @@ async function main() {
     }
     await sleep(DELAY_MS);
   }
-  if (found.failed || ids) {
-    // The search was partly or wholly unread (or skipped with --ids): the earlier items it would have held are not gone.
-    console.warn(ids ? '\nRead only the given ids; keeping the other earlier items' : `\n${found.failed} search pages could not be read; keeping the earlier items they may have held`);
+  // The search was partly or wholly unread, found nothing at all (a changed page or a quiet bot check reads as empty,
+  // not as failed), or was skipped with --ids: the earlier items it would have held are not gone.
+  if (found.failed || ids || !searchFound) {
+    console.warn(ids ? '\nRead only the given ids; keeping the other earlier items' : `\nThe search found ${searchFound} assets (${found.failed} pages failed); keeping the earlier items it may have missed`);
     items = keepUnseen(items, previous);
   }
   items.sort(byDate);

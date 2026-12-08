@@ -173,9 +173,20 @@ export function createTimeline({ onPlayToggle }) {
   });
   canvas.addEventListener('dblclick', () => update({ yearRange: null }, 'yearRange'));
   // A touch screen says "double-tap", and a double tap clears the range whether or not the browser makes a dblclick of it.
+  // Only a touch that stayed put is a tap: the end of a quick swipe that brushed a range must not clear it.
   let lastTap = -Infinity;
+  let touchFrom = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') touchFrom = { x: e.clientX, y: e.clientY };
+  });
   canvas.addEventListener('pointerup', (e) => {
     if (e.pointerType !== 'touch') return;
+    const moved = touchFrom ? Math.hypot(e.clientX - touchFrom.x, e.clientY - touchFrom.y) : 0;
+    touchFrom = null;
+    if (moved > 10) {
+      lastTap = -Infinity;
+      return;
+    }
     if (e.timeStamp - lastTap < 350) {
       lastTap = -Infinity;
       update({ yearRange: null }, 'yearRange');

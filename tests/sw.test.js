@@ -6,13 +6,14 @@ const SOURCE = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8')
 const PAGE = 'https://example.test/app/';
 
 /** Run the service worker's script against a fake worker scope; returns what it registered. */
-function loadWorker({ fetchImpl, saved = null, cacheNames = [], deleted = [], registration, source = SOURCE }) {
+function loadWorker({ fetchImpl, saved = null, cacheNames = [], deleted = [], registration, source = SOURCE, store: given }) {
   const handlers = {};
-  const store = new Map(saved ? [[PAGE, saved]] : []);
+  const store = given || new Map(saved ? [[PAGE, saved]] : []);
   const at = (req) => (typeof req === 'string' ? new URL(req, PAGE).href : req.url);
   const caches = {
     match: async (req) => store.get(at(req)),
     open: async () => ({
+      match: async (req) => store.get(at(req)),
       put: async (req, res) => void store.set(at(req), res),
       keys: async () => [...store.keys()].map((url) => ({ url })),
       delete: async (req) => store.delete(at(req)),
@@ -25,6 +26,7 @@ function loadWorker({ fetchImpl, saved = null, cacheNames = [], deleted = [], re
     caches,
     fetch: fetchImpl,
     URL,
+    Response,
     Promise,
     setTimeout: (...a) => setTimeout(...a),
   };
@@ -161,7 +163,25 @@ describe('service worker: cleaning up old caches', () => {
     let done;
     handlers.activate({ waitUntil: (p) => (done = p) });
     await done;
-    expect([...store.keys()].map((u) => u.slice(PAGE.length)).sort()).toEqual(['assets/main-new.js', 'assets/moon-new.js', 'cesium/Cesium.js', 'data/mufon.json']);
+    expect([...store.keys()].map((u) => u.slice(PAGE.length)).filter((f) => !f.startsWith('__')).sort()).toEqual(['assets/main-new.js', 'assets/moon-new.js', 'cesium/Cesium.js', 'data/mufon.json']);
+  });
+
+  it('keeps the previous build\'s files one more release, for a tab still running it', async () => {
+    const { withBuildAssets } = await import('../scripts/lib/sw-assets.mjs');
+    const activate = async (files, store) => {
+      const { handlers, store: s } = loadWorker({ fetchImpl: async () => new Response(''), source: withBuildAssets(SOURCE, files), store });
+      let done;
+      handlers.activate({ waitUntil: (p) => (done = p) });
+      await done;
+      return s;
+    };
+    const store = await activate(['assets/a1.js'], undefined);
+    for (const f of ['assets/a0.js', 'assets/a1.js', 'assets/a2.js']) store.set(`${PAGE}${f}`, new Response(f));
+    await activate(['assets/a2.js'], store); // the next release: a1 (the one before) stays, a0 goes
+    const left = () => [...store.keys()].map((u) => u.slice(PAGE.length)).filter((f) => f.startsWith('assets/')).sort();
+    expect(left()).toEqual(['assets/a1.js', 'assets/a2.js']);
+    await activate(['assets/a3.js'], store); // and one release later a1 goes too
+    expect(left()).toEqual(['assets/a2.js']);
   });
 
   it('prunes nothing without a build\'s list (the development server)', async () => {

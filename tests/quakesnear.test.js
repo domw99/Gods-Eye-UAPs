@@ -55,9 +55,10 @@ describe('the search around a case', () => {
     expect(quakeWindow(CASE, { precision: 'city' }).radiusKm).toBe(QUAKE_RADIUS_KM);
   });
 
-  it('never asks about the future, and gives up on a date it cannot read', () => {
-    const now = AT + DAY;
-    expect(quakeWindow(CASE, { now }).end).toBe(now);
+  it('asks no further than the next whole hour, so a recent case keeps one search for the hour, and gives up on a date it cannot read', () => {
+    const now = AT + DAY + 25 * 60e3; // 12:25 the next day
+    expect(quakeWindow(CASE, { now }).end).toBe(AT + DAY + 3600e3);
+    expect(quakeWindow(CASE, { now: now + 20 * 60e3 }).end).toBe(quakeWindow(CASE, { now }).end);
     expect(quakeWindow('not a date')).toBeNull();
   });
 
@@ -85,7 +86,7 @@ describe('the query', () => {
       maxradiuskm: '300',
       minmagnitude: String(QUAKE_MIN_MAG),
       eventtype: 'earthquake',
-      orderby: 'time-asc',
+      orderby: 'magnitude',
       limit: '100',
     });
   });

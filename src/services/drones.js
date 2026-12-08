@@ -48,16 +48,9 @@ export function toRestriction([facility, base, agency, branch, state, kind, floo
 
 export const restrictionsAt = (list, lon, lat) => list.filter((r) => areaContains(r, lon, lat));
 
-const R_KM = 6371;
-function km(lat1, lon1, lat2, lon2) {
-  const rad = Math.PI / 180;
-  const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
-  return 2 * R_KM * Math.asin(Math.min(1, Math.sqrt(a)));
-}
-
 /**
  * The closest no-drone site (not the coastal bands) within maxKm, measured to
- * the nearest corner of its outline: { restriction, km } or null.
+ * the nearest edge of its outline: { restriction, km } or null.
  */
 export function nearestRestriction(list, lon, lat, maxKm = 25) {
   const pad = maxKm / 111 / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
@@ -66,11 +59,32 @@ export function nearestRestriction(list, lon, lat, maxKm = 25) {
     if (r.kind === 2) continue;
     const [w, s, e, n] = r.bbox;
     if (lon < w - pad || lon > e + pad || lat < s - maxKm / 111 || lat > n + maxKm / 111) continue;
-    for (const rings of r.polygons)
-      for (let i = 0; i < rings[0].length; i += 2) {
-        const d = km(lat, lon, rings[0][i + 1], rings[0][i]);
-        if (d <= maxKm && (!best || d < best.km)) best = { restriction: r, km: d };
-      }
+    for (const rings of r.polygons) {
+      const d = ringDistanceKm(rings[0], lon, lat);
+      if (d <= maxKm && (!best || d < best.km)) best = { restriction: r, km: d };
+    }
+  }
+  return best;
+}
+
+/**
+ * Distance (km) from a point to a ring's edges, not only its corners: a simplified zone can have edges tens of km
+ * long, and a place beside the middle of one is near the zone though far from every corner. Flat-earth over the
+ * short distances that matter here (≤ 25 km), around the point.
+ */
+export function ringDistanceKm(ring, lon, lat) {
+  const kx = 111.32 * Math.cos((lat * Math.PI) / 180);
+  const ky = 110.57;
+  let best = Infinity;
+  const n = ring.length / 2;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const ax = (ring[2 * i] - lon) * kx, ay = (ring[2 * i + 1] - lat) * ky;
+    const bx = (ring[2 * j] - lon) * kx, by = (ring[2 * j + 1] - lat) * ky;
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
   }
   return best;
 }

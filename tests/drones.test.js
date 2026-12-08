@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseFeet, simplifyRing, packGeometry, packFeature, deltaEncode, toleranceFor, OUT_FIELDS } from '../scripts/build-drones.mjs';
-import { decodeRing, toRestriction, restrictionsAt, nearestRestriction, parseFacilityMap, facilityMapAt, DRONE_KINDS, UASFM_URL } from '../src/services/drones.js';
+import { parseFeet, simplifyRing, packGeometry, packFeature, deltaEncode, toleranceFor, OUT_FIELDS, zoneName } from '../scripts/build-drones.mjs';
+import { decodeRing, toRestriction, restrictionsAt, nearestRestriction, ringDistanceKm, parseFacilityMap, facilityMapAt, DRONE_KINDS, UASFM_URL } from '../src/services/drones.js';
 import { hasContact } from '../scripts/lib/redact.mjs';
 import { CASES } from '../src/data/cases/index.js';
 
@@ -148,5 +148,21 @@ describe('the bundled drone restrictions', () => {
     const c = CASES.find((x) => x.id === 'langley-drones-2023');
     const hits = restrictionsAt(list, c.lon, c.lat).filter((r) => r.kind !== 2);
     expect(hits.map((r) => r.base).join(' ')).toMatch(/Langley/i);
+  });
+
+  it('measures to the edge, not only the corners, so a place beside a long edge is near the zone', () => {
+    // A 1° × 1° square (about 90 km a side at 37°N): a point 1 km south of the middle of its bottom edge.
+    const ring = [-77, 37, -76, 37, -76, 38, -77, 38];
+    expect(ringDistanceKm(ring, -76.5, 37 - 1 / 110.57)).toBeCloseTo(1, 1);
+    // Further out it is the distance to that edge, not to a corner (each about 71 km away).
+    expect(ringDistanceKm(ring, -76.5, 36.5)).toBeCloseTo(55.3, 0);
+  });
+
+  it('names a zone after its base when the FAA facility is only a placeholder', () => {
+    expect(zoneName({ Facility: 'Installation', Base: 'Malmstrom AFB' })).toBe('Malmstrom AFB · Installation');
+    expect(zoneName({ Facility: 'Installation 2', Base: 'Langley' })).toBe('Langley · Installation 2');
+    expect(zoneName({ Facility: 'BOX 2', Base: 'NTTR' })).toBe('NTTR · BOX 2');
+    expect(zoneName({ Facility: 'Minot C-7', Base: 'Minot' })).toBe('Minot C-7');
+    expect(zoneName({ Facility: '', Base: 'Pantex' })).toBe('Pantex');
   });
 });

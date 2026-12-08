@@ -39,26 +39,37 @@ function unchanged(saved, res) {
 
 self.addEventListener('install', () => self.skipWaiting());
 
-/** Drop the saved hashed files of earlier builds: no page of this build asks for them again. */
+/**
+ * Drop the saved hashed files of builds before the last one. The previous build's are kept one more release: a tab
+ * still running it when this worker takes over can yet load the parts it opens on demand (the Moon, a dialog) from
+ * here, offline or after the deploy removed them from the server.
+ */
+const ASSET_LIST = '__build-assets.json';
 function pruneAssets() {
   if (!Array.isArray(BUILD_ASSETS)) return Promise.resolve();
-  const current = new Set(BUILD_ASSETS.map((f) => new URL(f, self.location.href).pathname));
+  const paths = (list) => list.map((f) => new URL(f, self.location.href).pathname);
+  const current = paths(BUILD_ASSETS);
+  const listKey = new URL(ASSET_LIST, self.location.href).href;
   return caches
     .open(FILES)
-    .then((cache) =>
-      cache.keys().then((reqs) =>
-        Promise.all(
-          reqs
-            .filter((req) => {
-              const path = new URL(req.url).pathname;
-              return path.includes('/assets/') && !current.has(path);
-            })
-            .map((req) => cache.delete(req)),
-        ),
-      ),
-    )
+    .then(async (cache) => {
+      const saved = await cache.match(listKey).catch(() => null);
+      const previous = saved ? await saved.json().catch(() => []) : [];
+      const keep = new Set([...current, ...(Array.isArray(previous) ? previous : [])]);
+      const reqs = await cache.keys();
+      await Promise.all(
+        reqs
+          .filter((req) => {
+            const path = new URL(req.url).pathname;
+            return path.includes('/assets/') && !keep.has(path);
+          })
+          .map((req) => cache.delete(req)),
+      );
+      await cache.put(listKey, new Response(JSON.stringify(current), { headers: { 'content-type': 'application/json' } }));
+    })
     .catch(() => {});
 }
+
 
 self.addEventListener('activate', (event) => {
   // Only this worker's own caches: the satellite element sets (gods-eye-uap-tle) are kept for two hours so CelesTrak is not asked again.

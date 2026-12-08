@@ -27,6 +27,7 @@ export const QUAKES_THIN_BEFORE = 1970;
 export const QUAKE_LIMIT = 100;
 
 const DAY = 86400e3;
+const HOUR = 3600e3;
 
 /** Is there a catalogue to search for this moment (from 1900 to now)? */
 export function quakesCover(when, now = Date.now()) {
@@ -40,7 +41,8 @@ export const quakesThin = (when) => new Date(when).getUTCFullYear() < QUAKES_THI
 /**
  * The search for a case: from `days` before it starts to `days` after it ends
  * (a case can run over several hours or nights), and how far from it.
- * Returns { start, end, days, radiusKm } with times in ms, the end never later than now.
+ * Returns { start, end, days, radiusKm } with times in ms, the end never later than the next whole hour: a recent
+ * case's search stays the same for the hour, so its answer is found again when the case is reopened.
  */
 export function quakeWindow(when, { end = null, timeApprox = false, precision = null, now = Date.now() } = {}) {
   const from = new Date(when).getTime();
@@ -50,7 +52,7 @@ export function quakeWindow(when, { end = null, timeApprox = false, precision = 
   const days = timeApprox ? QUAKE_DAYS_APPROX : QUAKE_DAYS;
   return {
     start: from - days * DAY,
-    end: Math.min(last + days * DAY, now),
+    end: Math.min(last + days * DAY, Math.ceil(now / HOUR) * HOUR),
     days,
     radiusKm: precision === 'region' ? REGION_RADIUS_KM : QUAKE_RADIUS_KM,
   };
@@ -59,7 +61,7 @@ export function quakeWindow(when, { end = null, timeApprox = false, precision = 
 /** The service's time format: UTC, to the second, without the zone letter. */
 const fdsnTime = (ms) => new Date(ms).toISOString().slice(0, 19);
 
-/** The query for quakes of at least `minMag` within the window around a place, oldest first. */
+/** The query for quakes of at least `minMag` within the window around a place, strongest first. */
 export function quakeQueryUrl(lat, lon, win, minMag = QUAKE_MIN_MAG) {
   const q = new URLSearchParams({
     format: 'geojson',
@@ -70,7 +72,9 @@ export function quakeQueryUrl(lat, lon, win, minMag = QUAKE_MIN_MAG) {
     maxradiuskm: String(win.radiusKm),
     minmagnitude: String(minMag),
     eventtype: 'earthquake', // not quarry blasts or explosions, which the catalogue also holds
-    orderby: 'time-asc',
+    // Strongest first: in an aftershock sequence more than the limit can fall in the window, and the strong ones
+    // must not be the ones cut. The rows are then put in time order around the case.
+    orderby: 'magnitude',
     limit: String(QUAKE_LIMIT),
   });
   return `${QUAKE_QUERY}?${q}`;

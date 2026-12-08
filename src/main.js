@@ -424,7 +424,12 @@ async function ensureAirspaceLayer() {
 }
 
 let droneMeta = null; // { generated, source } once the restrictions are loaded
-async function ensureDroneLayer() {
+let droneLoading = null; // the load in flight: turning another layer on meanwhile must not build the zones twice
+function ensureDroneLayer() {
+  droneLoading ||= loadDroneLayer().finally(() => (droneLoading = null));
+  return droneLoading;
+}
+async function loadDroneLayer() {
   renderLayersNow({ drones: 'loading…' });
   try {
     const { restrictions, ...meta } = await loadDrones(BASE);
