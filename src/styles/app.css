@@ -313,6 +313,8 @@ details.filters .active-count { color: var(--accent); margin-left: 6px; }
   gap: 8px;
 }
 .d-section h3::after { content: ''; flex: 1; height: 1px; background: var(--glass-border); }
+/* A second heading inside a section (the drone rules under military airspace). */
+.d-section h4.d-subhead { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; font-weight: 600; color: var(--text-secondary); margin: 12px 0 6px; }
 .d-text { font-size: 13px; line-height: 1.6; color: rgba(232, 234, 237, 0.88); }
 .d-text p + p { margin-top: 8px; }
 .d-kv { display: grid; grid-template-columns: 110px 1fr; gap: 5px 10px; font-size: 12px; }

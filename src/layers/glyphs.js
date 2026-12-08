@@ -11,6 +11,7 @@
  *   Civilian reports a four-point spark
  *   Earthquakes      a pentagon with a seismograph trace
  *   Fireballs        a comet: a bright head with its tail
+ *   Drone restrictions  a quadcopter: a body and four rotors
  *
  * The outlines are SVG paths in a 16 × 16 box, so the same shapes draw on the
  * map (canvas) and in the layer list (inline SVG).
@@ -23,6 +24,11 @@ export const GLYPHS = {
   quakes: { path: 'M8 1.7l5.8 4.2-2.2 6.8H4.4L2.2 5.9z', detail: 'M4.7 8.7h1.4l1-2.6 1.7 4 1-1.4h1.6', dot: null },
   fireballs: { path: 'M13.4 2.6c-3.7.1-6.7 1.6-8.7 4.3L2.2 13.8l6.9-2.5c2.7-2 4.2-5 4.3-8.7z', detail: 'M6.6 9.6 3.9 12.1', dot: [10.2, 5.8] },
   nuforc: { path: 'M8 1.4L9.7 6.3 14.6 8 9.7 9.7 8 14.6 6.3 9.7 1.4 8 6.3 6.3z', detail: null, dot: [8, 8] },
+  drones: {
+    path: 'M6.3 6.3h3.4v3.4H6.3zM3.9 1.7a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM12.1 1.7a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.9 9.9a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM12.1 9.9a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z',
+    detail: 'M5.4 5.4l.9.9M10.6 5.4l-.9.9M5.4 10.6l.9-.9M10.6 10.6l-.9-.9',
+    dot: [8, 8],
+  },
 };
 
 /**

@@ -17,6 +17,7 @@ import { skySection } from './skychart.js';
 import { radarScope } from './radar.js';
 import { JOURNALS_COLOR } from '../services/journals.js';
 import { AIRSPACE_TYPES, formatFt, nearUS } from '../services/airspace.js';
+import { DRONE_KINDS, facilityMapAt } from '../services/drones.js';
 import { correctionUrl, REPO_URL } from '../config.js';
 import { shareLink } from '../app/links.js';
 import { fetchWithTimeout } from '../util/net.js';
@@ -353,6 +354,70 @@ async function fillAirspace(token, promise) {
   );
 }
 
+const droneLimits = (r) => t('{from} to {to} above ground', { from: formatFt(r.floorFt), to: formatFt(r.ceilingFt) });
+const droneRow = (r) => html`<li><span class="badge" style="color:${DRONE_KINDS[r.kind]?.color}">UAS</span>
+  <span><b>${r.facility}</b>${r.base && r.base !== r.facility ? ` · ${r.base}` : ''}<br /><span class="dim">${t(DRONE_KINDS[r.kind]?.label || '')} · ${droneLimits(r)}${r.agency ? ` · ${[r.agency, r.branch].filter(Boolean).join(' / ')}` : ''}</span></span></li>`;
+
+/** The FAA's no-drone zones at a case (today's), and the UAS facility map ceiling there, asked live. */
+async function fillDrones(token, lat, lon, promise) {
+  const el = document.getElementById('d-drones');
+  if (!el) return;
+  let d = null;
+  try {
+    d = await promise;
+  } catch {
+    d = null;
+  }
+  if (token !== renderToken || !document.getElementById('d-drones')) return;
+  if (!d) return mount(el, html`<p class="caveat">The FAA drone restrictions could not be loaded.</p>`);
+  mount(
+    el,
+    html`${d.inside.length
+        ? html`<p class="d-text">${plural(d.inside.length, 'Inside {n} current FAA no-drone zone:', 'Inside {n} current FAA no-drone zones:')}</p><ul class="source-list">${d.inside.map(droneRow)}</ul>`
+        : d.nearest
+          ? html`<p class="d-text">${t('Not inside a current FAA no-drone zone. The nearest is {name}, about {n} km away.', { name: d.nearest.restriction.facility, n: Math.max(1, Math.round(d.nearest.km)).toLocaleString(locale()) })}</p>`
+          : html`<p class="d-text">Not inside a current FAA no-drone zone, and none lies within 25 km.</p>`}
+      ${d.waters ? html`<p class="d-text">In U.S. territorial waters, where drones must keep 3,000 ft from U.S. Navy and Coast Guard vessels.</p>` : ''}
+      <p class="d-text" id="d-uasfm"><span class="loading-line">Asking the FAA UAS facility map…</span></p>
+      <p class="caveat">${t('These are today’s drone rules (FAA data of {date}), not those in force at the time of the case: the FAA’s no-drone zones over federal sites began in 2017. Turn on the Drone restrictions layer to see them.', { date: d.generated || '—' })}</p>`,
+  );
+  let line;
+  try {
+    const cell = await facilityMapAt(lat, lon);
+    if (!cell) line = t('Outside the FAA UAS facility maps, which cover the controlled airspace around airports.');
+    else if (cell.ceilingFt > 0) line = t('FAA UAS facility map: drones can be approved up to {ft} above ground here (grid of {airport}).', { ft: formatFt(cell.ceilingFt), airport: cell.airport || '—' });
+    else line = t('FAA UAS facility map: 0 ft here, so a drone flight needs a special review (grid of {airport}).', { airport: cell.airport || '—' });
+  } catch {
+    line = t('The FAA UAS facility map could not be reached.');
+  }
+  const target = document.getElementById('d-uasfm');
+  if (token === renderToken && target) mount(target, html`${line}`);
+}
+
+/** One FAA no-drone zone, from a click on the map. */
+export function renderDroneZone(r, generated) {
+  remember(renderDroneZone, arguments);
+  open('DRONE RESTRICTION');
+  mount(
+    body(),
+    html`<div class="d-title">${r.facility}</div>
+    <div class="d-sub">${t(DRONE_KINDS[r.kind]?.label || '')}${r.base && r.base !== r.facility ? ` · ${r.base}` : ''}${r.state ? ` · ${r.state}` : ''}</div>
+    ${section(
+      'LIMITS',
+      html`<dl class="d-kv"><dt>FLOOR</dt><dd>${formatFt(r.floorFt)}</dd><dt>CEILING</dt><dd>${t('{ft} above ground', { ft: formatFt(r.ceilingFt) })}</dd><dt>AGENCY</dt><dd>${[r.agency, r.branch].filter(Boolean).join(' / ') || '—'}</dd></dl>`,
+    )}
+    ${section(
+      'WHAT IT MEANS',
+      html`<div class="d-text"><p>${{
+        0: 'The FAA bars every drone flight here, at all hours, at the request of the agency that runs the site (a special security instruction under 14 CFR 99.7).',
+        1: 'The FAA bars drone flights here only part of the time, when the restriction is activated.',
+        2: 'In U.S. territorial waters, drones must keep 3,000 ft sideways and 1,000 ft above U.S. Navy and Coast Guard vessels. The band shows where that applies; it is not closed to drones as a whole.',
+      }[r.kind] || ''}</p></div>
+      <p class="caveat">${t('Data: FAA National Security UAS Flight Restrictions, as of {date}. This is today’s restriction, not necessarily one in force at the time of a case; the first of these restrictions took effect in 2017.', { date: generated || '—' })}</p>`,
+    )}`,
+  );
+}
+
 export function renderAirspace(a) {
   remember(renderAirspace, arguments);
   open('AIRSPACE');
@@ -679,7 +744,13 @@ export function renderCase(item, ctx) {
     ${geomagBlock(c.date)}
     ${c.precision === 'region' ? '' : fireballBlock(c.date)}
     ${c.precision === 'region' ? '' : airfieldBlock()}
-    ${nearUS(c.lat, c.lon) ? section('MILITARY AIRSPACE', html`<div id="d-airspace"><div class="loading-line">Checking FAA special-use airspace…</div></div>`) : ''}
+    ${nearUS(c.lat, c.lon)
+      ? section(
+          'MILITARY AIRSPACE',
+          html`<div id="d-airspace"><div class="loading-line">Checking FAA special-use airspace…</div></div>
+            ${c.precision === 'region' || !ctx.dronesFor ? '' : html`<h4 class="d-subhead">DRONE RESTRICTIONS</h4><div id="d-drones"><div class="loading-line">Checking FAA drone restrictions…</div></div>`}`,
+        )
+      : ''}
 
     ${section('EVIDENCE & MEDIA', html`<div id="d-media"><div class="loading-line">Loading archived images and video…</div></div>`)}
     ${section('GOVERNMENT FILES — PROJECT BLUE BOOK', html`<div id="d-bluebook"><div class="loading-line">${
@@ -714,6 +785,7 @@ export function renderCase(item, ctx) {
   if (c.precision !== 'region') fillFireballs(token, c.lat, c.lon, c.date, c.timeApprox);
   if (c.precision !== 'region') fillAirfields(token, c.lat, c.lon);
   if (nearUS(c.lat, c.lon) && ctx.airspaceFor) fillAirspace(token, ctx.airspaceFor(c));
+  if (nearUS(c.lat, c.lon) && c.precision !== 'region' && ctx.dronesFor) fillDrones(token, c.lat, c.lon, ctx.dronesFor(c));
   fillMedia(token, document.getElementById('d-media'), c.media || [], ctx.officialById);
   if (c.wiki) fillWiki(token, document.getElementById('d-wiki'), c.wiki);
   if (FRENCH.has(c.cc) && ctx.geipanFor)

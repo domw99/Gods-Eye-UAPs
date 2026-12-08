@@ -19,13 +19,15 @@ import { createBuildingLayer } from './layers/buildings.js';
 import { createLaunchLayer, relativeTime } from './layers/launches.js';
 import { createAirspaceLayer } from './layers/airspace.js';
 import { loadAirspace, areasAt, AIRSPACE_TYPES, formatFt } from './services/airspace.js';
+import { createDroneLayer } from './layers/drones.js';
+import { loadDrones, restrictionsAt, nearestRestriction, DRONE_KINDS } from './services/drones.js';
 import { launchesAroundNow, launchesNear, RateLimitError } from './services/launches.js';
 import { renderLayers, renderFilters, renderActiveFilters, renderList, bindList, markSelected, sortedItems } from './ui/list.js';
 import { listRecord, listCsv, listGeoJson, describeFilters, exportName } from './data/listexport.js';
 import { createTimeline, countByYear } from './ui/timeline.js';
 import {
   renderCase, renderOfficial, renderBlueBook, renderNuforc, renderUser, renderSatellite,
-  renderSkyCheck, renderPasses, redrawDossier, closeDossier, bindDossierActions, showOcr, renderLaunchPad, renderQuake, renderFireball, fireballEnergy, renderAirspace, renderMufon, showMufonText, renderGeipan, renderNearby,
+  renderSkyCheck, renderPasses, redrawDossier, closeDossier, bindDossierActions, showOcr, renderLaunchPad, renderQuake, renderFireball, fireballEnergy, renderAirspace, renderDroneZone, renderMufon, showMufonText, renderGeipan, renderNearby,
 } from './ui/dossier.js';
 import { loadMufon, issueDate, pageNumber } from './services/mufon.js';
 import { loadQuakes, quakeSize, quakeColor } from './services/quakes.js';
@@ -158,6 +160,7 @@ const buildingLayer = createBuildingLayer(viewer, { onStatus: (s) => renderLayer
 const photoreal = createPhotoreal(viewer, { onChange: ({ active }) => buildingLayer.suspend(active) });
 const launchLayer = createLaunchLayer(viewer);
 const airspaceLayer = createAirspaceLayer(viewer);
+const droneLayer = createDroneLayer(viewer);
 const story = createStory({ viewer, trackLayer });
 // Things that animate without moving the camera keep frames coming while they run.
 render.pulseWhile(() => effects.mode !== 'normal' && !lessMotion(), 66); // sensor grain, ~15 fps, at full sharpness
@@ -176,7 +179,7 @@ let mufon = null; // { issues, records, byIssueId, cases, chapters }
 let shareImage = ''; // the card last shown in the share dialog, released when the next is made
 let geipan = null; // { meta, records, byId }
 let journals = null; // { series, issues, records, byIssueId, cases }
-const layerCounts = { cases: CASE_ITEMS.length, official: '…', bluebook: '10k', geipan: '2.8k', mufon: '2.5k', journals: '2.5k', nuforc: '80k', satellites: 'live', launches: 'live', quakes: 'live', fireballs: '0.9k', airspace: '1.5k', buildings: 'zoom in', user: userItems.length };
+const layerCounts = { cases: CASE_ITEMS.length, official: '…', bluebook: '10k', geipan: '2.8k', mufon: '2.5k', journals: '2.5k', nuforc: '80k', satellites: 'live', launches: 'live', quakes: 'live', fireballs: '0.9k', airspace: '1.5k', drones: '2.3k', buildings: 'zoom in', user: userItems.length };
 
 loadingStep(t('LOADING CASE FILES…'), 45);
 try {
@@ -375,6 +378,8 @@ async function applyLayers() {
   if (L.launches) ensureLaunches();
   airspaceLayer.show = L.airspace;
   if (L.airspace && !airspaceLayer.count) ensureAirspaceLayer();
+  droneLayer.show = L.drones;
+  if (L.drones && !droneLayer.count) ensureDroneLayer();
   // Each says so itself when it can't load; the others still load, and the counts still refresh.
   // The layers may be switched again while a file loads, so each step reads what is on now, not what was on at the start.
   const quiet = () => {};
@@ -403,6 +408,28 @@ async function ensureAirspaceLayer() {
     console.warn(error);
     renderLayersNow({ airspace: 'offline' });
   }
+}
+
+let droneMeta = null; // { generated, source } once the restrictions are loaded
+async function ensureDroneLayer() {
+  renderLayersNow({ drones: 'loading…' });
+  try {
+    const { restrictions, ...meta } = await loadDrones(BASE);
+    droneMeta = meta;
+    droneLayer.setRestrictions(restrictions);
+    renderLayersNow({ drones: restrictions.length.toLocaleString() });
+  } catch (error) {
+    console.warn(error);
+    renderLayersNow({ drones: 'offline' });
+  }
+}
+
+/** The FAA no-drone zones a case lies in (today's), the coastal stand-off band, and the nearest site when it is in none. */
+async function dronesFor(c) {
+  const { restrictions, generated } = await loadDrones(BASE);
+  const hits = restrictionsAt(restrictions, c.lon, c.lat);
+  const inside = hits.filter((r) => r.kind !== 2);
+  return { inside, waters: hits.some((r) => r.kind === 2), nearest: inside.length ? null : nearestRestriction(restrictions, c.lon, c.lat, 25), generated };
 }
 
 /** Which military areas contain the case location or any track point (at its altitude)? */
@@ -900,7 +927,7 @@ function select(key, source = 'api') {
   trackLayer.clear();
   hidePlayback();
   if (item.kind === 'case') {
-    renderCase(item, { officialById, bluebookNear, airspaceFor, mufonFor, journalsFor, geipanFor });
+    renderCase(item, { officialById, bluebookNear, airspaceFor, dronesFor, mufonFor, journalsFor, geipanFor });
     const loaded = trackLayer.load(item.ref);
     if (loaded) showPlayback();
     setSceneMoment({ lat: item.ref.lat, lon: item.ref.lon, date: item.ref.date, approx: item.ref.timeApprox });
@@ -1344,6 +1371,12 @@ handler.setInputAction((click) => {
       deselect();
       renderAirspace(a);
     }
+  } else if (hit.type === 'drones') {
+    const r = droneLayer.info(hit.index);
+    if (r) {
+      deselect();
+      renderDroneZone(r, droneMeta?.generated);
+    }
   } else if (hit.type === 'launch') {
     const pad = launchLayer.info(hit.index);
     if (pad) {
@@ -1408,6 +1441,9 @@ handler.setInputAction((move) => {
     else if (hit?.type === 'airspace') {
       const a = airspaceLayer.info(hit.index);
       if (a) lines = [a.name, `${t(AIRSPACE_TYPES[a.type]?.label || a.type)} · ${t('{from} to {to}', { from: formatFt(a.lowerFt), to: formatFt(a.upperFt) })}`];
+    } else if (hit?.type === 'drones') {
+      const r = droneLayer.info(hit.index);
+      if (r) lines = [r.facility, `${t(DRONE_KINDS[r.kind]?.label || '')} · ${t('{from} to {to} above ground', { from: formatFt(r.floorFt), to: formatFt(r.ceilingFt) })}`];
     } else if (hit?.type === 'quakes') {
       const q = quakeRows[hit.index];
       if (q) lines = [`${q.mag != null ? `M ${q.mag.toFixed(1)}` : t('Earthquake')} · ${q.place}`, relativeTime(new Date(q.time).toISOString())];

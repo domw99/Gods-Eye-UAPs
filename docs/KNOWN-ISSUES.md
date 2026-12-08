@@ -23,6 +23,7 @@ Check here before filing an issue. Some of these are fixable, some are the natur
 - **MUFON and research-archive places are found automatically** from OCR text. A pin can be a witness's hometown or where a report was filed. OCR errors mean some pages are missed and some words are wrong.
 - **Journal search needs two or more less-common words.** Very common words are on too many pages to narrow a search, and the box says so.
 - **Airspace is U.S. only** (FAA special-use airspace). A case elsewhere is not checked against airspace.
+- **Drone restrictions are U.S. only and today's.** The FAA's no-drone zones and UAS Facility Maps are the current ones; the first no-drone zones took effect in 2017, so for an older case they say only what the place is like now. Temporary flight restrictions (TFRs) for events, VIPs or disasters are not included, and the coastal band is where drones must keep away from Navy and Coast Guard vessels, not an area closed to them.
 - **Night-side city lights are today's.** When a case lights the globe for its moment, the lights come from NASA's 2016 Black Marble, not the lights of the case year.
 - **The Moon's places are approximate.** Landing sites match NASA's table; the other names are within about a degree of the IAU Gazetteer values.
 
