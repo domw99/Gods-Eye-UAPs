@@ -36,7 +36,7 @@ It runs in your browser with nothing to install and no sign-up or API keys.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| **300** curated case files<br><sub>1561 → 2026, 55 countries and territories</sub> | **174** official U.S. releases<br><sub>AARO / PURSUE footage via DVIDS</sub> | **10,096** Project Blue Book files<br><sub>USAF scans, 1947–1969, on the map</sub> | **2,768** GEIPAN files<br><sub>France's official cases, graded A–D</sub> |
+| **300** curated case files<br><sub>1561 → 2026, 55 countries and territories</sub> | **177** official U.S. releases<br><sub>AARO / PURSUE footage via DVIDS</sub> | **10,096** Project Blue Book files<br><sub>USAF scans, 1947–1969, on the map</sub> | **2,768** GEIPAN files<br><sub>France's official cases, graded A–D</sub> |
 | **485** MUFON Journal issues<br><sub>1967–2008 · 2,517 report places mapped</sub> | **873** research journal issues<br><sub>APRO · NICAP · CUFOS · MUFON chapters</sub> | **22,000** journal pages<br><sub>full-text searchable in the app</sub> | **80,332** civilian reports<br><sub>NUFORC, as a density layer</sub> |
 
 ## Features
@@ -175,7 +175,7 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 <td width="50%"><img src="docs/media/blue-book.jpg" alt="A Project Blue Book case file (Tremonton, Utah 1952) opened from the map with the original scan" /></td>
 </tr>
 <tr>
-<td><sub><b>All 174 official UAP videos and images</b> that the Department of War / AARO have published on DVIDS, including the 2026 <b>PURSUE</b> releases. They play inside the app. A release that names only a region is drawn as a ring, not a made-up pin. A weekly job syncs new ones.</sub></td>
+<td><sub><b>All 177 official UAP videos and images</b> that the Department of War / AARO have published on DVIDS, including the 2026 <b>PURSUE</b> releases. They play inside the app. A release that names only a region is drawn as a ring, not a made-up pin. A weekly job syncs new ones.</sub></td>
 <td><sub><b>Project Blue Book on the map.</b> 10,096 USAF case files, geocoded offline. Click one to read the original scan and its OCR text. The <b>files library</b> (<kbd>G</kbd>) links PURSUE, AARO, ODNI, NASA, NARA, Condon, Robertson, the FBI Vault, CIA, AAWSAP, the UK MoD files, GEIPAN, Brazil and Australia.</sub></td>
 </tr>
 </table>
