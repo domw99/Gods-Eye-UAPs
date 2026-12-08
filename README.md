@@ -180,6 +180,8 @@ There are seven sensor looks, rendered as real-time post-processing shaders (key
 </tr>
 </table>
 
+- **Search inside the war.gov files.** The text search (<kbd>G</kbd>, then search, or **Search inside the journals** from the search box) also reads 114 documents of the first war.gov/UFO release (8 May 2026), about 4,100 pages: FBI files, Department of War mission reports, State Department cables and NASA debriefings. Each result names the document and page, shows a short passage around your words and opens the original PDF at that page on war.gov (with an archived copy). The text is the [UFOCR](https://huggingface.co/datasets/speakupforthetrees/ufocr) parse of the PDFs and the titles and links come from [The US Government UFO Files (war.gov/ufo), analyzed](https://huggingface.co/datasets/aliens-co-il/aliens-ufo-files), both CC BY 4.0; later releases are not in UFOCR yet.
+
 ### 🇫🇷 GEIPAN: France's official UAP files
 
 <img src="docs/media/geipan.jpg" alt="The GEIPAN layer over southern France, with the 1981 Trans-en-Provence case file open: class D, unidentified after investigation, and GEIPAN's summary in French" width="100%" />
@@ -405,8 +407,9 @@ flowchart LR
     GEI["GEIPAN<br/>published CSV"] --> S6["build-geipan.mjs"]
     ARC["APRO · NICAP · CUFOS<br/>OCR (Internet Archive)"] --> S7["build-journals.mjs"]
     S5 & S7 --> S11["build-textindex.mjs"]
+    HF["UFOCR · war.gov file list<br/>(Hugging Face)"] --> S12["build-govtext.mjs"]
   end
-  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 --> DATA[("public/data/*.json")]
+  S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 --> DATA[("public/data/*.json")]
   CASES["src/data/cases/*.js<br/>300 curated cases"] --> APP
   DATA --> APP["<b>Browser app</b><br/>Vite · CesiumJS<br/>astronomy-engine<br/>satellite.js"]
   LIVE["<b>Live, keyless APIs</b><br/>Esri imagery · terrain<br/>OpenFreeMap buildings<br/>CelesTrak TLEs<br/>Launch Library 2<br/>USGS earthquakes<br/>Open-Meteo weather<br/>Wikipedia · Photon"] --> APP
@@ -448,12 +451,12 @@ src/
               quakesnear.js (USGS earthquakes near a case)
               explain.js (sighting checker scoring) · mufon.js (MUFON Journal issues & page text)
               geipan.js (GEIPAN classes, dates, links) · journals.js (APRO, NICAP, CUFOS)
-              textsearch.js (journal full-text search)
+              textsearch.js (full-text search: journals, war.gov files)
   ui/         list.js · dossier.js · timeline.js · modals.js · skychart.js · story.js
               stats.js (statistics charts) · sharecard.js (share images)
 scripts/      sync-dvids.mjs · build-bluebook.mjs · build-nuforc.mjs · build-airspace.mjs
               build-kp.mjs · build-fireballs.mjs · build-airfields.mjs · mcp-server.mjs (MCP server for AI assistants)
-              build-mufon.mjs · build-geipan.mjs · build-journals.mjs · build-textindex.mjs
+              build-mufon.mjs · build-geipan.mjs · build-journals.mjs · build-textindex.mjs · build-govtext.mjs
               build-cards.mjs (case preview images) · indexnow.mjs (search engines) · archive-pages.mjs (Wayback Machine)
               build-skybox.py (NASA star map → sky box)
               verify-media.mjs · check-links.mjs · fix-cesium-base.mjs
@@ -498,6 +501,7 @@ All datasets ship in `public/data/` and are rebuilt by scripts:
 | `npm run build:geipan` | GEIPAN's published case and testimony files ([cnes-geipan.fr](https://www.cnes-geipan.fr/fr/recherche/cas), CSV; the current export dates from February 2019). It joins them, restores the accents lost in the case file from the testimony file's vocabulary, geocodes each commune with the GeoNames France dump and converts observation times to UTC. | `geipan.json` |
 | `npm run build:journals` | Scans on the Internet Archive: the APRO Bulletin and MUFON chapter newsletters (Archives for the Unexplained), NICAP's U.F.O. Investigator (Serials in Microfilm) and CUFOS's International UFO Reporter. Same place finding and case matching as the MUFON build; undated newsletters are dated from their first pages and issue numbers. | `journals.json` |
 | `npm run build:textindex` | The OCR words of every MUFON and research-archive page (after the two builds above), split by first letter so a search downloads only what it needs. The text itself is not stored. | `textindex/` |
+| `npm run build:govtext` | The text of the war.gov/UFO documents from [UFOCR](https://huggingface.co/datasets/speakupforthetrees/ufocr) (CC BY 4.0), matched by file name to war.gov's own titles and PDF links in [aliens-co-il/aliens-ufo-files](https://huggingface.co/datasets/aliens-co-il/aliens-ufo-files) (CC BY 4.0). Writes a word index split by first letter and each document's text page by page, which the app fetches only for the results on screen. | `govtext/` |
 | `npm run verify:media` | Checks every Commons file, Wikipedia title, DVIDS id and Blue Book id that the case files reference | — |
 | `npm run e2e` | Playwright: the app in a real browser (desktop and phone), run in CI on every push. A weekly job also checks every cited link and opens an issue if one breaks. | — |
 | `npm test` | Vitest: case-file integrity (coordinates, taxonomy, track times, plausible altitudes), the region resolver, sky, weather, airspace and launch helpers, sighting-checker scoring, story text, OSM building tiles and dataset schemas | — |
@@ -576,6 +580,7 @@ Corrections and new cases are welcome, especially with sources. [CONTRIBUTING.md
   - GEIPAN files: [GEIPAN](https://www.cnes-geipan.fr/) / CNES. Case data from its published CSV files; each case links to its full file on cnes-geipan.fr.
   - The MUFON files: *Skylook* / *MUFON UFO Journal* © Mutual UFO Network, released as "The MUFON Archive" by MUFON and [The Black Vault](https://www.theblackvault.com/). Mirrored on the [Internet Archive](https://archive.org/details/MUFON_UFO_Journal_-_Skylook) under CC BY-NC-ND 4.0. The app links to the pages and quotes short excerpts with attribution. Chapter newsletters were scanned by the Archives for the Unexplained (AFU).
   - Research archives: the *APRO Bulletin* (Aerial Phenomena Research Organization) and MUFON chapter newsletters as scanned by the [Archives for the Unexplained](https://archive.org/details/ufonewsletters); NICAP's *U.F.O. Investigator* from the Internet Archive's Serials in Microfilm; CUFOS's *International UFO Reporter* from the Internet Archive. Only places, page numbers, short quotes and a word index are stored; the pages are read from the Internet Archive.
+  - War.gov file text: [UFOCR](https://huggingface.co/datasets/speakupforthetrees/ufocr) by Reducto (CC BY 4.0); titles and links from [The US Government UFO Files (war.gov/ufo), analyzed](https://huggingface.co/datasets/aliens-co-il/aliens-ufo-files) by ALIENS magazine (CC BY 4.0). Records: U.S. Department of War, war.gov/UFO.
   - Space & Moon: NASA's UAP-related documents from the 2026 PURSUE releases (DVIDS, public domain), the NASA Apollo Lunar Surface Journal and technical debriefings, NASA Science and the Scientific Visualization Studio, ESA, and the sources named in each entry. The Moon photograph is by Gregory H. Revera ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg)), cropped and resized.
   - The Moon: imagery from the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University) and the Lunar Orbiter Laser Altimeter (NASA/GSFC/MIT), served as tiles by [NASA Moon Trek](https://trek.nasa.gov/moon/); the copy that ships with the app is the same mosaic at zoom level 2. Positions are approximate: the Apollo sites match NASA's NSSDC table, and a spot check of the rest against the IAU Gazetteer values on Wikipedia found 81 places within 0.6° and 9 more within about 1.6° (under 50 km); 18 could not be checked that way.
   - Night lights: NASA Earth Observatory Black Marble (VIIRS, 2016), served by NASA GIBS.

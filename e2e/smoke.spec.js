@@ -210,6 +210,28 @@ test.describe('God’s Eye // UAP', () => {
     await expect(page.locator('.modal .panel-title')).toHaveText('FILES');
   });
 
+  test('text search finds a page in the war.gov files, with a passage and a link to the PDF', async ({ page }) => {
+    const errors = await openApp(page);
+    await page.locator('#btn-files').click();
+    await page.locator('#files-js input').fill('Kazakhstan');
+    await page.locator('#files-js button').click();
+    await expect(page.locator('.modal .panel-title')).toHaveText('TEXT SEARCH');
+    await expect(page.locator('.gov-credit a[href="https://huggingface.co/datasets/speakupforthetrees/ufocr"]')).toBeVisible();
+    await expect(page.locator('.gov-summary')).toContainText(/\d+ pages? mention kazakhstan/);
+    const doc = page.locator('.gov-hits > li', { hasText: 'Kazakhstan, January 31, 1994' });
+    await expect(doc.locator('.gov-title')).toHaveAttribute('href', /^https:\/\/www\.war\.gov\/medialink\/ufo\/.+\.pdf$/);
+    await expect(doc.locator('.gov-pages a').first()).toHaveAttribute('href', /\.pdf#page=\d+$/);
+    await expect(doc.locator('.gov-snip mark').first()).toHaveText(/kazakhstan/i); // the passage arrives with the document's text
+    // Only the government files: the journal half goes.
+    await page.locator('.js-scope input[name="journals"]').uncheck();
+    await expect(page.locator('.js-summary')).toHaveCount(0);
+    await expect(page.locator('.gov-summary')).toBeVisible();
+    // Unticking the last box keeps it ticked: something is always searched.
+    await page.locator('.js-scope input[name="gov"]').click(); // uncheck() would insist that it ends unticked
+    await expect(page.locator('.js-scope input[name="gov"]')).toBeChecked();
+    expect(errors).toEqual([]);
+  });
+
   test('statistics chart every archive', async ({ page }) => {
     await openApp(page);
     await page.locator('#btn-stats').click();

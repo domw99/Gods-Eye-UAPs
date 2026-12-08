@@ -778,7 +778,21 @@ button, .chip, .icon-btn, .layer, .case-item, summary { touch-action: manipulati
 .js-form input::placeholder { color: var(--text-dim); }
 .files-search { margin-top: 4px; }
 .js-hits li a.dim { margin-left: 6px; font-size: 11px; }
-.js-summary { margin: 4px 0; }
+.js-summary, .gov-summary { margin: 4px 0; }
+.js-scope { border: 0; padding: 0; margin: -4px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 12px; }
+.js-scope legend { float: left; padding: 0; margin-inline-end: 4px; color: var(--text-dim); font-size: 12px; }
+.js-scope label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.gov-credit a { color: inherit; text-decoration: underline; }
+.gov-hits > li > div { min-width: 0; }
+.gov-hits a.dim { margin-left: 6px; font-size: 11px; }
+.gov-title { overflow-wrap: anywhere; }
+.gov-pages { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.gov-pages li { display: block; font-size: 12px; line-height: 1.45; }
+.gov-pages li > a { font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+.gov-snip { color: var(--text-dim); overflow-wrap: anywhere; }
+.gov-snip mark { background: rgba(255, 92, 225, 0.22); color: var(--text-primary); border-radius: 2px; padding: 0 1px; }
+.gov-more-docs[hidden] { display: none; } /* .btn-row is a flex row, which would override [hidden] */
+.gov-more { margin-top: 4px; font-size: 11px; display: flex; flex-wrap: wrap; gap: 2px 8px; }
 
 /* ── Statistics ──────────────────────────────────── */
 .stats-body { position: relative; }

@@ -105,6 +105,15 @@ describe('looking texts up', () => {
     expect(tip.childNodes[0].nodeValue).toBe('Close');
     expect(tip.attrs['aria-label']).toBe('Close');
   });
+
+  it('leaves the words inside a translate="no" element as written, even when they equal a label', async () => {
+    await setLanguage('de', { save: false });
+    const quoted = el('MARK', { translate: 'no' }, text('Close')); // a search word marked in a document's text
+    const label = el('SPAN', {}, text('Close'));
+    translateDom(el('BODY', {}, el('P', {}, quoted), label));
+    expect(quoted.childNodes[0].nodeValue).toBe('Close');
+    expect(label.childNodes[0].nodeValue).toBe('Schließen');
+  });
 });
 
 describe('placeholders', () => {
