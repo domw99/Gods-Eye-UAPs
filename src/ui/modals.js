@@ -9,6 +9,7 @@ import { skyAt } from '../services/sky.js';
 import { formatDuration } from '../util/geo.js';
 import { issueDate, issueLabel, pageNumber, readerUrl } from '../services/mufon.js';
 import { SERIES_SHORT } from '../services/journals.js';
+import { snippet } from '../services/textsearch.js';
 import { tiles, yearMultiples, barList, makeTooltip, dataTable } from './stats.js';
 import { AUTHOR, AUTHOR_URL, REPO_URL } from '../config.js';
 
@@ -132,7 +133,7 @@ export function openGovFiles(stats, officialUnplaced = [], mufonPromise = null, 
       <div class="stat"><div class="v">${stats.nuforc}</div><div class="k">CIVILIAN REPORTS</div></div>
     </div>
     ${onJournalSearch
-      ? html`<form class="js-form files-search" id="files-js" role="search"><input name="q" type="search" minlength="4" required placeholder="Search inside ~22,000 journal pages: MUFON, APRO, NICAP, CUFOS…" aria-label="Search inside the journals" /><button class="chip on" type="submit">SEARCH</button></form>`
+      ? html`<form class="js-form files-search" id="files-js" role="search"><input name="q" type="search" minlength="4" required placeholder="Search inside the journals and the war.gov files…" aria-label="Search inside the journals and government files" /><button class="chip on" type="submit">SEARCH</button></form>`
       : ''}
     ${groups.map(
       (group) => html`<div class="section-label" style="margin-top:16px">${group.toUpperCase()}</div>
@@ -193,51 +194,170 @@ async function fillMufonBrowse(promise) {
   }
 }
 
+const quoted = (words) => `“${words.join('”, “')}”`;
+/** "N pages mention a + b", with `extra` after it. */
+const hitSummary = (cls, r, extra = '') =>
+  html`<p class="d-text ${cls}"><b>${r.hits.length.toLocaleString(locale())}</b> ${plural(r.hits.length, 'page', 'pages', { n: '' }).trim()}${r.terms.length ? html` ${t('mention')} <b>${r.terms.join(' + ')}</b>` : ''}${extra}</p>`;
+const commonNote = (r) =>
+  r.common.length ? t(r.common.length > 1 ? '{words} are on too many pages to narrow the search.' : '{words} is on too many pages to narrow the search.', { words: quoted(r.common) }) : '';
+const shortNote = (r) => (!r.terms.length && !r.missing.length ? t('Add a less common word of four letters or more.') : '');
+
+/** The journal half of a search: pages in date order, each opening in the reader. */
+function journalResults(r) {
+  const notes = [
+    commonNote(r),
+    r.missing.length ? t(r.missing.length > 1 ? '{words} are on fewer than three pages or nowhere, so nothing matches every word.' : '{words} is on fewer than three pages or nowhere, so nothing matches every word.', { words: quoted(r.missing) }) : '',
+    shortNote(r),
+  ].filter(Boolean);
+  const shown = r.hits.slice(0, 250);
+  const q1 = r.terms[0] || '';
+  return html`${hitSummary('js-summary', r, r.hits.length > shown.length ? ` · ${t('first {n} shown', { n: shown.length })}` : '')}
+    ${notes.map((n) => html`<p class="caveat">${n}</p>`)}
+    <ul class="source-list js-hits">${shown.map(
+      ({ is, leaf }) => html`<li><span class="badge ${is.series ? 'journal' : 'mufon'}">${is.series ? SERIES_SHORT[is.series] : 'MUFON'}</span><span><a href="${is.series ? `#/journal/${encodeURIComponent(is.id)}/${leaf}` : `#/mufon/${encodeURIComponent(is.id)}/${leaf}`}">${issueLabel(is)} · p. ${pageNumber(is, leaf)}</a>
+        <a class="dim" href="${readerUrl(is, leaf)}${q1 ? `?q=${encodeURIComponent(q1)}` : ''}" target="_blank" rel="noopener">reader ↗</a></span></li>`,
+    )}</ul>
+    ${r.hits.length ? html`<p class="caveat">Found in machine OCR of the scans, so some pages are missed and a few matches are misreadings. Open a page to read it.</p>` : ''}`;
+}
+
+const GOV_BADGE = { 'Department of War': 'DOW', 'Department of State': 'STATE', FBI: 'FBI', NASA: 'NASA', CIA: 'CIA' };
+const GOV_BATCH = 12; // documents shown at a time: each one shown fetches its text for the passages
+const GOV_PAGES = 3; // pages per document shown with a passage; the others are listed as links
+/** A released PDF, opened at a page when one is given (browsers' PDF viewers follow #page=). Some file names have spaces. */
+const pdfAt = (url, page) => `${safeUrl(encodeURI(url))}${page ? `#page=${page}` : ''}`;
+/** A passage, the search words marked. It is the document's own text, not interface text, so the translation pass leaves it alone. */
+const passageHtml = (parts) => html`<span class="gov-snip" translate="no">${parts.map((p) => (p.mark ? html`<mark>${p.text}</mark>` : p.text))}</span>`;
+
+/** One document among the government results: its first few pages with a passage around the words, then links to the rest. */
+function govDocItem(g) {
+  const d = g.doc;
+  const rest = g.pages.slice(GOV_PAGES);
+  return html`<li data-gov-doc="${g.index}"><span class="badge official">${GOV_BADGE[d.agency] || 'GOV'}</span><div>
+    <a class="gov-title" href="${pdfAt(d.pdf)}" target="_blank" rel="noopener" translate="no">${d.title} ↗</a>
+    ${d.archived ? html`<a class="dim" href="${safeUrl(encodeURI(d.archived))}" target="_blank" rel="noopener">${t('archived copy ↗')}</a>` : ''}
+    <ul class="gov-pages">${g.pages.slice(0, GOV_PAGES).map(
+      (leaf) => html`<li><a href="${pdfAt(d.pdf, leaf + 1)}" target="_blank" rel="noopener">${t('p. {n}', { n: leaf + 1 })}</a> <span class="gov-snip-slot" data-leaf="${leaf}"></span></li>`,
+    )}</ul>
+    ${rest.length ? html`<div class="gov-more"><span class="dim">${t('More pages:')}</span> ${rest.map((leaf) => html`<a href="${pdfAt(d.pdf, leaf + 1)}" target="_blank" rel="noopener">${leaf + 1}</a> `)}</div>` : ''}
+  </div></li>`;
+}
+
+/** The government half of a search: the documents with the most matching pages first. */
+function govResults(r) {
+  const notes = [
+    commonNote(r),
+    r.missing.length ? t(r.missing.length > 1 ? '{words} are in none of these documents, so nothing matches every word.' : '{words} is in none of these documents, so nothing matches every word.', { words: quoted(r.missing) }) : '',
+    shortNote(r),
+  ].filter(Boolean);
+  return html`${hitSummary('gov-summary', r, r.groups.length ? ` · ${plural(r.groups.length, 'in {n} document', 'in {n} documents')}` : '')}
+    ${notes.map((n) => html`<p class="caveat">${n}</p>`)}
+    <ul class="source-list gov-hits"></ul>
+    <div class="btn-row gov-more-docs" hidden><button type="button" class="chip">${t('SHOW MORE DOCUMENTS')}</button></div>
+    ${r.hits.length ? html`<p class="caveat">${t('Text read by machine from the released PDFs: redacted, handwritten and faint passages can be missing or misread. Open the PDF at the page to check.')}</p>` : ''}`;
+}
+
+/** Put the passages under the documents just listed, from each document's text (fetched once). */
+async function fillPassages(list, groups, terms, pages) {
+  for (const g of groups) {
+    let text;
+    try {
+      text = await pages(g.index);
+    } catch {
+      continue; // the page links work without it
+    }
+    const item = list.querySelector(`[data-gov-doc="${g.index}"]`);
+    if (!item || !document.body.contains(item)) return;
+    for (const slot of item.querySelectorAll('.gov-snip-slot')) {
+      const parts = snippet(text[Number(slot.dataset.leaf)], terms);
+      if (parts) mount(slot, passageHtml(parts));
+    }
+  }
+}
+
+/** What the government half covers, and the credit its two CC BY datasets ask for. */
+function govAbout(meta) {
+  const c = meta.credit;
+  const dates = [...new Set(meta.docs.map((d) => d[4]).filter(Boolean))].sort();
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const when = dates.length > 1 ? `${day(dates[0])} – ${day(dates.at(-1))}` : dates.length ? day(dates[0]) : '';
+  const link = (href, label) => raw(`<a href="${esc(safeUrl(href))}" target="_blank" rel="noopener">${esc(label)}</a>`);
+  return html`<p class="d-text">${t('Government files: the text of {docs} documents released on war.gov/UFO ({when}), {pages} pages in all.', { docs: meta.docs.length, when, pages: meta.pages.toLocaleString(locale()) })}</p>
+    <p class="caveat gov-credit">${th('Text: {ufocr}, the PDFs read by Reducto. Titles and links: {list}, by ALIENS magazine. Both CC BY 4.0. Records: U.S. Department of War, war.gov/UFO.', { ufocr: link(c.text.dataset, c.text.name), list: link(c.list.dataset, c.list.name) })}</p>`;
+}
+
 /**
- * Search inside every journal page. `run(query)` resolves to
- * { terms, common, missing, hits: [{ is, leaf }] } with hits in date order.
+ * Search inside every journal page and the government files. `run(query)`
+ * resolves to { terms, common, missing, hits: [{ is, leaf }] } with hits in
+ * date order; `gov` = { run(query), meta(), pages(docIndex) } searches the
+ * documents released on war.gov/UFO (see searchGovFiles in services/textsearch.js).
  */
-export function openJournalSearch({ query = '', run }) {
+export function openJournalSearch({ query = '', run, gov = null }) {
   const content = html`
-    <h2>Search inside the journals</h2>
+    <h2>Search inside the journals and government files</h2>
     <p class="lead">Every page of the MUFON UFO Journal, the APRO Bulletin, NICAP’s U.F.O. Investigator, CUFOS’s International UFO Reporter and MUFON’s chapter newsletters: about 22,000 pages of OCR text. Words need four letters or more, and a page must contain all of them.</p>
+    ${gov ? html`<div id="gov-about"></div>` : ''}
     <form id="js-form" class="js-form" role="search">
       <input name="q" type="search" required minlength="4" value="${query}" placeholder="e.g. Delphos ring · Kecksburg acorn · Hynek Socorro" aria-label="Words to find" autocomplete="off" />
       <button class="chip on" type="submit">SEARCH</button>
     </form>
+    ${gov
+      ? html`<fieldset class="js-scope"><legend>${t('Search in')}</legend>
+        <label><input type="checkbox" name="journals" checked /> ${t('Journals')}</label>
+        <label><input type="checkbox" name="gov" checked /> ${t('Government files')}</label></fieldset>`
+      : ''}
     <div id="js-results" aria-live="polite"></div>`;
-  const root = modal('JOURNAL SEARCH', content);
+  const root = modal('TEXT SEARCH', content);
   const form = root.querySelector('#js-form');
   const out = root.querySelector('#js-results');
+  const scope = root.querySelector('.js-scope');
+  gov
+    ?.meta()
+    .then((meta) => {
+      const about = root.querySelector('#gov-about');
+      if (document.body.contains(about)) mount(about, govAbout(meta));
+    })
+    .catch(() => {}); // the search says so if the index cannot be loaded
   let seq = 0;
   const go = async (q) => {
     const my = ++seq;
+    const wantJournals = !scope || scope.elements.journals.checked;
+    const wantGov = Boolean(scope?.elements.gov.checked);
     mount(out, html`<div class="loading-line">Searching…</div>`);
-    try {
-      const r = await run(q);
-      if (my !== seq) return;
-      const quoted = (words) => `“${words.join('”, “')}”`;
-      const notes = [
-        r.common.length ? t(r.common.length > 1 ? '{words} are on too many pages to narrow the search.' : '{words} is on too many pages to narrow the search.', { words: quoted(r.common) }) : '',
-        r.missing.length ? t(r.missing.length > 1 ? '{words} are on fewer than three pages or nowhere, so nothing matches every word.' : '{words} is on fewer than three pages or nowhere, so nothing matches every word.', { words: quoted(r.missing) }) : '',
-        !r.terms.length && !r.missing.length ? t('Add a less common word of four letters or more.') : '',
-      ].filter(Boolean);
-      const shown = r.hits.slice(0, 250);
-      const q1 = r.terms[0] || '';
-      mount(
-        out,
-        html`<p class="d-text js-summary"><b>${r.hits.length.toLocaleString(locale())}</b> ${plural(r.hits.length, 'page', 'pages', { n: '' }).trim()}${r.terms.length ? html` ${t('mention')} <b>${r.terms.join(' + ')}</b>` : ''}${r.hits.length > shown.length ? ` · ${t('first {n} shown', { n: shown.length })}` : ''}</p>
-        ${notes.map((n) => html`<p class="caveat">${n}</p>`)}
-        <ul class="source-list js-hits">${shown.map(
-          ({ is, leaf }) => html`<li><span class="badge ${is.series ? 'journal' : 'mufon'}">${is.series ? SERIES_SHORT[is.series] : 'MUFON'}</span><span><a href="${is.series ? `#/journal/${encodeURIComponent(is.id)}/${leaf}` : `#/mufon/${encodeURIComponent(is.id)}/${leaf}`}">${issueLabel(is)} · p. ${pageNumber(is, leaf)}</a>
-            <a class="dim" href="${readerUrl(is, leaf)}${q1 ? `?q=${encodeURIComponent(q1)}` : ''}" target="_blank" rel="noopener">reader ↗</a></span></li>`,
-        )}</ul>
-        ${r.hits.length ? html`<p class="caveat">Found in machine OCR of the scans, so some pages are missed and a few matches are misreadings. Open a page to read it.</p>` : ''}`,
-      );
-    } catch {
-      if (my === seq) mount(out, html`<div class="loading-line">The search index could not be loaded.</div>`);
-    }
+    const [j, g] = await Promise.all([wantJournals && run(q).catch(() => null), wantGov && gov.run(q).catch(() => null)]);
+    if (my !== seq) return;
+    const failed = (key) => html`<div class="loading-line">${t(key)}</div>`;
+    // With both halves, each gets a heading; alone, it needs none.
+    const part = (on, label, body) => (on ? html`${wantJournals && wantGov ? html`<div class="section-label">${label}</div>` : ''}${body}` : '');
+    mount(
+      out,
+      html`${part(wantJournals, t('JOURNALS'), j ? journalResults(j) : failed('The search index could not be loaded.'))}
+      ${part(wantGov, t('GOVERNMENT FILES'), g ? govResults(g) : failed('The government files index could not be loaded.'))}`,
+    );
+    if (!g?.groups.length) return;
+    const list = out.querySelector('.gov-hits');
+    const more = out.querySelector('.gov-more-docs');
+    let shown = 0;
+    const showNext = () => {
+      const batch = g.groups.slice(shown, shown + GOV_BATCH);
+      const tmp = mount(document.createElement('ul'), html`${batch.map(govDocItem)}`);
+      list.append(...tmp.children);
+      shown += batch.length;
+      more.hidden = shown >= g.groups.length;
+      fillPassages(list, batch, g.terms, gov.pages);
+      return batch[0];
+    };
+    more.querySelector('button').addEventListener('click', () => {
+      const first = showNext(); // the focus goes to the first new document, not back to the top
+      list.querySelector(`[data-gov-doc="${first.index}"] a`)?.focus();
+    });
+    showNext();
   };
+  // At least one half is always searched: unticking the last box ticks it again.
+  scope?.addEventListener('change', (e) => {
+    if (!scope.querySelector('input:checked')) e.target.checked = true;
+    const q = form.q.value.trim();
+    if (q.length >= 4 && out.childElementCount) go(q);
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = form.q.value.trim();

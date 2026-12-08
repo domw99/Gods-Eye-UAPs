@@ -121,12 +121,16 @@ function translateAttrs(el) {
   }
 }
 
-/** Translate the text and labels under `root` (an element, or the document body). */
+/**
+ * Translate the text and labels under `root` (an element, or the document body).
+ * What is inside a translate="no" element is quoted from a source (a document's
+ * own words), so it stays as written even where it happens to equal a label.
+ */
 export function translateDom(root = document.body) {
   if (!root || (lang === 'en' && !translated && !globalThis.__i18nSeen)) return; // nothing to do in a fresh English page
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
     acceptNode: (n) => {
-      if (n.nodeType !== 1 || !SKIP_TAGS.has(n.tagName.toUpperCase())) return NodeFilter.FILTER_ACCEPT;
+      if (n.nodeType !== 1 || !(SKIP_TAGS.has(n.tagName.toUpperCase()) || n.getAttribute('translate') === 'no')) return NodeFilter.FILTER_ACCEPT;
       translateAttrs(n); // a textarea's placeholder still translates; what is inside it does not
       return NodeFilter.FILTER_REJECT;
     },

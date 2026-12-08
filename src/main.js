@@ -31,7 +31,7 @@ import { loadMufon, issueDate, pageNumber } from './services/mufon.js';
 import { loadQuakes, quakeSize, quakeColor } from './services/quakes.js';
 import { loadGeipan, classInfo, geipanDate, fold, CLASS_COLORS, GEIPAN_COLOR } from './services/geipan.js';
 import { loadJournals, JOURNALS_COLOR, SERIES_SHORT } from './services/journals.js';
-import { searchJournals } from './services/textsearch.js';
+import { searchJournals, searchGovFiles, govMeta, govPages } from './services/textsearch.js';
 import { snapshotGlobe, drawCard, cardBlob, shareCardNatively, downloadBlob } from './ui/sharecard.js';
 import { shareLink, decodeHashPart, parseNearHash, parseView, embedUrl, embedSnippet, withoutEmbed } from './app/links.js';
 import { parseCoordinates, formatCoordinates } from './app/coords.js';
@@ -1121,7 +1121,7 @@ window.addEventListener('hashchange', () => {
 });
 document.getElementById('dossier-back')?.addEventListener('click', () => history.back());
 
-/* ── Search inside the journals ────────────────────────── */
+/* ── Search inside the journals and the war.gov files ──── */
 async function runJournalSearch(q) {
   const [r, m, j] = await Promise.all([searchJournals(BASE, q), ensureMufon(), ensureJournals()]);
   const hits = r.hits
@@ -1130,7 +1130,8 @@ async function runJournalSearch(q) {
     .sort((a, b) => a.is.year - b.is.year || (a.is.month || 0) - (b.is.month || 0) || a.leaf - b.leaf);
   return { ...r, hits };
 }
-const openSearchJournals = (q = '') => openJournalSearch({ query: q, run: runJournalSearch });
+const GOV_SEARCH = { run: (q) => searchGovFiles(BASE, q), meta: () => govMeta(BASE), pages: (i) => govPages(BASE, i) };
+const openSearchJournals = (q = '') => openJournalSearch({ query: q, run: runJournalSearch, gov: GOV_SEARCH });
 
 /* ── Statistics ────────────────────────────────────────── */
 const EVIDENCE_NAMES = {
