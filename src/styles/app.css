@@ -438,7 +438,7 @@ body.dossier-open .map-controls { transform: translateX(calc(-1 * (var(--right-w
 .map-controls [data-view='north'].level svg { opacity: 0.6; } /* north is already at the top */
 .map-controls .reset { height: 44px; margin-top: 3px; border-top: 1px solid var(--glass-border); border-radius: 0 0 9px 9px; color: var(--accent); }
 .map-controls .reset span { font: 600 8px var(--font-mono); letter-spacing: 0.12em; }
-/* Seven buttons stand 270px tall: on a phone or a short window that runs under the top bar, the case list or the dossier, so they lie in a row instead. */
+/* Eight buttons stand 306px tall: on a phone or a short window that runs under the top bar, the case list or the dossier, so they lie in a row instead. */
 @media (max-width: 720px), (max-height: 580px) {
   .map-controls { width: auto; grid-auto-flow: column; }
   .map-controls button { width: 36px; }
@@ -475,6 +475,32 @@ body.tl-hidden #timeline { display: none; }
 body.tl-hidden .tl-show { display: inline-flex; }
 body:not(.tl-hidden) .tl-show { display: none; }
 #tl-canvas { width: 100%; height: 54px; cursor: crosshair; display: block; }
+
+/* ── Measuring tool: two places, and what an angle means at that distance ── */
+.measure {
+  position: fixed; left: 50%; bottom: calc(var(--bottom-gap) + var(--pb-lift, 0px)); transform: translateX(-50%); z-index: 17;
+  width: min(560px, calc(100vw - 20px)); padding: 8px 12px; border-radius: 12px; font-size: 13px; color: var(--text-secondary);
+}
+.measure-head { display: flex; align-items: center; gap: 8px; }
+.measure-head .panel-title { flex: 1; }
+.measure-out { display: flex; flex-wrap: wrap; gap: 2px 14px; padding-block: 4px; }
+.measure b { color: var(--text-primary); font-weight: 600; }
+.measure-angles { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; padding-top: 6px; border-top: 1px solid var(--glass-border); }
+.measure-angles label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.measure-angles input { width: 64px; padding: 4px 6px; text-align: right; }
+/* An empty result has nothing to work from yet. */
+.measure-angles[hidden] { display: none; }
+body.measuring #globe canvas { cursor: crosshair; }
+body.clean .measure, body.moon-open .measure { display: none; }
+@media (max-width: 720px) {
+  .measure-angles { grid-template-columns: 1fr; }
+  .measure-angles span { text-align: right; margin-bottom: 4px; }
+}
+/* On a phone the globe needs the room: the panels step aside until the tool is closed. */
+@media (max-width: 720px), (max-height: 580px) {
+  body.measuring :is(#left, #dossier, #timeline, .tl-show, #playback, #active-filters, #welcome, .install-hint) { display: none !important; }
+  .measure { bottom: calc(8px + var(--sab)); }
+}
 
 /* ── Playback ──────────────────────────────────── */
 #playback {
@@ -1107,7 +1133,7 @@ html[data-text-dir='rtl'] .link-btn.moon-site { unicode-bidi: plaintext; }
 }
 @media (pointer: coarse) and (max-width: 720px), (pointer: coarse) and (max-height: 580px) {
   .map-controls { width: auto; }
-  .map-controls button { width: 44px; }
+  .map-controls button { width: clamp(32px, calc((100vw - 84px) / 7), 44px); } /* eight in a row, on the narrowest phones a little under 44px */
   .map-controls .reset { width: 56px; height: 44px; }
 }
 @media (pointer: coarse) and (min-width: 721px) and (max-height: 580px) {

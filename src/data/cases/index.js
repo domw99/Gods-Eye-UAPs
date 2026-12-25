@@ -15,7 +15,8 @@ import moreCases2 from './more-cases-2.js';
 import moreCases3 from './more-cases-3.js';
 import moreCases4 from './more-cases-4.js';
 import moreCases5 from './more-cases-5.js';
+import moreCases6 from './more-cases-6.js';
 
-export const CASES = [...historical, ...northAmerica, ...northAmericaMore, ...world, ...worldMore, ...moreCases, ...abroadCases, ...moreEncounters, ...filesAndResolutions, ...unitedStatesMore, ...europeMore, ...latinAmericaMore, ...worldMore2, ...moreCases2, ...moreCases3, ...moreCases4, ...moreCases5].sort(
+export const CASES = [...historical, ...northAmerica, ...northAmericaMore, ...world, ...worldMore, ...moreCases, ...abroadCases, ...moreEncounters, ...filesAndResolutions, ...unitedStatesMore, ...europeMore, ...latinAmericaMore, ...worldMore2, ...moreCases2, ...moreCases3, ...moreCases4, ...moreCases5, ...moreCases6].sort(
   (a, b) => Date.parse(a.date) - Date.parse(b.date),
 );

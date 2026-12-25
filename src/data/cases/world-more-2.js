@@ -139,7 +139,7 @@ export default [
     observers: [{ label: 'Naval Air Station Nowra (radar)', lat: -34.948, lon: 150.537 }],
     media: [commons('Hawker Sea Fury VW232 at the Australian War Memorial.jpg', 'A Sea Fury in Royal Australian Navy markings at the Australian War Memorial, the type O’Farrell was flying')],
     sources: [
-      link('National Archives of Australia — Flying saucers: fact or fiction?', 'https://www.naa.gov.au/blog/flying-saucers-fact-or-fiction', 'official'),
+      link('National Archives of Australia — Flying saucers: fact or fiction?', 'https://web.archive.org/web/20261218100006/https://www.naa.gov.au/blog/flying-saucers-fact-or-fiction', 'official'),
       link('Bill Chalker — The “Sea Fury” encounter', 'https://www.project1947.com/forum/bcoz2.htm', 'analysis'),
       link('Ulladulla Times — Nowra had its own alleged UFO sighting', 'https://www.ulladullatimes.com.au/story/8295105/odd-history-nowra-had-its-own-alleged-ufo-sighting/'),
     ],
@@ -575,7 +575,7 @@ export default [
     observers: [{ label: 'NSRI Jeffreys Bay', lat: -34.05, lon: 24.92 }],
     media: [],
     sources: [
-      link('News24 — UFO spotted 1,000 feet in sky before hurtling towards earth: NSRI', 'https://www.news24.com/southafrica/news/ufo-spotted-1-000-feet-in-sky-before-hurtling-towards-earth-nsri-20161213'),
+      link('News24 — UFO spotted 1,000 feet in sky before hurtling towards earth: NSRI', 'https://web.archive.org/web/20261024151011/https://www.news24.com/southafrica/news/ufo-spotted-1-000-feet-in-sky-before-hurtling-towards-earth-nsri-20161213'),
     ],
   },
   {

@@ -264,7 +264,7 @@ export default [
     media: [],
     sources: [
       link('Royal Canadian Mint — Canada’s Unexplained Phenomena: The Yukon Encounter (2022)', 'https://www.mint.ca/en/shop/coins/2022/1-oz-pure-silver-glow-in-the-dark-coin-canadas-unexplained-phenomena-the-yukon-encounter'),
-      link('Whitehorse Daily Star — Yukoners to put UFOs under scrutiny', 'https://whitehorsestar.com/News/yukoners-to-put-ufos-under-scrutiny'),
+      link('Whitehorse Daily Star — Yukoners to put UFOs under scrutiny', 'https://web.archive.org/web/20240123082040/https://www.whitehorsestar.com/News/yukoners-to-put-ufos-under-scrutiny'),
       link('UFO-Forschung — re-entries of space debris (the Cosmos 2335 explanation)', 'https://www.hjkc.de/_blog/3310-ufo-forschung---ifo-universitaet-re-entrys-von-weltraumschrott/', 'analysis'),
     ],
   },

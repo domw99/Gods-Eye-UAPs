@@ -37,6 +37,7 @@ import { searchJournals, searchGovFiles, govMeta, govPages } from './services/te
 import { snapshotGlobe, drawCard, cardBlob, shareCardNatively, downloadBlob } from './ui/sharecard.js';
 import { shareLink, decodeHashPart, parseNearHash, parseView, embedUrl, embedSnippet, withoutEmbed } from './app/links.js';
 import { parseCoordinates, formatCoordinates } from './app/coords.js';
+import { createMeasure } from './ui/measure.js';
 import { toMgrs } from './util/mgrs.js';
 import { createZoomOut, LEVEL_FROM } from './app/zoom.js';
 import { createFlycam } from './app/flycam.js';
@@ -1387,9 +1388,19 @@ viewer.camera.moveStart.addEventListener(() => {
 });
 viewer.camera.moveEnd.addEventListener(() => (cameraMoving = false));
 
+const measureButton = document.querySelector('#map-controls [data-view="measure"]');
+const measuring = createMeasure(viewer, {
+  render: () => render.request(),
+  onChange: (on) => {
+    measureButton.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('measuring', on);
+  },
+});
+
 handler.setInputAction((click) => {
   stopTour();
   hideHover();
+  if (measuring.on) return measuring.click(click.position); // a click marks a place instead of opening what is there
   const hit = describePick(viewer.scene.pick(click.position));
   if (!hit) return;
   if (hit.type === 'item') select(hit.item.key, 'globe');
@@ -2162,7 +2173,7 @@ function maybeWelcome() {
   if (navigator.webdriver || EMBED) return;
   if (!seen && !location.hash && !state.selected && !params.get('open')) welcome.hidden = false;
   else if (seen && release !== RELEASE)
-    toast('New in 3.1: earthquakes, nuclear sites, military bases and drone no-fly zones around every case, and search inside the war.gov files', 7000);
+    toast('New in 3.2: 20 more cases, from 1886 to this month, and a measuring tool for distance, direction and height (X)', 7000);
 }
 /* On a phone, once: the app is roomier on a computer. It sits over the welcome card, which is there when it is closed. */
 const PHONE_NOTE_KEY = 'gods-eye-uap:phone-note';
@@ -2294,6 +2305,7 @@ document.getElementById('map-controls').addEventListener('click', (e) => {
   else if (b.dataset.view === 'near') nearMe();
   else if (b.dataset.view === 'north') northUp();
   else if (b.dataset.view === 'tilt') toggleTilt();
+  else if (b.dataset.view === 'measure') measuring.toggle();
   else if (b.dataset.view === 'group') {
     setGrouping(!itemLayer.grouping);
     toast(itemLayer.grouping ? 'Grouping nearby markers' : 'Showing every marker', 1800);
@@ -2405,6 +2417,7 @@ function markWorld() {
   for (const b of document.querySelectorAll('#world-switch [data-world]')) b.setAttribute('aria-checked', String((b.dataset.world === 'moon') === moon));
 }
 function showWorld(world) {
+  measuring.stop(); // its marks are on the Earth
   if (world === 'moon') openMoonNow();
   else closeMoon();
 }
@@ -2553,6 +2566,7 @@ window.addEventListener('keydown', (e) => {
       box.value = '';
       return update({ search: '' }, 'search');
     }
+    if (measuring.on) return measuring.stop();
     if (story.active) return story.stop();
     if (trackLayer.witnessOn) return toggleWitnessView(false);
     if (tourTimer) return stopTour();
@@ -2594,6 +2608,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key.toLowerCase() === 'n') nearMe();
   else if (e.key.toLowerCase() === 'b') northUp();
   else if (e.key.toLowerCase() === 'p') toggleTilt();
+  else if (e.key.toLowerCase() === 'x') measuring.toggle();
   else if (e.key.toLowerCase() === 's') openStatsNow();
   else if (e.key.toLowerCase() === 'k') openSpaceNow();
   else if (e.key.toLowerCase() === 'u') openMoonNow();

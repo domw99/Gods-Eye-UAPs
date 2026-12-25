@@ -499,13 +499,14 @@ export default [
     witnesses: 'Air traffic controllers, airline and fighter pilots',
     duration: 'Two weekends',
     summary:
-      'On consecutive Saturday nights, controllers at Washington National Airport and Andrews AFB tracked unknown targets over the capital — including the prohibited airspace over the White House and Capitol — while airline pilots saw lights where radar showed them. F-94 jets scrambled from New Castle AFB, Delaware; one pilot said lights surrounded his aircraft. The Pentagon held its largest press conference since WWII.',
+      'On consecutive Saturday nights, controllers at Washington National Airport and Andrews AFB tracked unknown targets over the capital — including the prohibited airspace over the White House and Capitol — while airline pilots saw lights where radar showed them. F-94 jets scrambled from New Castle AFB, Delaware; one pilot said lights surrounded his aircraft. The Pentagon held its largest press conference since WWII. In December 2026 PURSUE’s ninth release added 58 Air Force and other documents on the summer’s sightings around Washington, Maryland and Virginia, and sound from the press conference. Some of the military reports say that no clear weather explanation existed; others include a radar and visual sighting at Langley that F-94s were sent to, and a proposal to use the publicity to worry the Soviet Union, which the intelligence chief turned down.',
     timeline: [
       { t: 'Jul 19, 23:40', text: 'National Airport radar shows seven targets 15 mi SSW of the city.' },
       { t: 'Jul 20, ~03:00', text: 'F-94s arrive; targets vanish, then return after they leave.' },
       { t: 'Jul 26, ~21:30', text: 'Targets return; Capital Airlines crews see lights.' },
       { t: 'Jul 26, ~23:25', text: 'F-94s from New Castle chase lights that outrun them.' },
       { t: 'Jul 29', text: 'Gen. Samford’s press conference: temperature inversions.' },
+      { t: 'Dec 11, 2026', text: 'PURSUE’s ninth release publishes 58 documents on the wave.' },
     ],
     tracks: [
       {
@@ -543,7 +544,10 @@ export default [
       commons("Maj. Gen. John A. Samford's Statement on Flying Saucers.webm", 'Maj. Gen. John Samford’s press conference, 29 July 1952 (newsreel)'),
       commons('1952 UFO Flap - Air Force frequency graph of UFO reports.png', 'Air Force graph of UFO reports during the 1952 wave'),
     ],
-    sources: [],
+    sources: [
+      link('EarthSky — Pentagon UAP files part 9: the 1952 wave (Dec 2026)', 'https://earthsky.org/human-world/pentagon-uap-files-part-9-washington-dc-1952/'),
+      link('UAP Browser — the PURSUE releases, with the documents', 'https://uapbrowser.com/en/releases'),
+    ],
   },
   {
     id: 'nash-fortenberry-1952',
@@ -1209,6 +1213,7 @@ export default [
       { t: 'Jan 2015', text: 'GoFast and Gimbal recorded during training off Jacksonville.' },
       { t: 'Dec 2017', text: 'Videos published by The New York Times / To The Stars.' },
       { t: 'Apr 27, 2020', text: 'DoD officially releases the videos.' },
+      { t: 'Dec 11, 2026', text: 'PURSUE’s ninth release includes Navy hazard reports from the same waters: four unknowns in Warning Area 72 on April 23, 2014, and six small dark spheres at 17,000 ft in 2015.' },
     ],
     tracks: [],
     wiki: 'Pentagon UFO videos',
@@ -1225,6 +1230,7 @@ export default [
         'official',
       ),
       link('AARO case resolution: GoFast', 'https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/AARO_GoFast_Case_Resolution_Card_Methodology_Final.pdf', 'official'),
+      link('EarthSky — Pentagon UAP files part 9, with the Navy reports (Dec 2026)', 'https://earthsky.org/human-world/pentagon-uap-files-part-9-washington-dc-1952/'),
     ],
   },
   {
