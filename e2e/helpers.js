@@ -9,7 +9,9 @@ export async function openApp(page, path = '/') {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route(BLOCK, (route) => route.abort());
   await page.goto(path);
-  await expect(page.locator('#case-list .case-item').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('#case-list .case-item').first()).toBeAttached({ timeout: 60_000 });
+  // On a phone an address that opens a case shows the case, with the list hidden behind it.
+  await expect(page.locator('#case-list .case-item, #dossier:not(.hidden) .d-title').filter({ visible: true }).first()).toBeVisible({ timeout: 60_000 });
   await page.waitForFunction(() => Boolean(window.__uap?.viewer));
   return errors;
 }
