@@ -38,7 +38,8 @@ function setBackgroundInert(on) {
  * dialog, a record chosen in it) has moved on past it.
  */
 let historyEntry = 0; // the open dialog's entry, by a number kept in its state
-let skipPop = false;
+/** The Back that takes a closed dialog's entry off, until it lands: the address it was made at, and what has come between. */
+let closing = null;
 function pushHistoryEntry() {
   if (historyEntry || typeof history === 'undefined') return;
   historyEntry = Date.now();
@@ -51,14 +52,21 @@ function dropHistoryEntry() {
   // Later, so that a link or a record opened from the dialog has made its own entry first, and is not undone.
   setTimeout(() => {
     if (history.state?.dialog !== entry) return;
-    skipPop = true;
+    closing = { hash: location.hash, moved: null };
     history.back();
   });
 }
 /** For the page's popstate handler: true when this Back belonged to a dialog (it is then handled here). */
 export function dialogHistoryPop() {
-  if (skipPop) {
-    skipPop = false;
+  if (closing) {
+    // A link followed straight after Esc gets in before that Back lands: it is a real move, to be routed …
+    if (location.hash !== closing.hash) {
+      closing.moved = location.hash;
+      return false;
+    }
+    // … and the Back then lands on the old address, with the link's record showing: put the link's address there.
+    if (closing.moved) history.replaceState(history.state, '', closing.moved);
+    closing = null;
     return true;
   }
   if (!historyEntry) return false;
@@ -391,7 +399,7 @@ export function openStats({ load }) {
       return;
     }
     if (!document.body.contains(body)) return;
-    const years = yearMultiples(d.years, d.from, d.to);
+    const years = yearMultiples(d.years, d.from, d.to, { narrow: matchMedia('(max-width: 720px)').matches });
     mount(
       body,
       html`${tiles(d.tiles)}

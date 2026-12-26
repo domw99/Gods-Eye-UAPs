@@ -12,7 +12,7 @@ export const GOV_FILES = [
     agency: 'Department of War with ODNI, FBI, NASA, DOE, State',
     years: '2026–',
     kind: 'archive',
-    text: 'Presidential programme to find, declassify and publish unresolved UAP records. Six tranches (May 8 – Sep 18, 2026) have released ~450 files spanning 1944–2026: sensor videos (PR series), mission reports and range-fouler debriefs (D series), FBI and local-police files, NASA astronaut audio, AAWSAP papers and the Tremonton film. Every video in the "Official footage" layer comes from here.',
+    text: 'Presidential programme to find, declassify and publish unresolved UAP records. Nine tranches (May 8 – Dec 11, 2026) have released about 600 files spanning 1944–2026: sensor videos (PR series), mission reports and range-fouler debriefs (D series), FBI and local-police files, NASA astronaut audio, AAWSAP papers, the Tremonton film and the 1952 Washington sightings. Every video in the "Official footage" layer comes from here.',
     links: [
       { label: 'war.gov/UFO', url: 'https://www.war.gov/UFO/' },
       { label: 'AARO on DVIDS', url: 'https://www.dvidshub.net/unit/AARO' },

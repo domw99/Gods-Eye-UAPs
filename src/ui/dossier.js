@@ -869,7 +869,7 @@ export function renderCase(item, ctx) {
     }${evidenceBadges(c.evidence)}</div>
 
     <div class="btn-row" style="margin:10px 0 0"><button class="chip on" data-action="story">▶ STORY MODE</button><button class="chip" data-action="compare">⇄ COMPARE</button><button class="chip" data-action="share-card" title="An image of this case to post or send">⇪ SHARE</button>${starButton(item.key)}</div>
-    ${section('ASSESSMENT', html`<div class="explain"><b>${STATUS[c.status]?.label}</b>${c.explanation || STATUS[c.status]?.long}</div>`)}
+    ${section('ASSESSMENT', html`<div class="explain status-${c.status}"><b>${STATUS[c.status]?.label}</b>${c.explanation || STATUS[c.status]?.long}</div>`)}
     ${section('SUMMARY', html`<div class="d-text"><p>${c.summary}</p></div>
       <dl class="d-kv" style="margin-top:10px">
         <dt>SHAPE</dt><dd>${c.shape || '—'}</dd>

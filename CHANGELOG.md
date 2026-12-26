@@ -19,8 +19,15 @@ What changed in each release of God's Eye // UAP, newest first. This file is gen
 
 Press <kbd>X</kbd> or the ruler button, then click where the witness stood and where the object was. You get the distance and the direction each way. Enter the angle above the horizon and the apparent width, and it shows how high and how wide the object would have been. It works from the keyboard too, and in all 16 languages.
 
+## Design
+
+- **On a phone,** the bar at the top folds to one row while you read a case, which gives the case the room, and the statistics chart shows every year at once instead of running off the right edge.
+- The assessment box has the same colour as the case's status badge and marker.
+- The readouts over the globe stay legible on a bright map, long target names end in "…", and the sort box shows its whole choice.
+
 ## Fixes
 
+- A link followed in the same moment as closing a dialog is no longer lost.
 - Links that had gone dead now point to archived copies.
 - CesiumJS 1.148.1 and other library updates, one of which closes a security advisory in DOMPurify.
 

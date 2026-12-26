@@ -219,7 +219,9 @@ body[data-mode='ironbow'] :is(#scope, .moon-scope) { opacity: 1; }
 .list-label select { font-size: 11px; padding: 3px 6px; }
 .list-label { gap: 8px; }
 .list-label > span, .list-label .link-btn { white-space: nowrap; } /* a longer translation squeezes the sort box, not the words beside it */
-.list-label select { min-width: 0; flex: 0 1 auto; text-overflow: ellipsis; }
+.list-label select { min-width: 0; flex: 0 1 auto; margin-inline-start: auto; text-overflow: ellipsis; }
+/* The panel's title already counts the results; the room goes to the sort box, whose words were cut short. */
+.list-label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .export-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12px; color: var(--text-secondary); }
 .export-row > span { flex: 1 1 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -335,7 +337,10 @@ details.filters .active-count { color: var(--accent); margin-left: 6px; }
 .d-kv dt { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.06em; padding-top: 1px; }
 .d-kv dd { color: var(--text-primary); }
 .explain { border-left: 2px solid var(--amber); padding: 8px 10px; background: rgba(255, 181, 71, 0.06); border-radius: 0 8px 8px 0; font-size: 12.5px; line-height: 1.55; }
-.explain b { color: var(--amber); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; display: block; margin-bottom: 3px; }
+.explain:is(.status-unresolved, .status-explained, .status-identified) { border-left-color: var(--explain); background: color-mix(in srgb, var(--explain) 6%, transparent); }
+.explain.status-unresolved { --explain: var(--status-unresolved); } /* the same colours as the badge above it and the marker on the map */
+.explain:is(.status-explained, .status-identified) { --explain: var(--status-explained); }
+.explain b { color: var(--explain, var(--amber)); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; display: block; margin-bottom: 3px; }
 .caveat { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-top: 6px; }
 
 .timeline-list { list-style: none; display: grid; gap: 7px; border-left: 1px solid rgba(0, 212, 255, 0.3); padding-left: 12px; }
@@ -407,7 +412,7 @@ blockquote.mufon-quote.big { margin: 0; padding: 8px 10px; border-left: 2px soli
 .site-links a { display: block; text-align: center; }
 
 /* ── HUD ───────────────────────────────────────── */
-.hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; font-size: 10.5px; letter-spacing: 0.06em; text-shadow: 0 1px 2px #000; }
+.hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; font-size: 10.5px; letter-spacing: 0.06em; text-shadow: 0 0 2px #000, 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.8); } /* readable over a bright map too */
 .hud-tl { position: absolute; top: calc(var(--top-off) + 24px); left: calc(var(--left-w) + 26px); display: grid; gap: 3px; transition: left var(--smooth); }
 body.left-collapsed .hud-tl { left: 72px; }
 /* The readout, the map controls and the Cesium credit share the globe's lower-right corner, and a flight path's playback bar runs along its foot (below 721px the readout is hidden and the controls sit at the top). */
@@ -417,7 +422,7 @@ body.left-collapsed .hud-tl { left: 72px; }
 body.dossier-open .hud-br { right: calc(var(--right-w) + 26px + var(--sar)); }
 /* Between the case list and the dossier on a narrow window there is no room for the readout: it ran under the list. */
 @media (min-width: 721px) and (max-width: 960px) { body.dossier-open .hud-br { display: none; } }
-.hud .muted { color: rgba(0, 212, 255, 0.65); }
+.hud .muted { color: rgba(0, 212, 255, 0.85); }
 .crosshair { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%); opacity: 0.35; }
 .crosshair::before, .crosshair::after { content: ''; position: absolute; background: var(--accent); }
 .crosshair::before { left: 0; right: 0; top: 50%; height: 1px; box-shadow: 0 0 4px var(--accent); mask: linear-gradient(90deg, #000 35%, transparent 35% 65%, #000 65%); }
@@ -675,6 +680,9 @@ body.booting :is(.topbar, #left, #hud, .map-controls, #timeline, .tl-show) { vis
   body.dossier-open #globe .cesium-viewer-bottom, body.dossier-open #globe .cesium-widget-credits { top: calc(var(--top-off) + 74px) !important; bottom: auto !important; right: calc(12px + var(--sar)) !important; }
   #playback { bottom: calc(var(--bottom-gap) - 2px); }
   .form-grid { grid-template-columns: 1fr; }
+  /* Reading a case: the bar keeps its first row and the case gets the room of the other two; the list behind it no longer shows through at the foot. */
+  body.dossier-open:not(.dossier-peek, .moon-open, .touring) :is(.modes, .top-actions) { display: none; }
+  body.dossier-open:not(.dossier-peek) #left { visibility: hidden; }
 }
 
 /* ── Sky at the time ─────────────────────────────────── */
@@ -844,7 +852,6 @@ button, .chip, .icon-btn, .layer, .case-item, summary { touch-action: manipulati
 .stats-svg { width: 100%; height: auto; display: block; margin-top: 8px; overflow: visible; }
 /* The chart is drawn 640 units wide, so on a phone its 12px labels shrink to about 6px: keep it wide enough to read and let it scroll sideways. */
 .stats-chart { overflow-x: auto; }
-@media (max-width: 720px) { .stats-svg { min-width: 560px; } }
 .stats-svg .sv-label { fill: var(--text-primary); font: 500 12px var(--font-sans); }
 .stats-svg .sv-sub { fill: var(--text-dim); font: 10px var(--font-mono); }
 .stats-svg .sv-base { stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }

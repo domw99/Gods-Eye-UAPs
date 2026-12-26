@@ -6,7 +6,8 @@ import { t } from '../i18n/index.js';
  * series, so identity never rests on colour: the archive rows are small
  * multiples with their names beside them, and the bar lists carry labels.
  */
-const W = 640; // SVG user units; the SVG scales to its box
+const WIDE_W = 640; // SVG user units; the SVG scales to its box
+const NARROW_W = 340;
 
 /** Row of stat tiles. */
 export const tiles = (items) =>
@@ -35,17 +36,21 @@ function labelLines(text) {
  * (their sizes differ a hundredfold). `rows`: [{ label, color, counts, from }]
  * where counts[i] is the count for year from + i.
  */
-export function yearMultiples(rows, from, to) {
+export function yearMultiples(rows, from, to, { narrow = false } = {}) {
+  // On a phone the names and peaks sit above each plot, so the whole span of years fits the screen without scrolling.
+  const W = narrow ? NARROW_W : WIDE_W;
   const H = 38;
-  const gap = 12;
-  const left = 150;
-  const right = 70;
+  const head = narrow ? 24 : 0;
+  const gap = narrow ? 14 : 12;
+  const left = narrow ? 6 : 150;
+  const right = narrow ? 6 : 70;
+  const labelMax = narrow ? 180 : LABEL_W;
   const plotW = W - left - right;
   const x = (y) => left + ((y - from) / (to - from)) * plotW;
-  const height = rows.length * (H + gap) + 22;
+  const height = rows.length * (head + H + gap) + 22;
   const parts = [];
   rows.forEach((r, i) => {
-    const top = i * (H + gap);
+    const top = i * (head + H + gap) + head;
     const vals = r.counts.slice(from - r.from, to - r.from + 1);
     const max = Math.max(1, ...vals);
     const peak = vals.indexOf(max);
@@ -53,20 +58,28 @@ export function yearMultiples(rows, from, to) {
     const pts = vals.map((v, k) => `${x(from + k).toFixed(1)},${y(v).toFixed(1)}`);
     const lines = labelLines(t(r.label));
     const nameText = lines.map((line, k) => `<text x="0" y="${top + (lines.length > 1 ? 9 + k * 12 : H / 2 - 2)}" class="sv-label">${esc(line)}</text>`);
+    if (narrow)
+      parts.push(
+        `<text x="0" y="${top - 9}" class="sv-label">${esc(t(r.label))}</text>`,
+        `<text x="${W}" y="${top - 9}" class="sv-sub" text-anchor="end">${esc(`${t('peak {n}', { n: compact(max) })} · ${from + peak}`)}</text>`,
+      );
+    else
+      parts.push(
+        ...nameText,
+        `<text x="0" y="${top + (lines.length > 1 ? 34 : H / 2 + 12)}" class="sv-sub">${esc(t('{n} total', { n: r.total.toLocaleString() }))}</text>`,
+        `<text x="${W - right + 8}" y="${top + 12}" class="sv-sub">${esc(t('peak {n}', { n: compact(max) }))}</text>`,
+        `<text x="${W - right + 8}" y="${top + 25}" class="sv-sub">${from + peak}</text>`,
+      );
     parts.push(
-      ...nameText,
-      `<text x="0" y="${top + (lines.length > 1 ? 34 : H / 2 + 12)}" class="sv-sub">${esc(t('{n} total', { n: r.total.toLocaleString() }))}</text>`,
       `<line x1="${left}" x2="${W - right}" y1="${top + H}" y2="${top + H}" class="sv-base"/>`,
       `<path d="M${x(from)},${top + H} L${pts.join(' L')} L${x(to)},${top + H} Z" fill="${r.color}" fill-opacity="0.12"/>`,
       `<polyline points="${pts.join(' ')}" fill="none" stroke="${r.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`,
       `<circle cx="${x(from + peak)}" cy="${y(max)}" r="4" fill="${r.color}" stroke="#0a0f17" stroke-width="2"/>`,
-      `<text x="${W - right + 8}" y="${top + 12}" class="sv-sub">${esc(t('peak {n}', { n: compact(max) }))}</text>`,
-      `<text x="${W - right + 8}" y="${top + 25}" class="sv-sub">${from + peak}</text>`,
     );
   });
-  const axisY = rows.length * (H + gap) + 4;
+  const axisY = rows.length * (head + H + gap) + 4;
   for (let yr = Math.ceil(from / 20) * 20; yr <= to; yr += 20)
-    parts.push(`<text x="${x(yr)}" y="${axisY + 12}" class="sv-sub" text-anchor="middle">${yr}</text>`);
+    parts.push(`<text x="${x(yr)}" y="${axisY + 12}" class="sv-sub" text-anchor="${x(yr) < 14 ? 'start' : 'middle'}">${yr}</text>`);
   // Hover: a vertical rule and the value in every row for the year under the pointer.
   parts.push(`<line class="sv-rule" x1="0" x2="0" y1="0" y2="${axisY}" visibility="hidden"/>`);
   parts.push(`<rect class="sv-hit" x="${left}" y="0" width="${plotW}" height="${axisY}" fill="transparent"/>`);
@@ -76,8 +89,8 @@ export function yearMultiples(rows, from, to) {
       const svg = root.querySelector('.stats-svg');
       // A name that is still wider than the gap after breaking (a Japanese one has no space to break at) is squeezed to fit; measured, because textLength also stretches a shorter one.
       for (const label of svg.querySelectorAll('.sv-label'))
-        if (label.getComputedTextLength?.() > LABEL_W) {
-          label.setAttribute('textLength', LABEL_W);
+        if (label.getComputedTextLength?.() > labelMax) {
+          label.setAttribute('textLength', labelMax);
           label.setAttribute('lengthAdjust', 'spacingAndGlyphs');
         }
       const rule = svg.querySelector('.sv-rule');

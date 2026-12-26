@@ -952,6 +952,8 @@ function flyToItem(item, { tracks } = {}) {
  * when the interface language changes; a record's name is the same in every language.
  */
 let targetPhrase = null;
+/** A record's name for the readout, cut at 40 characters with an ellipsis. */
+const clip = (name) => (name.length > 40 ? `${name.slice(0, 39).trimEnd()}…` : name).toUpperCase();
 function setTarget(text) {
   targetPhrase = typeof text === 'function' ? text : null;
   document.getElementById('hud-tgt').textContent = targetPhrase ? targetPhrase() : text;
@@ -993,7 +995,7 @@ function select(key, source = 'api') {
     flyToItem(item);
   }
   setHash(`#/${item.kind}/${encodeURIComponent(item.id)}`, { replace: source === 'tour' || source === 'hash' });
-  setTarget(item.title.slice(0, 40).toUpperCase());
+  setTarget(clip(item.title));
   return true;
 }
 
@@ -1026,7 +1028,7 @@ async function selectBlueBook(id, { fromRoute = false } = {}) {
   // The await above outlasts the routing flag; replacing keeps Back from landing
   // on a differently encoded address that routes here and pushes again.
   setHash(`#/bluebook/${encodeURIComponent(id)}`, { replace: fromRoute });
-  setTarget(`BLUE BOOK ${rec.place}`.slice(0, 40).toUpperCase());
+  setTarget(clip(`BLUE BOOK ${rec.place}`));
 }
 
 async function selectGeipan(id, { fromRoute = false } = {}) {
@@ -1056,7 +1058,7 @@ async function selectGeipan(id, { fromRoute = false } = {}) {
       offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-55), rec.prec === 1 ? 400e3 : 45e3),
     });
   setHash(`#/geipan/${encodeURIComponent(id)}`, { replace: fromRoute });
-  setTarget(`GEIPAN ${rec.place}`.slice(0, 40).toUpperCase());
+  setTarget(clip(`GEIPAN ${rec.place}`));
 }
 
 const selectMufonPage = (issueId, leaf, recordIndex = null, opts) => selectArchivePage('mufon', issueId, leaf, recordIndex, opts);
@@ -1094,7 +1096,7 @@ async function selectArchivePage(layer, issueId, leaf, recordIndex = null, { fro
   // #/mufon/x/007 normalises to …/7 here; from a route that replaces the entry (see selectBlueBook).
   setHash(`#/${layer === 'mufon' ? 'mufon' : 'journal'}/${encodeURIComponent(is.id)}/${leaf}`, { replace: fromRoute });
   const tag = layer === 'mufon' ? 'MUFON' : SERIES_SHORT[is.series] || 'ARCHIVE';
-  setTarget(`${tag} ${record ? record.place : issueDate(is)}`.slice(0, 40).toUpperCase());
+  setTarget(clip(`${tag} ${record ? record.place : issueDate(is)}`));
 }
 
 function deselect({ keepHash = false } = {}) {
@@ -2031,6 +2033,7 @@ function startTour() {
   if (tourTimer) return stopTour();
   tourIndex = 0;
   tourTimer = true;
+  document.body.classList.add('touring');
   document.getElementById('btn-tour').textContent = t('■ STOP');
   tourStep();
 }
@@ -2039,6 +2042,7 @@ function stopTour() {
   clearTimeout(tourTimer);
   clearTimeout(tourPlayTimer);
   tourTimer = null;
+  document.body.classList.remove('touring');
   document.getElementById('btn-tour').textContent = t('▶ TOUR');
 }
 

@@ -216,7 +216,8 @@ test('on a phone, the layers start folded with the ones that are on named, and a
   await openApp(page);
   await expect(page.locator('#layers-toggle')).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#layers-summary .layer-chip')).toHaveText(['Case files', 'Official U.S. footage', 'My sightings']);
-  const first = await page.locator('#case-list .case-item').first().boundingBox();
+  // On an anniversary the "on this day" box comes first, and the case it names is the one in sight.
+  const first = await page.locator('#on-this-day:not(.hidden) button, #case-list .case-item').first().boundingBox();
   const body = await page.locator('#left .panel-body').boundingBox();
   expect(first.y + 48).toBeLessThanOrEqual(body.y + body.height); // its title at least, in the sheet as it opens
   await page.locator('#layers-toggle').tap();

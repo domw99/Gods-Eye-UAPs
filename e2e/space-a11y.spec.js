@@ -72,6 +72,19 @@ test.describe('Space & Moon links', () => {
     expect(await page.evaluate(() => location.hash)).toBe('#/space/oumuamua');
   });
 
+  test('a link followed in the same moment as Esc is kept', async ({ page }) => {
+    await openApp(page, '/#/space/deep');
+    await expect(page.locator('#space-panel-deep')).toBeVisible({ timeout: 30_000 });
+    await page.evaluate(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      setTimeout(() => (location.hash = '#/space/moon'), 1); // before the dialog's own Back has landed
+    });
+    await expect(page.locator('#space-panel-moon')).toBeVisible();
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => location.hash)).toBe('#/space/moon');
+    await expect(page.locator('#space-panel-moon')).toBeVisible();
+  });
+
   test('COPY LINK on a report puts its link on the clipboard', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await openApp(page);
